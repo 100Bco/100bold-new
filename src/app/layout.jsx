@@ -1,5 +1,6 @@
 import Script from 'next/script'
 import CookieBanner from '@/components/CookieBanner'
+import ChatWidget from '@/components/ChatWidget'
 import { Analytics } from '@vercel/analytics/next'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
@@ -128,6 +129,7 @@ export default function RootLayout({ children }) {
 
         {/* Cookie notice; loads Google Analytics only after consent */}
         <CookieBanner />
+        <ChatWidget />
 
         {/* Wistia Video */}
         <Script src="https://fast.wistia.com/player.js" strategy="lazyOnload" />
