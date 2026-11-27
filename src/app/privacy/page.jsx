@@ -16,6 +16,7 @@ const cookies = [
   ['bold_consent', '100Bold', 'Remembers your cookie choice', 'Essential', '6 months'],
   ['Vercel hosting and analytics', 'Vercel', 'Delivers pages securely; counts page views without cookies or personal profiles', 'Essential', 'No cookie set'],
   ['Contact and booking forms', 'MinAI (LeadConnector)', 'Runs the forms and calendar you use to reach us', 'Essential', 'Session to 1 year'],
+  ['Website chat', 'MinAI (LeadConnector)', 'Runs the chat window and our AI assistant, and remembers your conversation', 'Essential', 'Up to 1 year'],
   ['Video player', 'Wistia', 'Plays our videos and remembers playback settings', 'Essential', 'Up to 1 year'],
   ['_ga, _ga_*', 'Google Analytics', 'Shows which pages are visited and how people found us', 'Analytics (opt-in)', 'Up to 2 years'],
   ['TikTok post embeds', 'TikTok', 'Shows TikTok posts on our AI Production page; TikTok may recognise you across sites', 'Marketing (opt-in)', 'Set by TikTok'],
@@ -40,7 +41,7 @@ const sections = [
     </ul>
   </> },
   { id: 'share', h: 'How we share it', body: <>
-    <p>We share personal information only with service providers that help us run our business, under contracts that limit how they use it: website hosting (Vercel), forms, CRM, calendar and messaging (MinAI / LeadConnector), video hosting (Wistia), analytics (Google, only if you allow it) and email. We may also disclose information to comply with the law, protect our rights, or as part of a merger or sale of the business.</p>
+    <p>We share personal information only with service providers that help us run our business, under contracts that limit how they use it: website hosting (Vercel), forms, CRM, calendar, website chat and messaging (MinAI / LeadConnector), video hosting (Wistia), analytics (Google, only if you allow it) and email. We may also disclose information to comply with the law, protect our rights, or as part of a merger or sale of the business.</p>
     <p><b>We do not sell your personal information</b>, and we do not share it for cross-context behavioral advertising. If you turn on marketing cookies, embedded TikTok posts may collect information directly under TikTok’s own policy.</p>
   </> },
   { id: 'sms', h: 'Text messages and email', body: <>
