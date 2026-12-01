@@ -76,7 +76,7 @@ export default function CookieBanner() {
                   <Toggle on={analytics} set={setAnalytics} label="Analytics cookies" />
                 </li>
                 <li>
-                  <div><b>Marketing</b><span>Embedded social posts (TikTok) that may track you across sites.{gpc ? ' Off because your browser sends Global Privacy Control.' : ''}</span></div>
+                  <div><b>Marketing</b><span>Advertising and tracking pixels. We don’t use any today.{gpc ? ' Off because your browser sends Global Privacy Control.' : ''}</span></div>
                   <Toggle on={marketing && !gpc} set={setMarketing} label="Marketing cookies" disabled={gpc} />
                 </li>
               </ul>

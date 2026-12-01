@@ -19,7 +19,7 @@ const cookies = [
   ['Website chat', 'MinAI (LeadConnector)', 'Runs the chat window and our AI assistant, and remembers your conversation', 'Essential', 'Up to 1 year'],
   ['Video player', 'Wistia', 'Plays our videos and remembers playback settings', 'Essential', 'Up to 1 year'],
   ['_ga, _ga_*', 'Google Analytics', 'Shows which pages are visited and how people found us', 'Analytics (opt-in)', 'Up to 2 years'],
-  ['TikTok post embeds', 'TikTok', 'Shows TikTok posts on our AI Production page; TikTok may recognise you across sites', 'Marketing (opt-in)', 'Set by TikTok'],
+  ['TikTok post embeds', 'TikTok', 'Shows TikTok posts on our AI Production page; TikTok may recognise you across sites', 'Embedded content (off if your browser sends GPC)', 'Set by TikTok'],
 ]
 
 const sections = [
@@ -42,7 +42,7 @@ const sections = [
   </> },
   { id: 'share', h: 'How we share it', body: <>
     <p>We share personal information only with service providers that help us run our business, under contracts that limit how they use it: website hosting (Vercel), forms, CRM, calendar, website chat and messaging (MinAI / LeadConnector), video hosting (Wistia), analytics (Google, only if you allow it) and email. We may also disclose information to comply with the law, protect our rights, or as part of a merger or sale of the business.</p>
-    <p><b>We do not sell your personal information</b>, and we do not share it for cross-context behavioral advertising. If you turn on marketing cookies, embedded TikTok posts may collect information directly under TikTok’s own policy.</p>
+    <p><b>We do not sell your personal information</b>, and we do not share it for cross-context behavioral advertising. Embedded TikTok posts on our AI Production page may collect information directly under TikTok’s own policy; if your browser sends Global Privacy Control, we do not load them.</p>
   </> },
   { id: 'sms', h: 'Text messages and email', body: <>
     <p>If you give us your mobile number and agree to receive texts, we may send messages about your inquiry, appointment reminders and follow-ups. Message frequency varies. Message and data rates may apply. Reply <b>STOP</b> to opt out or <b>HELP</b> for help. Consent to texts is not a condition of any purchase.</p>
