@@ -18,5 +18,5 @@ export default async function Image({ params }) {
   const ind = industryBySlug[industry]
   const own = `ind-web-${industry}.jpg`
   const img = existsSync(join(process.cwd(), 'src/og-assets/img', own)) ? own : `web-${sitesFor(industry)[0].slug}.jpg`
-  return renderPhotoOg({ title: `Websites for ${ind.short.toLowerCase()}`, img })
+  return renderPhotoOg({ title: ind.name.replace(/^./, (c) => c.toUpperCase()), img })
 }
