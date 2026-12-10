@@ -18,8 +18,13 @@
 .wg-bar { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; background: #FBF8F3; border-bottom: 1px solid rgba(26,24,22,.07); }
 .wg-bar i { width: 9px; height: 9px; border-radius: 50%; background: #e3dcd2; }
 .wg-bar span { margin-left: 10px; font-size: 12px; font-weight: 600; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.wg-shot { position: relative; container-type: inline-size; aspect-ratio: 16 / 10; overflow: hidden; background: #F4EFE8; }
-.wg-shot img { display: block; width: 100%; height: auto; transform: translateY(0); transition: transform 1.2s var(--ease-out); will-change: transform; }
+.wg-shot { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #F4EFE8; }
+.wg-shot video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.wg-hint { position: absolute; left: 12px; bottom: 14px; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #fff; background: rgba(26,24,22,.72); backdrop-filter: blur(6px); border-radius: 20px; padding: 6px 11px; transition: opacity .3s; }
+.wg-link.is-on .wg-hint { opacity: 0; }
+.wg-prog { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(26,24,22,.12); opacity: 0; transition: opacity .3s; }
+.wg-prog b { display: block; height: 100%; background: var(--red); transform-origin: left; }
+.wg-link.is-on .wg-prog { opacity: 1; }
 .wg-tag { position: absolute; top: 46px; right: 12px; font-style: normal; font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #fff; background: var(--dark); border-radius: 20px; padding: 5px 10px; }
 
 .wg-meta { padding: 18px 4px 0; }
@@ -31,7 +36,6 @@
 
 @media (hover: hover) and (pointer: fine) {
   .wg-link:hover .wg-frame { transform: translateY(-6px); box-shadow: 0 60px 90px -50px rgba(26,24,22,.6); }
-  .wg-link:hover .wg-shot img { transform: translateY(calc(-100% + 62.5cqw)); transition: transform var(--dur, 8s) cubic-bezier(.45, 0, .55, 1); }
   .wg-link:hover h2 { color: var(--red); }
   .wg-link:hover .wg-go { color: var(--red); transform: translate(3px, -3px); }
 }
@@ -46,6 +50,4 @@
   .wg-filter::-webkit-scrollbar { display: none; }
   .wg-filter a { flex: none; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .wg-link:hover .wg-shot img { transform: none; }
-}
+@media (hover: none) { .wg-hint { display: none; } }

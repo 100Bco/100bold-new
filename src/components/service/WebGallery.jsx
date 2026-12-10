@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import WebCard from './WebCard'
 import { sites as allSites, activeIndustries, industryBySlug, sitesFor } from '@/data/websites'
 
 const host = (u) => {
@@ -6,7 +7,7 @@ const host = (u) => {
 }
 
 /* Website library: the sites we built, filtered by industry. Each filter is its own page,
-   so one industry can be sent as a link. Hover a card on desktop to scroll the whole page. */
+   so one industry can be sent as a link. Each card plays a real scroll through the site. */
 export default function WebGallery({ active }) {
   const ind = active ? industryBySlug[active] : null
   const list = sitesFor(active)
@@ -24,7 +25,7 @@ export default function WebGallery({ active }) {
             {ind ? <>Websites for <span className="r">{ind.name.toLowerCase()}</span></> : <>Websites we <span className="r">built</span></>}
           </h1>
           <p className="wg-lede">
-            {ind ? ind.line : `${live} live sites${concepts ? ` and ${concepts === 1 ? 'one concept' : concepts + ' concepts'}` : ''} for service businesses, from Austin contractors to a Norfolk bakery. Pick an industry, then open any site to see it live.`}
+            {ind ? ind.line : `${live} live sites${concepts ? ` and ${concepts === 1 ? 'one concept' : concepts + ' concepts'}` : ''} for service businesses, from Austin contractors to a Norfolk bakery. Pick an industry, watch each site scroll, then open it live.`}
           </p>
         </div>
 
@@ -42,23 +43,7 @@ export default function WebGallery({ active }) {
         <ul className="wg-grid">
           {list.map((s, n) => (
             <li key={s.slug} className="wg-card">
-              <a href={s.url} target="_blank" rel="noopener" className="wg-link" aria-label={`${s.name}: open the live site in a new tab`}>
-                <div className="wg-frame">
-                  <div className="wg-bar"><i /><i /><i /><span>{host(s.url)}</span></div>
-                  <div className="wg-shot" style={{ '--dur': `${Math.max(4, Math.round(s.h / 450))}s` }}>
-                    <img src={s.img} alt={`${s.name} website homepage`} width={720} height={s.h} loading={n < 4 ? 'eager' : 'lazy'} decoding="async" />
-                  </div>
-                  {s.concept && <em className="wg-tag">Concept</em>}
-                </div>
-                <div className="wg-meta">
-                  <div className="wg-top">
-                    <h2>{s.name}</h2>
-                    <span className="wg-go" aria-hidden="true">↗</span>
-                  </div>
-                  <p className="wg-sub">{industryBySlug[s.industry].short} · {s.place}</p>
-                  <p className="wg-line">{s.line}</p>
-                </div>
-              </a>
+              <WebCard s={s} host={host(s.url)} sub={`${industryBySlug[s.industry].short} · ${s.place}`} eager={n < 2} />
             </li>
           ))}
         </ul>
