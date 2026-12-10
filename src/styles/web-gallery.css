@@ -14,17 +14,14 @@
 
 .wg-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 4vw, 64px) clamp(20px, 2.4vw, 40px); }
 .wg-link { display: block; color: inherit; }
-.wg-frame { position: relative; border-radius: 18px; overflow: hidden; background: #fff; border: 1px solid rgba(26,24,22,.09); box-shadow: 0 40px 70px -50px rgba(26,24,22,.55); transition: transform .6s var(--ease-out), box-shadow .6s var(--ease-out); }
+.wg-frame { position: relative; border-radius: 18px; overflow: hidden; background: #fff; border: 1px solid rgba(26,24,22,.09); box-shadow: 0 40px 70px -50px rgba(26,24,22,.55); transform: translateZ(0); transition: transform .5s var(--ease-out); }
 .wg-bar { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; background: #FBF8F3; border-bottom: 1px solid rgba(26,24,22,.07); }
 .wg-bar i { width: 9px; height: 9px; border-radius: 50%; background: #e3dcd2; }
 .wg-bar span { margin-left: 10px; font-size: 12px; font-weight: 600; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.wg-shot { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #F4EFE8; }
+.wg-shot { position: relative; contain: paint; aspect-ratio: 16 / 10; overflow: hidden; background: #F4EFE8; }
 .wg-shot video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.wg-hint { position: absolute; left: 12px; bottom: 14px; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #fff; background: rgba(26,24,22,.72); backdrop-filter: blur(6px); border-radius: 20px; padding: 6px 11px; transition: opacity .3s; }
-.wg-link.is-on .wg-hint { opacity: 0; }
 .wg-prog { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(26,24,22,.12); opacity: 0; transition: opacity .3s; }
 .wg-prog b { display: block; height: 100%; background: var(--red); transform-origin: left; }
-.wg-link.is-on .wg-prog { opacity: 1; }
 .wg-tag { position: absolute; top: 46px; right: 12px; font-style: normal; font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #fff; background: var(--dark); border-radius: 20px; padding: 5px 10px; }
 
 .wg-meta { padding: 18px 4px 0; }
@@ -35,7 +32,8 @@
 .wg-line { margin-top: 10px; font-size: 15px; line-height: 1.55; color: var(--text-2); max-width: 560px; }
 
 @media (hover: hover) and (pointer: fine) {
-  .wg-link:hover .wg-frame { transform: translateY(-6px); box-shadow: 0 60px 90px -50px rgba(26,24,22,.6); }
+  .wg-link:hover .wg-frame { transform: translateY(-6px); }
+  .wg-link:hover .wg-prog { opacity: 1; }
   .wg-link:hover h2 { color: var(--red); }
   .wg-link:hover .wg-go { color: var(--red); transform: translate(3px, -3px); }
 }
@@ -50,4 +48,3 @@
   .wg-filter::-webkit-scrollbar { display: none; }
   .wg-filter a { flex: none; }
 }
-@media (hover: none) { .wg-hint { display: none; } }
