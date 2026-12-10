@@ -51,11 +51,14 @@ export async function renderOg({ title, img, imgPos = '50% 30%' }) {
 
 /* Full-bleed photo variant: realistic picture of the page's subject, logo and short title on a soft left shade */
 export async function renderPhotoOg({ title, img }) {
-  const [a900, logo, photo] = await Promise.all([
+  const [a900, o600, logo, photo] = await Promise.all([
     file('fonts/Archivo-wght-900.ttf'),
+    file('fonts/Outfit-wght-600.ttf'),
     dataUrl('logo-light.png', 'image/png'),
     dataUrl('img/' + img, 'image/jpeg'),
   ])
+  // Archivo's ampersand reads like a "G" at preview size, so "&" is set in Outfit; words wrap one by one
+  const words = String(title).split(' ')
   return new ImageResponse(
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', position: 'relative', background: '#141210' }}>
@@ -63,12 +66,14 @@ export async function renderPhotoOg({ title, img }) {
         <div style={{ position: 'absolute', left: 0, top: 0, width: 760, height: 630, display: 'flex', backgroundImage: 'linear-gradient(to right, rgba(20,18,16,.82), rgba(20,18,16,.45) 55%, rgba(20,18,16,0))' }} />
         <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: 520, height: '100%', padding: '60px 0 60px 68px' }}>
           <img src={logo} width={120} height={74} style={{ width: 120, height: 74 }} />
-          <div style={{ display: 'flex', fontFamily: 'Archivo', fontWeight: 900, fontSize: 68, lineHeight: 0.98, letterSpacing: -2.5, color: '#F7F3ED', maxWidth: 440 }}>
-            {title}
+          <div style={{ display: 'flex', flexWrap: 'wrap', columnGap: 17, fontFamily: 'Archivo', fontWeight: 900, fontSize: 68, lineHeight: 0.98, letterSpacing: -2.5, color: '#F7F3ED', maxWidth: 440 }}>
+            {words.map((w, i) => (
+              <span key={i} style={w === '&' ? { fontFamily: 'Outfit', fontWeight: 600, letterSpacing: 0 } : {}}>{w}</span>
+            ))}
           </div>
         </div>
       </div>
     ),
-    { ...ogSize, fonts: [{ name: 'Archivo', data: a900, weight: 900, style: 'normal' }] }
+    { ...ogSize, fonts: [{ name: 'Archivo', data: a900, weight: 900, style: 'normal' }, { name: 'Outfit', data: o600, weight: 600, style: 'normal' }] }
   )
 }
