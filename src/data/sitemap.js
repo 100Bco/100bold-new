@@ -1,4 +1,5 @@
 import { serviceLinks, industryLinks } from './nav'
+import { activeIndustries } from './websites'
 
 /* One list of public pages: drives the /sitemap page and sitemap.xml */
 export const siteGroups = [
@@ -10,6 +11,7 @@ export const siteGroups = [
     { path: '/contact', name: 'Book a call' },
   ] },
   { h: 'Services', links: [{ path: '/services', name: 'All services' }, ...serviceLinks.filter((l) => l.path)] },
+  { h: 'Website library', links: activeIndustries.map((i) => ({ path: '/services/web-design/' + i.slug, name: 'Websites for ' + i.name.toLowerCase() })) },
   { h: 'LinkedIn for CEOs', links: [
     { path: '/services/linkedin-for-ceos/case-studies', name: 'Case studies' },
     { path: '/services/linkedin-for-ceos/case-studies/tung-cao', name: 'Tung Cao' },

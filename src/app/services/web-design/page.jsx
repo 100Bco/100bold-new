@@ -1,4 +1,4 @@
-import DetailHero from '@/components/service/DetailHero'
+import WebGallery from '@/components/service/WebGallery'
 import Shift from '@/components/service/Shift'
 import GetGrid from '@/components/service/GetGrid'
 import Terms from '@/components/service/Terms'
@@ -15,14 +15,17 @@ import Closing from '@/components/home/Closing'
 import { web as d } from '@/data/serviceDetail'
 import '@/styles/services.css'
 import '@/styles/service-detail.css'
+import '@/styles/web-gallery.css'
+import { sites } from '@/data/websites'
 
 export const metadata = {
-  title: d.title,
-  description: d.description,
+  title: 'Web Design Portfolio for Service Businesses | 100Bold',
+  description: 'See the websites we designed and built for contractors, clinics, towing companies, restaurants and more. Filter by industry and open each live site.',
   alternates: { canonical: '/services/' + d.slug },
 }
 
 const schema = [
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Websites built by 100Bold', url: 'https://100bold.co/services/web-design', hasPart: sites.filter((x) => !x.concept).map((x) => ({ '@type': 'WebSite', name: x.name, url: x.url })) },
   { '@context': 'https://schema.org', '@type': 'Service', name: d.name, description: d.hero.line, url: 'https://100bold.co/services/' + d.slug, provider: { '@type': 'Organization', name: '100Bold', url: 'https://100bold.co' }, areaServed: 'United States' },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.faq.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -35,7 +38,7 @@ const schema = [
 export default function Page() {
   return (
     <main id="main" className="sd-page">
-      <DetailHero d={d} />
+      <WebGallery />
       <GetGrid d={d.get} />
       <AiReady d={d.ai} />
       <Journey d={d.steps} />

@@ -1,0 +1,51 @@
+/* ===== Website library (/services/web-design) ===== */
+.wg { padding: calc(72px + clamp(32px, 5vh, 64px)) 0 clamp(64px, 9vh, 120px); }
+.wg-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(24px, 4vw, 80px); align-items: end; margin-bottom: clamp(28px, 4vh, 44px); }
+.wg-h1 { font: 800 clamp(44px, 5.6vw, 92px) 'Archivo', sans-serif; letter-spacing: -.055em; line-height: .92; }
+.wg-h1 .r { color: var(--red); }
+.wg-lede { font-size: clamp(16px, 1.2vw, 19px); line-height: 1.6; color: var(--text-2); max-width: 520px; }
+
+.wg-filter { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: clamp(24px, 3.5vh, 36px); margin-bottom: clamp(28px, 4vh, 44px); border-bottom: 1px solid rgba(26,24,22,.1); }
+.wg-filter a { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px; border-radius: 40px; border: 1px solid rgba(26,24,22,.14); background: #fff; font-size: 14px; font-weight: 600; color: var(--dark); transition: background .25s, color .25s, border-color .25s; }
+.wg-filter a i { font-style: normal; font-size: 12px; font-weight: 700; color: var(--text-3); transition: color .25s; }
+.wg-filter a:hover { border-color: var(--dark); }
+.wg-filter a.on { background: var(--dark); border-color: var(--dark); color: #fff; }
+.wg-filter a.on i { color: rgba(255,255,255,.6); }
+
+.wg-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 4vw, 64px) clamp(20px, 2.4vw, 40px); }
+.wg-link { display: block; color: inherit; }
+.wg-frame { position: relative; border-radius: 18px; overflow: hidden; background: #fff; border: 1px solid rgba(26,24,22,.09); box-shadow: 0 40px 70px -50px rgba(26,24,22,.55); transition: transform .6s var(--ease-out), box-shadow .6s var(--ease-out); }
+.wg-bar { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; background: #FBF8F3; border-bottom: 1px solid rgba(26,24,22,.07); }
+.wg-bar i { width: 9px; height: 9px; border-radius: 50%; background: #e3dcd2; }
+.wg-bar span { margin-left: 10px; font-size: 12px; font-weight: 600; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wg-shot { position: relative; container-type: inline-size; aspect-ratio: 16 / 10; overflow: hidden; background: #F4EFE8; }
+.wg-shot img { display: block; width: 100%; height: auto; transform: translateY(0); transition: transform 1.2s var(--ease-out); will-change: transform; }
+.wg-tag { position: absolute; top: 46px; right: 12px; font-style: normal; font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #fff; background: var(--dark); border-radius: 20px; padding: 5px 10px; }
+
+.wg-meta { padding: 18px 4px 0; }
+.wg-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.wg-top h2 { font: 800 clamp(22px, 1.8vw, 28px) 'Archivo', sans-serif; letter-spacing: -.035em; line-height: 1.1; transition: color .3s; }
+.wg-go { font-size: 20px; color: var(--text-3); transition: color .3s, transform .4s var(--ease-out); }
+.wg-sub { margin-top: 6px; font-size: 12px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--red); }
+.wg-line { margin-top: 10px; font-size: 15px; line-height: 1.55; color: var(--text-2); max-width: 560px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .wg-link:hover .wg-frame { transform: translateY(-6px); box-shadow: 0 60px 90px -50px rgba(26,24,22,.6); }
+  .wg-link:hover .wg-shot img { transform: translateY(calc(-100% + 62.5cqw)); transition: transform var(--dur, 8s) cubic-bezier(.45, 0, .55, 1); }
+  .wg-link:hover h2 { color: var(--red); }
+  .wg-link:hover .wg-go { color: var(--red); transform: translate(3px, -3px); }
+}
+.wg-link:focus-visible { outline: 2px solid var(--red); outline-offset: 6px; border-radius: 20px; }
+
+@media (max-width: 960px) {
+  .wg-head { grid-template-columns: 1fr; align-items: start; gap: 18px; }
+}
+@media (max-width: 700px) {
+  .wg-grid { grid-template-columns: 1fr; gap: 40px; }
+  .wg-filter { flex-wrap: nowrap; overflow-x: auto; margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; scrollbar-width: none; }
+  .wg-filter::-webkit-scrollbar { display: none; }
+  .wg-filter a { flex: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wg-link:hover .wg-shot img { transform: none; }
+}
