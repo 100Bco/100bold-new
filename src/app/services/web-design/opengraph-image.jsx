@@ -5,5 +5,5 @@ export const size = ogSize
 export const contentType = ogContentType
 
 export default function Image() {
-  return renderPhotoOg({ title: 'Websites we built', img: 'web-houghgc.jpg' })
+  return renderPhotoOg({ title: 'Websites we built', img: 'web-library.jpg' })
 }
