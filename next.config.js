@@ -9,6 +9,7 @@ const nextConfig = {
   async redirects() {
     return [
       { source: '/privacy-policy', destination: '/privacy', permanent: true },
+      { source: '/services/web-design/gifting', destination: '/services/web-design', permanent: false },
       { source: '/cookie-policy', destination: '/privacy#cookies', permanent: true },
       { source: '/cookies', destination: '/privacy#cookies', permanent: true },
       { source: '/terms-of-use', destination: '/terms', permanent: true },

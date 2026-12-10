@@ -31,7 +31,6 @@ export const sites = [
   { slug: 'chelseabakehouse', name: 'Chelsea Bakehouse', industry: 'restaurants', url: 'https://chelseabakehouse.100bold.co/', place: 'Norfolk, VA', line: 'Sourdough, laminated pastry and wood-fired pizza across four locations, with menus, hours and pickup links.', media: '/websites/chelseabakehouse' },
   { slug: 'cailanventures', name: 'Cailan Ventures', industry: 'finance', url: 'https://cailanventures.100bold.co/', place: 'Bay Area, CA', line: 'Investment and advisory platform built on long-term partnership: selected ventures, the founder and the way they work.', media: '/websites/cailanventures' },
   { slug: 'vlf', name: 'Vietnamese Leaders Forum', industry: 'nonprofit', url: 'https://vlf.100bold.co/', place: 'United States', line: 'Leadership network founded by Christina Bui: the founding story, the three tables, chapters and the Forum Journal.', media: '/websites/vlf' },
-  { slug: 'bond', name: 'BOND', industry: 'gifting', url: 'https://www.bond.gift/', place: 'Vietnam', line: 'Corporate gifts, packaging and branded merchandise. "Brands, in hand." A Vietnamese-language site with seasonal gift collections.', media: '/websites/bond' },
   { slug: 'themark', name: 'The Mark', industry: 'professional-services', url: 'https://themark.100bold.co/', place: 'Austin, TX', line: "Done-for-you LinkedIn growth for founders and CEOs: the method, real client outcomes and an application to join.", media: '/websites/themark' },
 ]
 
