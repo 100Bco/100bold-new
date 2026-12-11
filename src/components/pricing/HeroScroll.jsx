@@ -76,7 +76,7 @@ export default function HeroScroll({ p }) {
         <div className="pr-wrap pr-hs-layout">
           <div className="pr-hero-top pr-hs-text" ref={text}>
             <div>
-              <p className="pr-eyebrow"><span className="pr-ic"><Icon name={p.icon} size={20} /></span>Pricing · {p.industry}</p>
+              <p className="pr-eyebrow"><span className="pr-ic"><Icon name={p.icon} size={20} /></span>{p.industry}</p>
               <h1>{p.h1}</h1>
             </div>
             <div className="pr-hero-side">

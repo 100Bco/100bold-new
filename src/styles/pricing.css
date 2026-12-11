@@ -187,9 +187,64 @@ html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
 .mk-tilesq span { aspect-ratio: 1; background-size: 260%; background-repeat: no-repeat; }
 .mk-tilesq span.txt { display: grid; place-items: center; padding: 8px; text-align: center; font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 12px; line-height: 1.15; color: #fff; }
 .mk-tilesq span.txt[style*="#E9DFD2"], .mk-tilesq span.txt[style*="#E8C7C8"] { color: #1A1816; }
-.mk-ba { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: #fff; }
-.mk-ba span { position: relative; background: #1c2230 center / cover no-repeat; }
-.mk-ba em { position: absolute; left: 8px; top: 8px; font-style: normal; font-weight: 800; font-size: 10px; color: #fff; background: rgba(0,0,0,.55); border-radius: 200px; padding: 2px 8px; }
+.mk-ba { position: relative; }
+.mk-ba span { position: absolute; inset: 0; background: #1c2230 center / cover no-repeat; }
+.mk-ba em { position: absolute; top: 8px; font-style: normal; font-weight: 800; font-size: 10px; color: #fff; background: rgba(0,0,0,.55); border-radius: 200px; padding: 2px 8px; }
+.mk-ba .b em { left: 8px; }
+.mk-ba .a em { right: 8px; }
+
+/* ---- looping motion for the drawn pictures (one 7s cycle, like a gif) ---- */
+.mk-typed { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; }
+.mk-caret { display: inline-block; width: 1.5px; height: 1.1em; margin-left: 1px; background: #1a73e8; vertical-align: middle; }
+@media (prefers-reduced-motion: no-preference) {
+  /* search: the query types itself, then our result lands at #1 */
+  .mk-search .mk-typed { animation: mk-type 7s steps(28) infinite; }
+  .mk-search .mk-caret { animation: mk-blink .8s steps(1) infinite; }
+  .mk-search .mk-res.top { animation: mk-land 7s var(--ease-out) infinite; }
+  .mk-search .mk-res.dim { animation: mk-fade 7s ease infinite; }
+  .mk-search .mk-tag { animation: mk-pop 7s var(--ease-out) infinite; }
+  /* map: pins drop, our listing rises to the top, the button pulses */
+  .mk-map .mk-pin { animation: mk-drop 7s var(--ease-out) infinite; }
+  .mk-map .mk-pin:nth-of-type(2) { animation-delay: .15s; }
+  .mk-map .mk-pin:nth-of-type(3) { animation-delay: .3s; }
+  .mk-map .mk-pin.main { animation-name: mk-drop-main; }
+  .mk-map li.top { animation: mk-land 7s var(--ease-out) infinite; }
+  .mk-map li.dim { animation: mk-fade 7s ease infinite; }
+  .mk-map .mk-call, .mk-feed .mk-btn, .mk-site em { animation: mk-pulse 7s ease infinite; }
+  /* feed: the post scrolls in, the photo drifts, the button pulses */
+  .mk-feed { animation: mk-scrollin 7s var(--ease-out) infinite; }
+  .mk-feed .mk-media:not(.mk-ba) { animation: mk-drift 7s ease-in-out infinite; }
+  /* before / after: a wipe reveals the finished job */
+  .mk-ba .a { animation: mk-wipe 7s ease-in-out infinite; }
+  .mk-ba .mk-wipe { position: absolute; top: 0; bottom: 0; width: 3px; background: #fff; box-shadow: 0 0 10px rgba(0,0,0,.4); animation: mk-wipe-line 7s ease-in-out infinite; }
+  /* website: the page loads in, the hero breathes, the tiles fill */
+  .mk-site .mk-hero { animation: mk-drift 7s ease-in-out infinite; }
+  .mk-site .mk-hero p { animation: mk-land 7s var(--ease-out) infinite; }
+  .mk-site .mk-tiles span { animation: mk-fade 7s ease infinite; }
+  .mk-site .mk-tiles span:nth-child(2) { animation-delay: .15s; }
+  .mk-site .mk-tiles span:nth-child(3) { animation-delay: .3s; }
+  /* social feed: new posts appear one by one */
+  .mk-tilesq span { animation: mk-tile 7s var(--ease-out) infinite; }
+  .mk-tilesq span:nth-child(2) { animation-delay: .25s; }
+  .mk-tilesq span:nth-child(3) { animation-delay: .5s; }
+  .mk-tilesq span:nth-child(4) { animation-delay: .75s; }
+  .mk-tilesq span:nth-child(5) { animation-delay: 1s; }
+  .mk-tilesq span:nth-child(6) { animation-delay: 1.25s; }
+  .mk-follow { animation: mk-pulse 7s ease infinite; }
+}
+@keyframes mk-type { 0%, 4% { max-width: 0; } 32%, 100% { max-width: 100%; } }
+@keyframes mk-blink { 50% { opacity: 0; } }
+@keyframes mk-land { 0%, 34% { opacity: 0; transform: translateY(12px) scale(.97); } 44%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-4px); } }
+@keyframes mk-fade { 0%, 42% { opacity: 0; } 52%, 92% { opacity: .45; } 100% { opacity: 0; } }
+@keyframes mk-pop { 0%, 44% { transform: scale(0); } 52% { transform: scale(1.15); } 58%, 92% { transform: scale(1); } 100% { transform: scale(0); } }
+@keyframes mk-drop { 0%, 6% { opacity: 0; translate: 0 -18px; } 16%, 92% { opacity: 1; translate: 0 0; } 100% { opacity: 0; } }
+@keyframes mk-drop-main { 0%, 10% { opacity: 0; translate: 0 -26px; } 20% { opacity: 1; translate: 0 2px; } 24% { translate: 0 -6px; } 28%, 92% { opacity: 1; translate: 0 0; } 100% { opacity: 0; } }
+@keyframes mk-pulse { 0%, 58% { box-shadow: 0 0 0 0 rgba(200,16,46,.55); } 70% { box-shadow: 0 0 0 10px rgba(200,16,46,0); } 71%, 100% { box-shadow: 0 0 0 0 rgba(200,16,46,0); } }
+@keyframes mk-scrollin { 0% { opacity: 0; transform: translateY(26px); } 12%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-10px); } }
+@keyframes mk-drift { 0% { background-size: 100%; } 50% { background-size: 112%; } 100% { background-size: 100%; } }
+@keyframes mk-wipe { 0%, 15% { clip-path: inset(0 0 0 100%); } 55%, 85% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 0 0 100%); } }
+@keyframes mk-wipe-line { 0%, 15% { left: 100%; } 55%, 85% { left: 0%; } 100% { left: 100%; } }
+@keyframes mk-tile { 0%, 4% { opacity: 0; transform: scale(.85); } 14%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 
 /* 2. package */
 .pr-pack-sec { padding: clamp(24px, 4vw, 48px) 0; }

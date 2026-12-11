@@ -52,7 +52,7 @@ export default async function PricingPage({ params }) {
           {/* 1. Hero: the industry photo full width with the headline on it */}
           <section className="pr-hb" style={{ '--hb': `url(${p.photo}.webp)`, '--hbm': `url(${p.photo}-m.webp)` }}>
             <div className="pr-wrap pr-hb-in">
-              <p className="pr-eyebrow">Pricing · {p.industry}</p>
+              <p className="pr-eyebrow">{p.industry}</p>
               <h1>{p.h1}</h1>
               <p className="pr-sub">{p.sub}</p>
               <Book>Book a call</Book>
@@ -133,7 +133,7 @@ export default async function PricingPage({ params }) {
             <section className="pr-hero">
               <div className="pr-wrap pr-hero-in">
                 <div className="pr-hero-copy">
-                  <p className="pr-eyebrow"><span className="pr-ic"><Icon name={p.icon} size={20} /></span>Pricing · {p.industry}</p>
+                  <p className="pr-eyebrow"><span className="pr-ic"><Icon name={p.icon} size={20} /></span>{p.industry}</p>
                   <h1>{p.h1}</h1>
                   <p className="pr-sub">{p.sub}</p>
                   <div className="pr-hero-act">

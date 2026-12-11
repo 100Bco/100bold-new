@@ -9,7 +9,7 @@ const Stars = ({ n = 5 }) => (
 export function SearchMock({ m }) {
   return (
     <div className="mk mk-search">
-      <div className="mk-bar"><span className="mk-glass" />{m.query}</div>
+      <div className="mk-bar"><span className="mk-glass" /><span className="mk-typed" style={{ '--n': m.query.length }}>{m.query}</span><span className="mk-caret" /></div>
       <div className="mk-res top">
         <span className="mk-tag">#1 result</span>
         <p className="mk-url">{m.domain} › {m.path}</p>
@@ -55,8 +55,9 @@ export function FeedMock({ m }) {
       <p className="mk-copy">{m.copy}</p>
       {m.before ? (
         <div className="mk-media mk-ba">
-          <span style={{ backgroundImage: `url(${m.before})` }}><em>Before</em></span>
-          <span style={{ backgroundImage: `url(${m.image})` }}><em>After</em></span>
+          <span className="b" style={{ backgroundImage: `url(${m.before})` }}><em>Before</em></span>
+          <span className="a" style={{ backgroundImage: `url(${m.image})` }}><em>After</em></span>
+          <i className="mk-wipe" />
         </div>
       ) : (
         <div className="mk-media" style={{ backgroundImage: `url(${m.image})` }} />
