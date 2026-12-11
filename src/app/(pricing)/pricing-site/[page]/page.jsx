@@ -63,10 +63,10 @@ export default async function PricingPage({ params }) {
           <section className="pr-core-sec" aria-labelledby="core-h">
             <div className="pr-wrap">
               <div className="pr-head">
-                <h2 id="core-h">What {p.industry.toLowerCase()} firms need most</h2>
-                <p>Start with the services that bring in cases. Add the rest when you are ready.</p>
+                <h2 id="core-h">{p.coreH}</h2>
+                <p>{p.coreSub}</p>
               </div>
-              <div className="pr-core">
+              <div className={`pr-core n${p.core.length}`}>
                 {p.core.map((c) => (
                   <article key={c.name} className="pr-cc">
                     <div className="pr-cc-img"><Mockup type={c.mock} m={c.m} /></div>

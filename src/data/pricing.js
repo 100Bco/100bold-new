@@ -27,6 +27,20 @@ export const pricingPages = [
     sub: 'Full-stack US marketing, one team. Month to month.',
     pack: { badge: 'Recommended for growing companies', name: 'Foundation', price: '$7,000', per: '/ month', note: '+ $3,000 one-time website build', cta: 'Get Foundation',
       items: ['SEO', 'Google Business Profile', 'Client Reactivation (Email Marketing, CRM)', 'Website build', 'Free rebranding: logo, colors, templates'] },
+    coreH: 'What growing companies need most', coreSub: 'Start with the services that bring in revenue. Add the rest when you are ready.',
+    cta: { h: 'Ready to grow faster?', sub: 'Tell us where you want to grow. We will map out the plan in one free call.' },
+    core: [
+      { name: 'SEO', price: '$4,000 / mo', mock: 'search', m: { query: 'best home services company near me', domain: 'yourcompany.com', path: 'services', firm: 'Your Company', title: 'Trusted Local Experts', snippet: 'Licensed, insured and booked by thousands of local customers. Get a quote today.', other: 'competitor.com' },
+        why: 'Your next customer is comparing you on Google right now. Rank for the searches that bring revenue, not just traffic, and stay there as you grow.' },
+      { name: 'Website build', price: '$3,000 one-time', mock: 'site', m: { domain: 'yourcompany.com', brand: 'Your Company', headline: 'The team your neighbors already trust', button: 'Book a call', image: '/pricing/standard-hero-m.webp' },
+        why: 'A company your size can\'t look smaller online than it is. A fast, sharp site closes the gap between your reputation and your first impression.' },
+      { name: 'Meta Ads', price: '$2,500 / mo', fee: true, mock: 'feed', m: { firm: 'Your Company', initials: 'YC', copy: 'Planning a project this season? See why local businesses choose us.', image: '/pricing/standard-hero-m.webp', domain: 'yourcompany.com', headline: 'Get a free quote', button: 'Learn more' },
+        why: 'Reach the right buyers in your area before they start searching, then follow up with everyone who visited your site and didn\'t call.' },
+      { name: 'Social Management', price: '$2,500 / mo', mock: 'grid', m: { handle: 'yourcompany', initials: 'YC', stats: '4 posts a week · 12.4k followers', tiles: [
+          { img: '/pricing/standard-hero-m.webp', pos: '70% 50%' }, { text: 'Project of the month', bg: '#C8102E' }, { img: '/pricing/trades-hero-m.webp', pos: '50% 60%' },
+          { text: 'Customer spotlight', bg: '#1A1816' }, { img: '/pricing/standard-hero-m.webp', pos: '15% 40%' }, { text: 'Meet the team', bg: '#E9DFD2' } ] },
+        why: 'Buyers check your pages before they call. An active, consistent feed tells them you are busy, trusted and still growing.' },
+    ],
     rows: [
       row('seo', '$4,000 / mo', { hot: true }), row('gbp', '$2,500 / mo', { hot: true }), row('web', '$3,000 one-time', { hot: true }),
       row('meta', '$2,500 / mo', { fee: true }), row('social', '$2,500 / mo'), row('yt', '$1,500 / mo', { fee: true }),
@@ -43,6 +57,7 @@ export const pricingPages = [
     pack: { badge: 'Recommended for personal injury law firms', name: 'PI Growth', price: '$8,000', per: '/ month', note: 'Save $1,000 a month against buying each one on its own', cta: 'Get PI Growth',
       items: ['SEO', 'Google Business Profile', 'Meta Ads'] },
     // the services this industry needs most, each with why it wins cases; everything else is an add-on
+    coreH: 'What personal injury law firms need most', coreSub: 'Start with the services that bring in cases. Add the rest when you are ready.',
     cta: { h: 'Ready to sign more cases?', sub: 'Tell us where you want to grow. We will map out the plan in one free call.' },
     core: [
       { name: 'SEO', price: '$4,000 / mo', mock: 'search', m: { query: 'car accident lawyer near me', domain: 'yourfirm.com', path: 'car-accidents', firm: 'Your Firm', title: 'Car Accident Lawyers', snippet: 'Hurt in a crash? Free case review today. No fee unless we win.' },
@@ -67,6 +82,14 @@ export const pricingPages = [
     sub: 'Already have a website? We make it work harder, then bring patients to it. Month to month.',
     pack: { badge: 'Recommended for medical practices', name: 'Medical Growth', price: '$8,000', per: '/ month', note: '+ website refresh, custom quote', cta: 'Get Medical Growth',
       items: ['Website refresh', 'SEO', 'YouTube Ads', 'Google Business Profile'] },
+    coreH: 'What medical practices need most', coreSub: 'Start with the services that bring in patients. Add the rest when you are ready.',
+    cta: { h: 'Ready to fill more appointments?', sub: 'Tell us where you want to grow. We will map out the plan in one free call.' },
+    core: [
+      { name: 'SEO', price: '$4,000 / mo', mock: 'search', m: { query: 'primary care doctor near me', domain: 'yourpractice.com', path: 'primary-care', firm: 'Your Practice', title: 'Primary & Urgent Care', snippet: 'New patients welcome. Same-day visits and most insurance accepted.', other: 'otherclinic.com' },
+        why: 'Patients search their symptoms and "near me" before they ever call. Show up first for the treatments you want more of, in the neighborhoods you serve.' },
+      { name: 'Google Business Profile', price: '$2,500 / mo', mock: 'map', m: { firm: 'Your Practice Medical Clinic', category: 'Medical clinic', open: 'Open today · 8 AM to 6 PM', button: 'Book', other: 'Another Clinic' },
+        why: 'Most new patients pick a practice from the map: closest, best reviewed, open now. We keep your listing, photos and reviews working every week.' },
+    ],
     rows: [
       row('refresh', 'Custom quote', { hot: true }), row('seo', '$4,000 / mo', { hot: true }), row('yt', '$1,500 / mo', { hot: true, fee: true }),
       row('gbp', '$2,500 / mo', { hot: true }), row('web', '$3,000 one-time'), row('meta', '$2,500 / mo', { fee: true }),
@@ -82,6 +105,16 @@ export const pricingPages = [
     sub: 'Show your best work and get more jobs nearby. Month to month.',
     pack: { badge: 'Recommended for local trades', name: 'Trade Growth', price: '$5,000', per: '/ month', note: '+ $3,000 one-time website build', cta: 'Get Trade Growth',
       items: ['Website with project portfolio', 'YouTube Ads', 'Google Business Profile', 'SEO'] },
+    coreH: 'What contractors need most', coreSub: 'Start with the services that bring in jobs. Add the rest when you are ready.',
+    cta: { h: 'Ready to book more jobs?', sub: 'Tell us where you want to grow. We will map out the plan in one free call.' },
+    core: [
+      { name: 'Website build', price: '$3,000 one-time', mock: 'site', m: { domain: 'houghgc.com', shot: '/websites/houghgc.jpg', badge: 'First inquiry in 24 hours' },
+        why: 'Hough General Contractors used to explain every past job to every new lead, one by one. Now they send one link with all their projects on it. Within 24 hours of going live, the first inquiry came in.' },
+      { name: 'Google Business Profile', price: '$1,500 / mo', mock: 'map', m: { firm: 'Your Company Construction', category: 'General contractor', open: 'Open today · 7 AM to 6 PM', button: 'Call', other: 'Another Builder' },
+        why: 'Homeowners hire who they find on the map with real project photos and fresh reviews. We post your work every week so you are the one they call.' },
+      { name: 'Meta Ads', price: '$1,500 / mo', fee: true, mock: 'feed', m: { firm: 'Your Company Construction', initials: 'YC', copy: 'Finished this one last week. Swipe to see where it started.', before: '/pricing/trades-hero-m.webp', image: '/pricing/cards/trades-after.webp', domain: 'yourcompany.com', headline: 'Get a free estimate', button: 'Learn more' },
+        why: 'Show your best before-and-after work to homeowners nearby, right when they are planning a project, so you get the job before they ask for three quotes.' },
+    ],
     rows: [
       row('web', '$3,000 one-time', { hot: true, what: 'A fast website with a portfolio of your projects, built to turn visitors into calls.' }),
       row('yt', '$1,000 / mo', { hot: true, fee: true }), row('gbp', '$1,500 / mo', { hot: true }), row('seo', '$3,000 / mo', { hot: true }),
@@ -98,6 +131,18 @@ export const pricingPages = [
     sub: 'More clients through the door, at a price that fits a salon. Month to month.',
     pack: { badge: 'Recommended for nail salons', name: 'Salon Pack', price: '$2,000', per: '/ month', note: 'Website included free', cta: 'Get Salon Pack',
       items: ['Google Business Profile', 'Social Management (Facebook, Instagram)', 'Meta Ads', 'Simple website, free'] },
+    coreH: 'What nail salons need most', coreSub: 'Start with the services that bring in clients. Add the rest when you are ready.',
+    cta: { h: 'Ready to fill more chairs?', sub: 'Tell us where you want to grow. We will map out the plan in one free call.' },
+    core: [
+      { name: 'Google Business Profile', price: '$800 / mo', mock: 'map', m: { firm: 'Your Salon Nail Studio', category: 'Nail salon', open: 'Open today · 10 AM to 7 PM', button: 'Book', other: 'Another Salon' },
+        why: '"Nail salon near me" is how most new clients find you. More photos and fresh reviews put your salon at the top of the map.' },
+      { name: 'Social Management', price: '$1,000 / mo', mock: 'grid', m: { handle: 'yoursalon.nails', initials: 'YS', stats: '5 posts a week · 8.1k followers', tiles: [
+          { img: '/pricing/nail-hero-m.webp', pos: '20% 40%' }, { text: 'New fall sets', bg: '#C8102E' }, { img: '/pricing/nail-hero-m.webp', pos: '75% 70%' },
+          { text: 'Gel-X, 3 ways', bg: '#E8C7C8' }, { img: '/pricing/nail-hero-m.webp', pos: '50% 90%' }, { text: 'Book your spot', bg: '#1A1816' } ] },
+        why: 'Clients choose a salon by its nail art. We post your best sets every week so your feed books appointments for you.' },
+      { name: 'Meta Ads', price: '$800 / mo', fee: true, mock: 'feed', m: { firm: 'Your Salon Nail Studio', initials: 'YS', copy: 'First visit? Enjoy a welcome offer on your first gel set this week.', image: '/pricing/nail-hero-m.webp', domain: 'yoursalon.com', headline: 'Book your first visit', button: 'Book now' },
+        why: 'Reach women within a few miles of your salon with a first-visit offer. Slow weekdays become booked chairs.' },
+    ],
     rows: [
       row('gbp', '$800 / mo', { hot: true }), row('social', '$1,000 / mo', { hot: true }), row('meta', '$800 / mo', { hot: true, fee: true }),
       row('web', '$1,000 one-time', { what: 'A simple website with your services, prices and booking link.' }),
