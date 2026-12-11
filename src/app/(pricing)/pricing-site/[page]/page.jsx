@@ -3,6 +3,7 @@ import Icon from '@/components/pricing/Icon'
 import HowWeWork from '@/components/pricing/HowWeWork'
 import HeroScroll from '@/components/pricing/HeroScroll'
 import { pricingPages, pricingBySlug, howWeWork, groupsFor, BOOK_URL } from '@/data/pricing'
+import { company } from '@/data/company'
 
 /* One pricing page. Served at its own subdomain (middleware rewrites e.g. pi-law-pricing.100bold.co/ to here) */
 
@@ -40,19 +41,9 @@ export default async function PricingPage({ params }) {
     <>
       <header className="pr-top">
         <div className="pr-wrap pr-top-in">
-          <a href="https://100bold.co/" className="pr-logo" aria-label="100Bold home"><img src="/100BOLD - OP3-09 (1).png" alt="100Bold" /></a>
-          <nav className="pr-nav" aria-label="Pricing by industry">
-            {pricingPages.map((x) => (
-              <a key={x.slug} href={`https://${x.host}/`} className={x.slug === p.slug ? 'on' : ''} aria-current={x.slug === p.slug ? 'page' : undefined}>{x.nav}</a>
-            ))}
-          </nav>
+          <span className="pr-logo"><img src="/100BOLD - OP3-09 (1).png" alt="100Bold" /></span>
           <a href={BOOK_URL} className="pr-btn pr-btn-dark pr-top-cta">Book a call</a>
         </div>
-        <nav className="pr-mnav" aria-label="Pricing by industry">
-          {pricingPages.map((x) => (
-            <a key={x.slug} href={`https://${x.host}/`} className={x.slug === p.slug ? 'on' : ''}>{x.nav}</a>
-          ))}
-        </nav>
       </header>
 
       <main id="main">
@@ -157,11 +148,41 @@ export default async function PricingPage({ params }) {
       </main>
 
       <footer className="pr-footer">
-        <div className="pr-wrap pr-footer-in">
-          <a href="https://100bold.co/" className="pr-logo" aria-label="100Bold home"><img src="/100BOLD - OP3-09 (1).png" alt="100Bold" /></a>
-          <p>100Bold · Austin, Texas · Hanoi</p>
-          <p className="pr-legal"><a href="https://100bold.co/privacy">Privacy</a> · <a href="https://100bold.co/terms">Terms</a></p>
-          <p className="pr-copy">© 2026 100Bold. Prices in USD, per brand or location.</p>
+        <div className="pr-wrap">
+          <div className="pr-foot-grid">
+            <div className="pr-foot-brand">
+              <span className="pr-logo"><img src="/100BOLD - OP3-09 (1).png" alt="100Bold" /></span>
+              <p className="pr-slogan">Start Brave. Stay Bold.</p>
+              <p>Full-stack US marketing for service businesses: SEO, Google Business Profile, ads, websites and client reactivation, run by one team.</p>
+            </div>
+            <div>
+              <p className="pr-foot-h">Talk to us</p>
+              <ul>
+                <li><a href={`tel:${company.tel}`}>{company.phone}</a></li>
+                <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
+                <li><a href={BOOK_URL} className="pr-foot-cta">Book a call <Icon name="arrow" size={16} /></a></li>
+              </ul>
+            </div>
+            <div>
+              <p className="pr-foot-h">Offices</p>
+              <ul>
+                <li><b>Austin, Texas</b><br />{company.address}</li>
+                <li><b>Hanoi, Vietnam</b></li>
+              </ul>
+            </div>
+            <div>
+              <p className="pr-foot-h">Follow</p>
+              <ul>
+                <li><a href="https://www.linkedin.com/company/100bold" target="_blank" rel="noopener">LinkedIn</a></li>
+                <li><a href="https://www.facebook.com/100bold.co" target="_blank" rel="noopener">Facebook</a></li>
+                <li><a href="https://www.instagram.com/100bold.co/" target="_blank" rel="noopener">Instagram</a></li>
+              </ul>
+            </div>
+          </div>
+          <div className="pr-foot-base">
+            <p>© 2026 100Bold. Prices in USD, per brand or location.</p>
+            <p className="pr-legal"><a href="https://100bold.co/privacy">Privacy</a> · <a href="https://100bold.co/terms">Terms</a></p>
+          </div>
         </div>
       </footer>
     </>
