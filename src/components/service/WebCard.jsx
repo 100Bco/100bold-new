@@ -65,7 +65,7 @@ export default function WebCard({ s, host, sub, eager }) {
       </div>
       <div className="wg-meta">
         <div className="wg-top">
-          <h2>{s.name}</h2>
+          <h3>{s.name}</h3>
           <span className="wg-go" aria-hidden="true">↗</span>
         </div>
         <p className="wg-sub">{sub}</p>

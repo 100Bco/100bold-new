@@ -40,14 +40,33 @@ export default function WebGallery({ active }) {
           ))}
         </nav>
 
-        <ul className="wg-grid">
-          {list.map((s, n) => (
-            <li key={s.slug} className="wg-card">
-              <WebCard s={s} host={host(s.url)} sub={`${industryBySlug[s.industry].short} · ${s.place}`} eager={n < 2} />
-            </li>
-          ))}
-        </ul>
+        {active ? (
+          <Grid list={list} />
+        ) : (
+          /* "All": one block per industry, most sites first, so similar work sits together */
+          activeIndustries.map((i, g) => (
+            <section key={i.slug} className="wg-group" aria-labelledby={`wg-g-${i.slug}`}>
+              <div className="wg-group-head">
+                <h2 id={`wg-g-${i.slug}`}>{i.name}<i>{i.count}</i></h2>
+                <Link href={`/services/web-design/${i.slug}`} className="wg-group-link">Industry page →</Link>
+              </div>
+              <Grid list={sitesFor(i.slug)} eagerFirst={g === 0} />
+            </section>
+          ))
+        )}
       </div>
     </section>
+  )
+}
+
+function Grid({ list, eagerFirst = true }) {
+  return (
+    <ul className="wg-grid">
+      {list.map((s, n) => (
+        <li key={s.slug} className="wg-card">
+          <WebCard s={s} host={host(s.url)} sub={`${industryBySlug[s.industry].short} · ${s.place}`} eager={eagerFirst && n < 3} />
+        </li>
+      ))}
+    </ul>
   )
 }

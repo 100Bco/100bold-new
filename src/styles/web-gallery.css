@@ -26,7 +26,7 @@
 
 .wg-meta { padding: 18px 4px 0; }
 .wg-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
-.wg-top h2 { font: 800 clamp(19px, 1.45vw, 23px) 'Archivo', sans-serif; letter-spacing: -.035em; line-height: 1.1; transition: color .3s; }
+.wg-top h3 { font: 800 clamp(19px, 1.45vw, 23px) 'Archivo', sans-serif; letter-spacing: -.035em; line-height: 1.1; transition: color .3s; }
 .wg-go { font-size: 20px; color: var(--text-3); transition: color .3s, transform .4s var(--ease-out); }
 .wg-sub { margin-top: 6px; font-size: 11px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--red); }
 .wg-line { margin-top: 8px; font-size: 14px; line-height: 1.55; color: var(--text-2); max-width: 560px; }
@@ -34,7 +34,7 @@
 @media (hover: hover) and (pointer: fine) {
   .wg-link:hover .wg-frame { transform: translateY(-6px); }
   .wg-link:hover .wg-prog { opacity: 1; }
-  .wg-link:hover h2 { color: var(--red); }
+  .wg-link:hover h3 { color: var(--red); }
   .wg-link:hover .wg-go { color: var(--red); transform: translate(3px, -3px); }
 }
 .wg-link:focus-visible { outline: 2px solid var(--red); outline-offset: 6px; border-radius: 20px; }
@@ -51,3 +51,11 @@
   .wg-filter::-webkit-scrollbar { display: none; }
   .wg-filter a { flex: none; }
 }
+
+/* "All" view: grouped by industry */
+.wg-group + .wg-group { margin-top: clamp(56px, 7vw, 96px); }
+.wg-group-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; margin-bottom: clamp(20px, 2.6vw, 32px); border-bottom: 1px solid rgba(26,24,22,.1); }
+.wg-group-head h2 { display: flex; align-items: baseline; gap: 10px; font: 800 clamp(24px, 2.2vw, 34px) 'Archivo', sans-serif; letter-spacing: -.04em; line-height: 1.05; }
+.wg-group-head h2 i { font-style: normal; font-size: 13px; font-weight: 700; letter-spacing: 0; color: var(--text-3); }
+.wg-group-link { flex: none; font-size: 14px; font-weight: 700; color: var(--red); border-bottom: 1px solid transparent; transition: border-color .3s; }
+.wg-group-link:hover { border-color: var(--red); }
