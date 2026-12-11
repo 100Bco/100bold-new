@@ -108,8 +108,8 @@ export const pricingPages = [
     coreH: 'What contractors need most', coreSub: 'Start with the services that bring in jobs. Add the rest when you are ready.',
     cta: { h: 'Ready to book more jobs?', sub: 'Tell us where you want to grow. We will map out the plan in one free call.' },
     core: [
-      { name: 'Website build', price: '$3,000 one-time', mock: 'site', m: { domain: 'houghgc.com', shot: '/websites/houghgc.jpg', badge: 'First inquiry in 24 hours' },
-        why: 'Hough General Contractors used to explain every past job to every new lead, one by one. Now they send one link with all their projects on it. Within 24 hours of going live, the first inquiry came in.' },
+      { name: 'Website build', price: '$3,000 one-time', mock: 'site', m: { domain: 'yourcompany.com', brand: 'Your Company', headline: 'Homes built right, start to finish', button: 'Get an estimate', image: '/pricing/cards/trades-after.webp' },
+        why: 'Most contractors still explain every past job to every new lead, one by one. A site with your project portfolio does it for you: send one link and every project, review and estimate form is right there.' },
       { name: 'Google Business Profile', price: '$1,500 / mo', mock: 'map', m: { firm: 'Your Company Construction', category: 'General contractor', open: 'Open today · 7 AM to 6 PM', button: 'Call', other: 'Another Builder' },
         why: 'Homeowners hire who they find on the map with real project photos and fresh reviews. We post your work every week so you are the one they call.' },
       { name: 'Meta Ads', price: '$1,500 / mo', fee: true, mock: 'feed', m: { firm: 'Your Company Construction', initials: 'YC', copy: 'Finished this one last week. Swipe to see where it started.', before: '/pricing/trades-hero-m.webp', image: '/pricing/cards/trades-after.webp', domain: 'yourcompany.com', headline: 'Get a free estimate', button: 'Learn more' },
