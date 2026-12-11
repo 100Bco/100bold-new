@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import Icon from '@/components/pricing/Icon'
-import { pricingPages, pricingBySlug, howWeWork, BOOK_URL } from '@/data/pricing'
+import HowWeWork from '@/components/pricing/HowWeWork'
+import { pricingPages, pricingBySlug, howWeWork, groupsFor, BOOK_URL } from '@/data/pricing'
 
 /* One pricing page. Served at its own subdomain (middleware rewrites e.g. pi-law-pricing.100bold.co/ to here) */
 
@@ -54,21 +55,25 @@ export default async function PricingPage({ params }) {
       </header>
 
       <main id="main">
-        {/* 1. Hero */}
-        <section className={'pr-hero' + (p.hero ? '' : ' no-img')}>
+        {/* 1. Hero: the industry's 3D object on a cream stage, with the deal's key facts floating around it */}
+        <section className="pr-hero">
           <div className="pr-wrap pr-hero-in">
             <div className="pr-hero-copy">
               <p className="pr-eyebrow"><span className="pr-ic"><Icon name={p.icon} size={20} /></span>Pricing · {p.industry}</p>
               <h1>{p.h1}</h1>
               <p className="pr-sub">{p.sub}</p>
-              <Book>Book a call</Book>
-            </div>
-            {p.hero && (
-              <div className="pr-hero-img">
-                <img src={p.hero} alt="" width={1200} height={900} />
-                <span className="pr-hero-tag"><Icon name={p.icon} size={18} />{p.industry}</span>
+              <div className="pr-hero-act">
+                <Book>Book a call</Book>
+                <p className="pr-from"><span>{p.pack.name} from</span><b>{p.pack.price}</b><span>{p.pack.per.replace('/ ', '/')}</span></p>
               </div>
-            )}
+            </div>
+            <div className="pr-stage" aria-hidden="true">
+              <span className="pr-ring" />
+              <img className="pr-obj" src={`/pricing/3d/${p.obj}.webp`} alt="" width={682} height={576} />
+              <span className="pr-chip c1"><Icon name="calendar" size={16} />Month to month</span>
+              <span className="pr-chip c2"><Icon name="key" size={16} />You own everything</span>
+              <span className="pr-chip c3"><Icon name="check" size={16} />{p.pack.items.length} services in {p.pack.name}</span>
+            </div>
           </div>
         </section>
 
@@ -100,16 +105,30 @@ export default async function PricingPage({ params }) {
               <h2 id="all-h">Every service, one price list</h2>
               <p>Start with what you need most. Add any service when you are ready.</p>
             </div>
-            <div className="pr-table" role="table" aria-label="All services and prices">
-              <div className="pr-tr pr-th" role="row">
-                <span role="columnheader">Service</span><span role="columnheader">What you get</span><span role="columnheader">Price</span>
-              </div>
-              {p.rows.map((r) => (
-                <div key={r.name} className={'pr-tr' + (r.hot ? ' hot' : '')} role="row">
-                  <span role="cell" className="pr-svc">{r.name}{r.hot && <em>Most needed</em>}</span>
-                  <span role="cell" className="pr-what">{r.what}</span>
-                  <span role="cell" className="pr-amt">{r.price}{r.fee && <sup>*</sup>}</span>
-                </div>
+            <div className="pr-groups">
+              {groupsFor(p).map((g) => (
+                <article key={g.key} className={'pr-group' + (g.hot ? ' hot' : '')}>
+                  <header className="pr-group-head">
+                    <div className="pr-group-obj"><img src={`/pricing/3d/${g.obj}.webp`} alt="" width={682} height={576} loading="lazy" /></div>
+                    <div>
+                      <h3>{g.title}</h3>
+                      <p>{g.line}</p>
+                    </div>
+                  </header>
+                  <ul>
+                    {g.rows.map((r) => (
+                      <li key={r.name} className={r.hot ? 'hot' : ''}>
+                        <details>
+                          <summary>
+                            <span className="pr-svc">{r.name}{r.hot && <em>Most needed</em>}</span>
+                            <span className="pr-pill">{r.price}{r.fee && <sup>*</sup>}</span>
+                          </summary>
+                          <p>{r.what}</p>
+                        </details>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
               ))}
             </div>
             {hasFee && <p className="pr-foot">* Management fee. Ad spend is paid directly to the platform and is not included.</p>}
@@ -117,14 +136,7 @@ export default async function PricingPage({ params }) {
         </section>
 
         {/* 4. How we work */}
-        <section className="pr-how" aria-labelledby="how-h">
-          <div className="pr-wrap">
-            <h2 id="how-h">How we work</h2>
-            <ul>
-              {howWeWork.map((h) => <li key={h.text}><span className="pr-ic"><Icon name={h.icon} size={22} /></span>{h.text}</li>)}
-            </ul>
-          </div>
-        </section>
+        <HowWeWork items={howWeWork} />
 
         {/* 5. Final CTA */}
         <section className="pr-cta">

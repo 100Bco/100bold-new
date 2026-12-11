@@ -19,7 +19,7 @@ const row = (k, price, opts = {}) => ({ ...S[k], price, ...opts })
 
 export const pricingPages = [
   {
-    slug: 'standard', host: 'pricing.100bold.co', nav: 'Overview', icon: 'growth',
+    slug: 'standard', host: 'pricing.100bold.co', nav: 'Overview', icon: 'growth', obj: 'growth',
     title: '100Bold Pricing | Full-Stack Marketing Services',
     description: 'Simple monthly pricing for growing companies: SEO, Google Business Profile, Website build and more. Month to month, no long-term contract.',
     industry: 'Growing companies', ogTitle: 'Marketing pricing',
@@ -34,7 +34,7 @@ export const pricingPages = [
     ],
   },
   {
-    slug: 'pi-law', host: 'pi-law-pricing.100bold.co', nav: 'PI Law', icon: 'law',
+    slug: 'pi-law', host: 'pi-law-pricing.100bold.co', nav: 'PI Law', icon: 'law', obj: 'law',
     title: 'Marketing Pricing for Personal Injury Law Firms | 100Bold',
     description: 'Simple monthly pricing for personal injury law firms: SEO, Google Business Profile, YouTube Ads and more. Month to month, no long-term contract.',
     industry: 'Personal injury law', ogTitle: 'Pricing for personal injury law firms', hero: '/pricing/pi-law.jpg',
@@ -49,7 +49,7 @@ export const pricingPages = [
     ],
   },
   {
-    slug: 'medical', host: 'medical-pricing.100bold.co', nav: 'Medical', icon: 'medical',
+    slug: 'medical', host: 'medical-pricing.100bold.co', nav: 'Medical', icon: 'medical', obj: 'medical',
     title: 'Marketing Pricing for Medical Practices | 100Bold',
     description: 'Simple monthly pricing for medical practices: Website refresh, SEO, YouTube Ads, Google Business Profile and more. Month to month, no long-term contract.',
     industry: 'Medical practices', ogTitle: 'Pricing for medical practices',
@@ -64,7 +64,7 @@ export const pricingPages = [
     ],
   },
   {
-    slug: 'trades', host: 'trades-pricing.100bold.co', nav: 'Trades', icon: 'trades',
+    slug: 'trades', host: 'trades-pricing.100bold.co', nav: 'Trades', icon: 'trades', obj: 'trades',
     title: 'Marketing Pricing for Contractors & Local Trades | 100Bold',
     description: 'Simple monthly pricing for local trades: Website build, YouTube Ads, Google Business Profile, SEO and more. Month to month, no long-term contract.',
     industry: 'Contractors & local trades', ogTitle: 'Pricing for local trades',
@@ -80,7 +80,7 @@ export const pricingPages = [
     ],
   },
   {
-    slug: 'nail', host: 'nail-pricing.100bold.co', nav: 'Nail', icon: 'nail',
+    slug: 'nail', host: 'nail-pricing.100bold.co', nav: 'Nail', icon: 'nail', obj: 'nail',
     title: 'Marketing Pricing for Nail Salons | 100Bold',
     description: 'Simple monthly pricing for nail salons: Google Business Profile, Social Management, Meta Ads and more. Month to month, no long-term contract.',
     industry: 'Nail salons', ogTitle: 'Pricing for nail salons',
@@ -101,7 +101,26 @@ export const pricingBySlug = Object.fromEntries(pricingPages.map((p) => [p.slug,
 export const pricingByHost = Object.fromEntries(pricingPages.map((p) => [p.host, p]))
 
 export const howWeWork = [
-  { icon: 'calendar', text: 'Month to month. No long-term contract.' },
-  { icon: 'key', text: 'Every account, domain, listing and file stays in your name.' },
-  { icon: 'eye', text: 'Ad budgets go straight to the platform. You see every dollar.' },
+  { obj: 'calendar', title: 'Month to month', text: 'Month to month. No long-term contract.' },
+  { obj: 'key', title: 'You own everything', text: 'Every account, domain, listing and file stays in your name.' },
+  { obj: 'wallet', title: 'You see every dollar', text: 'Ad budgets go straight to the platform. You see every dollar.' },
 ]
+
+/* The price list, grouped so it reads at a glance. Groups holding a page's "Most needed" services come first. */
+export const serviceGroups = [
+  { key: 'found', title: 'Get found', line: 'Search, maps and AI answers.', obj: 'found', services: ['SEO', 'Google Business Profile', 'ChatGPT Ads'] },
+  { key: 'seen', title: 'Get seen', line: 'Video, ads and social.', obj: 'seen', services: ['YouTube Ads', 'Meta Ads', 'Social Management (Facebook, Instagram)'] },
+  { key: 'web', title: 'Your website', line: 'Where visitors turn into calls.', obj: 'web', services: ['Website build', 'Website refresh'] },
+  { key: 'keep', title: 'Keep clients', line: 'Bring past clients back.', obj: 'keep', services: ['Client Reactivation (Email Marketing, CRM)'] },
+]
+
+export function groupsFor(page) {
+  const byName = Object.fromEntries(page.rows.map((r, i) => [r.name, { ...r, i }]))
+  return serviceGroups
+    .map((g) => {
+      const rows = g.services.map((n) => byName[n]).filter(Boolean).sort((a, b) => (b.hot ? 1 : 0) - (a.hot ? 1 : 0) || a.i - b.i)
+      const firstHot = Math.min(...rows.filter((r) => r.hot).map((r) => r.i), 99)
+      return { ...g, rows, firstHot, hot: rows.some((r) => r.hot) }
+    })
+    .sort((a, b) => a.firstHot - b.firstHot)
+}
