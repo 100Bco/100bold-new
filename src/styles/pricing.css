@@ -22,7 +22,7 @@ html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
 .pr-btn-dark:hover { background: var(--red); }
 
 /* top bar */
-.pr-top { position: sticky; top: 0; z-index: 10; background: rgba(254,252,249,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.pr-top { position: sticky; top: 0; z-index: 10; background: var(--white); border-bottom: 1px solid var(--line); }
 .pr-top-in { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 72px; }
 .pr-logo img { height: 40px; width: auto; }
 
