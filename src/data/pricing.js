@@ -1,0 +1,107 @@
+/* Pricing pages: one template, five industries. Each lives on its own subdomain and is hidden from 100bold.co
+   (no links, not in the sitemap, noindex). Copy from "100Bold Pricing Pages" (Bản 2, 11/12/2026).
+   `hot` marks the "Most needed" rows; keep the row order as written. Prices with * are a management fee. */
+
+export const BOOK_URL = 'https://100bold.co/contact' // swap for the booking link when Minh sends it
+
+const S = {
+  seo: { name: 'SEO', what: 'Rank on Google and AI search for what your customers type.' },
+  gbp: { name: 'Google Business Profile', what: 'Your Google Maps listing, run every week: posts, photos, every review answered.' },
+  web: { name: 'Website build', what: 'A fast website you own, built to turn visitors into calls.' },
+  meta: { name: 'Meta Ads', what: 'Facebook and Instagram ads, aimed by area and interest.' },
+  social: { name: 'Social Management (Facebook, Instagram)', what: 'We post, reply and keep your pages active every week.' },
+  yt: { name: 'YouTube Ads', what: 'Video ads on YouTube, shown to people in your area.' },
+  gpt: { name: 'ChatGPT Ads', what: 'Show up when people ask an AI assistant for help.' },
+  crm: { name: 'Client Reactivation (Email Marketing, CRM)', what: 'Bring past customers back with emails from one customer list.' },
+  refresh: { name: 'Website refresh', what: 'Update and fix the website you already have.' },
+}
+const row = (k, price, opts = {}) => ({ ...S[k], price, ...opts })
+
+export const pricingPages = [
+  {
+    slug: 'standard', host: 'pricing.100bold.co', nav: 'Overview', icon: 'growth',
+    title: '100Bold Pricing | Full-Stack Marketing Services',
+    description: 'Simple monthly pricing for growing companies: SEO, Google Business Profile, Website build and more. Month to month, no long-term contract.',
+    industry: 'Growing companies', ogTitle: 'Marketing pricing',
+    h1: 'Marketing pricing for growing companies',
+    sub: 'Full-stack US marketing, one team. Month to month.',
+    pack: { badge: 'Recommended for growing companies', name: 'Foundation', price: '$7,000', per: '/ month', note: '+ $3,000 one-time website build', cta: 'Get Foundation',
+      items: ['SEO', 'Google Business Profile', 'Client Reactivation (Email Marketing, CRM)', 'Website build', 'Free rebranding: logo, colors, templates'] },
+    rows: [
+      row('seo', '$4,000 / mo', { hot: true }), row('gbp', '$2,500 / mo', { hot: true }), row('web', '$3,000 one-time', { hot: true }),
+      row('meta', '$2,500 / mo', { fee: true }), row('social', '$2,500 / mo'), row('yt', '$1,500 / mo', { fee: true }),
+      row('gpt', '$2,000 / mo', { fee: true }), row('crm', '$500 / mo'), row('refresh', 'Custom quote'),
+    ],
+  },
+  {
+    slug: 'pi-law', host: 'pi-law-pricing.100bold.co', nav: 'PI Law', icon: 'law',
+    title: 'Marketing Pricing for Personal Injury Law Firms | 100Bold',
+    description: 'Simple monthly pricing for personal injury law firms: SEO, Google Business Profile, YouTube Ads and more. Month to month, no long-term contract.',
+    industry: 'Personal injury law', ogTitle: 'Pricing for personal injury law firms', hero: '/pricing/pi-law.jpg',
+    h1: 'Marketing pricing for personal injury law firms',
+    sub: 'More signed cases from search, maps and video. Month to month.',
+    pack: { badge: 'Recommended for personal injury law firms', name: 'PI Growth', price: '$8,000', per: '/ month', note: '+ $3,000 one-time website build', cta: 'Get PI Growth',
+      items: ['SEO', 'Google Business Profile', 'YouTube Ads', 'Website build'] },
+    rows: [
+      row('seo', '$4,000 / mo', { hot: true }), row('gbp', '$2,500 / mo', { hot: true }), row('yt', '$1,500 / mo', { hot: true, fee: true }),
+      row('web', '$3,000 one-time'), row('gpt', '$2,000 / mo', { fee: true }), row('meta', '$2,500 / mo', { fee: true }),
+      row('social', '$2,500 / mo'), row('crm', '$500 / mo'), row('refresh', 'Custom quote'),
+    ],
+  },
+  {
+    slug: 'medical', host: 'medical-pricing.100bold.co', nav: 'Medical', icon: 'medical',
+    title: 'Marketing Pricing for Medical Practices | 100Bold',
+    description: 'Simple monthly pricing for medical practices: Website refresh, SEO, YouTube Ads, Google Business Profile and more. Month to month, no long-term contract.',
+    industry: 'Medical practices', ogTitle: 'Pricing for medical practices',
+    h1: 'Marketing pricing for medical practices',
+    sub: 'Already have a website? We make it work harder, then bring patients to it. Month to month.',
+    pack: { badge: 'Recommended for medical practices', name: 'Medical Growth', price: '$8,000', per: '/ month', note: '+ website refresh, custom quote', cta: 'Get Medical Growth',
+      items: ['Website refresh', 'SEO', 'YouTube Ads', 'Google Business Profile'] },
+    rows: [
+      row('refresh', 'Custom quote', { hot: true }), row('seo', '$4,000 / mo', { hot: true }), row('yt', '$1,500 / mo', { hot: true, fee: true }),
+      row('gbp', '$2,500 / mo', { hot: true }), row('web', '$3,000 one-time'), row('meta', '$2,500 / mo', { fee: true }),
+      row('social', '$2,500 / mo'), row('gpt', '$2,000 / mo', { fee: true }), row('crm', '$500 / mo'),
+    ],
+  },
+  {
+    slug: 'trades', host: 'trades-pricing.100bold.co', nav: 'Trades', icon: 'trades',
+    title: 'Marketing Pricing for Contractors & Local Trades | 100Bold',
+    description: 'Simple monthly pricing for local trades: Website build, YouTube Ads, Google Business Profile, SEO and more. Month to month, no long-term contract.',
+    industry: 'Contractors & local trades', ogTitle: 'Pricing for local trades',
+    h1: 'Marketing pricing for local trades',
+    sub: 'Show your best work and get more jobs nearby. Month to month.',
+    pack: { badge: 'Recommended for local trades', name: 'Trade Growth', price: '$5,000', per: '/ month', note: '+ $3,000 one-time website build', cta: 'Get Trade Growth',
+      items: ['Website with project portfolio', 'YouTube Ads', 'Google Business Profile', 'SEO'] },
+    rows: [
+      row('web', '$3,000 one-time', { hot: true, what: 'A fast website with a portfolio of your projects, built to turn visitors into calls.' }),
+      row('yt', '$1,000 / mo', { hot: true, fee: true }), row('gbp', '$1,500 / mo', { hot: true }), row('seo', '$3,000 / mo', { hot: true }),
+      row('meta', '$1,500 / mo', { fee: true }), row('social', '$1,500 / mo'), row('gpt', '$1,000 / mo', { fee: true }),
+      row('crm', '$300 / mo'), row('refresh', 'Custom quote'),
+    ],
+  },
+  {
+    slug: 'nail', host: 'nail-pricing.100bold.co', nav: 'Nail', icon: 'nail',
+    title: 'Marketing Pricing for Nail Salons | 100Bold',
+    description: 'Simple monthly pricing for nail salons: Google Business Profile, Social Management, Meta Ads and more. Month to month, no long-term contract.',
+    industry: 'Nail salons', ogTitle: 'Pricing for nail salons',
+    h1: 'Marketing pricing for nail salons',
+    sub: 'More clients through the door, at a price that fits a salon. Month to month.',
+    pack: { badge: 'Recommended for nail salons', name: 'Salon Pack', price: '$2,000', per: '/ month', note: 'Website included free', cta: 'Get Salon Pack',
+      items: ['Google Business Profile', 'Social Management (Facebook, Instagram)', 'Meta Ads', 'Simple website, free'] },
+    rows: [
+      row('gbp', '$800 / mo', { hot: true }), row('social', '$1,000 / mo', { hot: true }), row('meta', '$800 / mo', { hot: true, fee: true }),
+      row('web', '$1,000 one-time', { what: 'A simple website with your services, prices and booking link.' }),
+      row('seo', '$2,000 / mo'), row('yt', '$500 / mo', { fee: true }), row('gpt', '$800 / mo', { fee: true }),
+      row('crm', '$300 / mo'), row('refresh', 'Custom quote'),
+    ],
+  },
+]
+
+export const pricingBySlug = Object.fromEntries(pricingPages.map((p) => [p.slug, p]))
+export const pricingByHost = Object.fromEntries(pricingPages.map((p) => [p.host, p]))
+
+export const howWeWork = [
+  { icon: 'calendar', text: 'Month to month. No long-term contract.' },
+  { icon: 'key', text: 'Every account, domain, listing and file stays in your name.' },
+  { icon: 'eye', text: 'Ad budgets go straight to the platform. You see every dollar.' },
+]
