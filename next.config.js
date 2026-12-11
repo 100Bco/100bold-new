@@ -10,6 +10,8 @@ const nextConfig = {
     return [
       { source: '/privacy-policy', destination: '/privacy', permanent: true },
       { source: '/services/web-design/gifting', destination: '/services/web-design', permanent: false },
+      { source: '/services/web-design/finance', destination: '/services/web-design/investment-leadership', permanent: true },
+      { source: '/services/web-design/nonprofit', destination: '/services/web-design/investment-leadership', permanent: true },
       { source: '/cookie-policy', destination: '/privacy#cookies', permanent: true },
       { source: '/cookies', destination: '/privacy#cookies', permanent: true },
       { source: '/terms-of-use', destination: '/terms', permanent: true },

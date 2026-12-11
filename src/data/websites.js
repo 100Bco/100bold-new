@@ -3,6 +3,7 @@
    A new industry: one entry in `industries`; its page at /services/web-design/<slug> appears by itself. */
 
 export const industries = [
+  { slug: 'investment-leadership', name: 'Investment & leadership', short: 'Investment & leadership', pin: true, line: 'Investment firms, advisory platforms and leadership networks. Sites with the weight a serious partner expects, the founding story told well and a clear way to start a conversation or join.' },
   { slug: 'construction', name: 'Construction & roofing', short: 'Construction', line: 'General contractors, roofers and builders. Sites that show the work, earn trust before the site visit and turn storm-season searches into calls.' },
   { slug: 'automotive', name: 'Towing & auto', short: 'Towing & auto', line: 'Towing, salvage and auto parts. Sites built for the driver on the side of the road and the buyer hunting for one part: fast, clear and one tap to call.' },
   { slug: 'healthcare', name: 'Healthcare & dental', short: 'Healthcare', line: 'Emergency rooms, dental studios and medical practices. Sites that answer the urgent question first and make the next step obvious.' },
@@ -18,8 +19,8 @@ export const industries = [
 
 export const sites = [
   { slug: 'houghgc', name: 'Hough General Contractors', industry: 'construction', url: 'https://houghgc.com/', place: 'Austin, TX', line: 'General contractor portfolio: residential and multifamily projects, the founder story and a direct line to talk construction.', media: '/websites/houghgc' },
-  { slug: 'cailanventures', name: 'Cailan Ventures', industry: 'finance', url: 'https://cailanventures.100bold.co/', place: 'Bay Area, CA', line: 'Investment and advisory platform built on long-term partnership: selected ventures, the founder and the way they work.', media: '/websites/cailanventures' },
-  { slug: 'vlf', name: 'Vietnamese Leaders Forum', industry: 'nonprofit', url: 'https://vlf.100bold.co/', place: 'United States', line: 'Leadership network founded by Christina Bui: the founding story, the three tables, chapters and the Forum Journal.', media: '/websites/vlf' },
+  { slug: 'cailanventures', name: 'Cailan Ventures', industry: 'investment-leadership', url: 'https://cailanventures.100bold.co/', place: 'Bay Area, CA', line: 'Investment and advisory platform built on long-term partnership: selected ventures, the founder and the way they work.', media: '/websites/cailanventures' },
+  { slug: 'vlf', name: 'Vietnamese Leaders Forum', industry: 'investment-leadership', url: 'https://vlf.100bold.co/', place: 'United States', line: 'Leadership network founded by Christina Bui: the founding story, the three tables, chapters and the Forum Journal.', media: '/websites/vlf' },
   { slug: 'profusionrc', name: 'ProFusion GC', industry: 'construction', url: 'https://profusionrc.100bold.co/', place: 'Dallas–Fort Worth, TX', line: 'Roofing, storm restoration, renovations and tenant buildouts in one site, each with its own path to a quote.', media: '/websites/profusionrc' },
   { slug: 'roofline', name: 'Roofline', industry: 'construction', url: 'https://roofline.100bold.co/', place: 'Austin, TX', concept: true, line: 'Roofing concept site: a scroll-driven parallax story, a 3D roof you can take apart layer by layer and a materials guide.', media: '/websites/roofline' },
   { slug: 'roofcraft', name: 'Roofcraft', industry: 'construction', url: 'https://roofcraft.100bold.co/', place: 'Houston, TX', concept: true, line: 'Architectural roofing concept site: metal, slate and tile roofs, a try-a-new-roof-on-the-house tool and a free drone estimate.', media: '/websites/roofcraft' },
@@ -34,15 +35,12 @@ export const sites = [
   { slug: 'themark', name: 'The Mark', industry: 'professional-services', url: 'https://themark.100bold.co/', place: 'Austin, TX', line: "Done-for-you LinkedIn growth for founders and CEOs: the method, real client outcomes and an application to join.", media: '/websites/themark' },
 ]
 
-/* Shown first in the "All" view, in this order; they are not repeated in their industry blocks there */
-export const featured = ['houghgc', 'cailanventures', 'vlf']
-
 export const industryBySlug = Object.fromEntries(industries.map((i) => [i.slug, i]))
 
 /* Industries that have at least one site, most sites first (keeps the order above on ties) */
 export const activeIndustries = industries
   .map((i, n) => ({ ...i, n, count: sites.filter((s) => s.industry === i.slug).length }))
   .filter((i) => i.count > 0)
-  .sort((a, b) => b.count - a.count || a.n - b.n)
+  .sort((a, b) => (b.pin ? 1 : 0) - (a.pin ? 1 : 0) || b.count - a.count || a.n - b.n)
 
 export const sitesFor = (slug) => (slug ? sites.filter((s) => s.industry === slug) : sites)
