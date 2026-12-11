@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import Icon from '@/components/pricing/Icon'
 import HowWeWork from '@/components/pricing/HowWeWork'
+import HeroPhoto from '@/components/pricing/HeroPhoto'
 import { pricingPages, pricingBySlug, howWeWork, groupsFor, BOOK_URL } from '@/data/pricing'
 
 /* One pricing page. Served at its own subdomain (middleware rewrites e.g. pi-law-pricing.100bold.co/ to here) */
@@ -55,30 +56,55 @@ export default async function PricingPage({ params }) {
       </header>
 
       <main id="main">
-        {/* 1. Hero: the industry's 3D object on a cream stage, with the deal's key facts floating around it */}
-        <section className="pr-hero">
-          <div className="pr-wrap pr-hero-in">
-            <div className="pr-hero-copy">
-              <p className="pr-eyebrow"><span className="pr-ic"><Icon name={p.icon} size={20} /></span>Pricing · {p.industry}</p>
-              <h1>{p.h1}</h1>
-              <p className="pr-sub">{p.sub}</p>
-              <div className="pr-hero-act">
-                <Book>Book a call</Book>
-                <p className="pr-from"><span>{p.pack.name} from</span><b>{p.pack.price}</b><span>{p.pack.per.replace('/ ', '/')}</span></p>
+        {/* 1. Hero. With a photo: headline on cream, then a wide cinematic photo whose bottom edge the package card
+            overlaps, so the hero runs straight into the price. Without one: the industry's 3D object on a cream stage. */}
+        {p.photo ? (
+          <section className="pr-hero pr-hero-photo">
+            <div className="pr-wrap">
+              <div className="pr-hero-top">
+                <div>
+                  <p className="pr-eyebrow"><span className="pr-ic"><Icon name={p.icon} size={20} /></span>Pricing · {p.industry}</p>
+                  <h1>{p.h1}</h1>
+                </div>
+                <div className="pr-hero-side">
+                  <p className="pr-sub">{p.sub}</p>
+                  <div className="pr-hero-act">
+                    <Book>Book a call</Book>
+                    <p className="pr-from"><span>{p.pack.name} from</span><b>{p.pack.price}</b><span>{p.pack.per.replace('/ ', '/')}</span></p>
+                  </div>
+                </div>
+              </div>
+              <HeroPhoto src={p.photo}>
+                <span className="pr-chip c1"><Icon name="calendar" size={16} />Month to month</span>
+                <span className="pr-chip c2"><Icon name="key" size={16} />You own everything</span>
+              </HeroPhoto>
+            </div>
+          </section>
+        ) : (
+          <section className="pr-hero">
+            <div className="pr-wrap pr-hero-in">
+              <div className="pr-hero-copy">
+                <p className="pr-eyebrow"><span className="pr-ic"><Icon name={p.icon} size={20} /></span>Pricing · {p.industry}</p>
+                <h1>{p.h1}</h1>
+                <p className="pr-sub">{p.sub}</p>
+                <div className="pr-hero-act">
+                  <Book>Book a call</Book>
+                  <p className="pr-from"><span>{p.pack.name} from</span><b>{p.pack.price}</b><span>{p.pack.per.replace('/ ', '/')}</span></p>
+                </div>
+              </div>
+              <div className="pr-stage" aria-hidden="true">
+                <span className="pr-ring" />
+                <img className="pr-obj" src={`/pricing/3d/${p.obj}.webp`} alt="" width={682} height={576} />
+                <span className="pr-chip c1"><Icon name="calendar" size={16} />Month to month</span>
+                <span className="pr-chip c2"><Icon name="key" size={16} />You own everything</span>
+                <span className="pr-chip c3"><Icon name="check" size={16} />{p.pack.items.length} services in {p.pack.name}</span>
               </div>
             </div>
-            <div className="pr-stage" aria-hidden="true">
-              <span className="pr-ring" />
-              <img className="pr-obj" src={`/pricing/3d/${p.obj}.webp`} alt="" width={682} height={576} />
-              <span className="pr-chip c1"><Icon name="calendar" size={16} />Month to month</span>
-              <span className="pr-chip c2"><Icon name="key" size={16} />You own everything</span>
-              <span className="pr-chip c3"><Icon name="check" size={16} />{p.pack.items.length} services in {p.pack.name}</span>
-            </div>
-          </div>
-        </section>
+          </section>
+        )}
 
         {/* 2. Recommended package */}
-        <section className="pr-pack-sec" aria-labelledby="pack-h">
+        <section className={'pr-pack-sec' + (p.photo ? ' up' : '')} aria-labelledby="pack-h">
           <div className="pr-wrap">
             <div className="pr-pack">
               <div className="pr-pack-main">

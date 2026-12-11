@@ -37,7 +37,7 @@ export const pricingPages = [
     slug: 'pi-law', host: 'pi-law-pricing.100bold.co', nav: 'PI Law', icon: 'law', obj: 'law',
     title: 'Marketing Pricing for Personal Injury Law Firms | 100Bold',
     description: 'Simple monthly pricing for personal injury law firms: SEO, Google Business Profile, YouTube Ads and more. Month to month, no long-term contract.',
-    industry: 'Personal injury law', ogTitle: 'Pricing for personal injury law firms', hero: '/pricing/pi-law.jpg',
+    industry: 'Personal injury law', ogTitle: 'Pricing for personal injury law firms', photo: '/pricing/pi-law-hero',
     h1: 'Marketing pricing for personal injury law firms',
     sub: 'More signed cases from search, maps and video. Month to month.',
     pack: { badge: 'Recommended for personal injury law firms', name: 'PI Growth', price: '$8,000', per: '/ month', note: '+ $3,000 one-time website build', cta: 'Get PI Growth',
