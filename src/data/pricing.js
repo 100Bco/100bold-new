@@ -43,12 +43,13 @@ export const pricingPages = [
     pack: { badge: 'Recommended for personal injury law firms', name: 'PI Growth', price: '$8,000', per: '/ month', note: 'Save $1,000 a month against buying each one on its own', cta: 'Get PI Growth',
       items: ['SEO', 'Google Business Profile', 'Meta Ads'] },
     // the services this industry needs most, each with why it wins cases; everything else is an add-on
+    cta: { h: 'Ready to sign more cases?', sub: 'Tell us where you want to grow. We will map out the plan in one free call.' },
     core: [
-      { name: 'SEO', price: '$4,000 / mo', img: '/pricing/cards/pi-law-seo.webp',
+      { name: 'SEO', price: '$4,000 / mo', mock: 'search', m: { query: 'car accident lawyer near me', domain: 'yourfirm.com', path: 'car-accidents', firm: 'Your Firm', title: 'Car Accident Lawyers', snippet: 'Hurt in a crash? Free case review today. No fee unless we win.' },
         why: 'Most accident victims search Google within hours of the crash. If your firm isn\'t on page one for "car accident lawyer near me", that case goes to the firm that is.' },
-      { name: 'Google Business Profile', price: '$2,500 / mo', img: '/pricing/cards/pi-law-gbp.webp',
+      { name: 'Google Business Profile', price: '$2,500 / mo', mock: 'map', m: { firm: 'Your Firm Injury Lawyers', category: 'Injury attorney' },
         why: 'When someone is hurt, they call the firm at the top of the map with the most reviews. We keep yours active every week so you are the first call.' },
-      { name: 'Meta Ads', price: '$2,500 / mo', fee: true, img: '/pricing/cards/pi-law-meta.webp',
+      { name: 'Meta Ads', price: '$2,500 / mo', fee: true, mock: 'feed', m: { firm: 'Your Firm Injury Lawyers', copy: 'Hurt in a crash that was not your fault? You may be owed more than the insurance company is offering.', image: '/pricing/pi-law-hero-m.webp', domain: 'yourfirm.com', headline: 'Free case review today', button: 'Learn more' },
         why: 'Injured people now look for a lawyer on Facebook and Instagram, often while recovering at home. Ads put your firm in their feed before they ever search.' },
     ],
     rows: [

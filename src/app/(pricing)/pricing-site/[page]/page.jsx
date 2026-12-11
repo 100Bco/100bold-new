@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import Icon from '@/components/pricing/Icon'
 import HowWeWork from '@/components/pricing/HowWeWork'
 import HeroScroll from '@/components/pricing/HeroScroll'
+import Mockup from '@/components/pricing/Mockups'
 import { pricingPages, pricingBySlug, howWeWork, groupsFor, BOOK_URL } from '@/data/pricing'
 import { company } from '@/data/company'
 
@@ -66,25 +67,23 @@ export default async function PricingPage({ params }) {
                 <p>Start with the services that bring in cases. Add the rest when you are ready.</p>
               </div>
               <div className="pr-core">
-                {p.core.map((c, i) => (
+                {p.core.map((c) => (
                   <article key={c.name} className="pr-cc">
-                    <div className="pr-cc-img"><img src={c.img} alt="" width={960} height={717} loading={i < 3 ? 'eager' : 'lazy'} /><span>0{i + 1}</span></div>
-                    <div className="pr-cc-body">
-                      <h3>{c.name}</h3>
-                      <p className="pr-cc-price">{c.price}{c.fee && <sup>*</sup>}</p>
-                      <p className="pr-cc-why">{c.why}</p>
-                    </div>
+                    <div className="pr-cc-img"><Mockup type={c.mock} m={c.m} /></div>
+                    <h3>{c.name}</h3>
+                    <p className="pr-cc-price">{c.price}{c.fee && <sup>*</sup>}</p>
+                    <p className="pr-cc-why">{c.why}</p>
                   </article>
                 ))}
               </div>
-              <div className="pr-addons">
-                <p className="pr-addons-h">Add-ons</p>
+              <details className="pr-more">
+                <summary><span className="pr-more-plus" aria-hidden="true">+</span>See all other services</summary>
                 <ul>
                   {p.rows.filter((r) => !p.core.some((c) => c.name === r.name)).map((r) => (
                     <li key={r.name}><span>{r.name}</span><b>{r.price}{r.fee && <sup>*</sup>}</b></li>
                   ))}
                 </ul>
-              </div>
+              </details>
               {hasFee && <p className="pr-foot">* Management fee. Ad spend is paid directly to the platform and is not included.</p>}
             </div>
           </section>
@@ -117,8 +116,8 @@ export default async function PricingPage({ params }) {
           <section className="pr-cta">
             <div className="pr-wrap">
               <div className="pr-cta-box">
-                <h2>Not sure where to start?</h2>
-                <p>Tell us about your business. We will recommend a plan in one free call.</p>
+                <h2>{p.cta?.h || 'Let\'s build your plan'}</h2>
+                <p>{p.cta?.sub || 'Tell us where you want to grow. We will map out the plan in one free call.'}</p>
                 <Book>Book a call</Book>
               </div>
             </div>
