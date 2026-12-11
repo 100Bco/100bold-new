@@ -67,6 +67,25 @@ html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
 .pr-pack-sec.up .pr-wrap { padding-left: clamp(32px, 6vw, 96px); padding-right: clamp(32px, 6vw, 96px); }
 .pr-pack-sec.up .pr-pack { box-shadow: 0 40px 80px -40px rgba(26,24,22,.45); }
 
+/* 1c. scroll hero: full-screen photo that shrinks into its frame while the words rise above it */
+.pr-hs { --t: 0; --dy: 0px; --clip: inset(0 0 0 0 round 0); position: relative; height: 190vh; }
+.pr-hs-pin { position: sticky; top: 72px; height: calc(100vh - 72px); min-height: 600px; overflow: hidden; }
+.pr-hs-photo { position: absolute; inset: 0; clip-path: var(--clip); background: #1c2230; }
+.pr-hs-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 55%; transform: scale(calc(1.12 - var(--t) * .1)); }
+.pr-hs-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(14,14,18,.78) 0%, rgba(14,14,18,.35) 45%, rgba(14,14,18,.1) 100%); opacity: calc(1 - var(--t)); }
+.pr-hs-chip, .pr-hs-chip.c1, .pr-hs-chip.c2 { position: absolute; z-index: 1; left: var(--cx, 24px); top: var(--cy, 24px); right: auto; bottom: auto; opacity: calc((var(--t) - .75) * 4); animation: none; }
+.pr-hs-chip.c2 { left: calc(var(--cx, 24px) + 172px); }
+.pr-hs-layout { position: relative; height: 100%; display: flex; flex-direction: column; padding-top: clamp(24px, 4vh, 48px); }
+.pr-hs-text { position: relative; z-index: 2; transform: translateY(var(--dy)); margin-bottom: clamp(20px, 3vh, 36px); }
+.pr-hs-frame { flex: 1; min-height: 220px; }
+.pr-hs h1 { font-size: clamp(40px, 5vw, 68px); max-width: 13ch; }
+.pr-hs-text { text-shadow: 0 2px 24px rgba(0,0,0,calc(.35 - var(--tc, 0) * .35)); }
+.pr-hs-text h1, .pr-hs-text .pr-from b { color: color-mix(in srgb, var(--dark) calc(var(--tc, 0) * 100%), #fff); }
+.pr-hs-text .pr-sub, .pr-hs-text .pr-from { color: color-mix(in srgb, var(--text-2) calc(var(--tc, 0) * 100%), rgba(255,255,255,.88)); }
+.pr-hs-text .pr-eyebrow { color: color-mix(in srgb, var(--red) calc(var(--tc, 0) * 100%), #fff); }
+.pr-hs-text .pr-ic { background: color-mix(in srgb, var(--red-soft) calc(var(--tc, 0) * 100%), rgba(255,255,255,.16)); color: color-mix(in srgb, var(--red) calc(var(--tc, 0) * 100%), #fff); }
+.pr-hs + .pr-pack-sec.up { margin-top: clamp(-180px, -13vw, -90px); }
+
 /* 2. package */
 .pr-pack-sec { padding: clamp(24px, 4vw, 48px) 0; }
 .pr-pack { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); padding: clamp(28px, 4vw, 56px); border-radius: 32px; background: #fff; border: 2px solid var(--red); box-shadow: 0 50px 90px -60px rgba(200,16,46,.45); }
@@ -152,6 +171,13 @@ html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
   .pr-top-in { justify-content: space-between; }
   .pr-hero-in, .pr-pack, .pr-head, .pr-groups, .pr-hero-top { grid-template-columns: minmax(0, 1fr); }
   .pr-photo { aspect-ratio: 4 / 3; border-radius: 28px; }
+  .pr-hs { height: 160vh; }
+  .pr-hs-pin { top: 112px; height: calc(100vh - 112px); min-height: 560px; }
+  .pr-hs-text .pr-sub { margin-bottom: 18px; }
+  .pr-hs h1 { font-size: clamp(32px, 9vw, 40px); }
+  .pr-hs-text .pr-from { display: none; }
+  .pr-hs-frame { min-height: 260px; }
+  .pr-hs + .pr-pack-sec.up { margin-top: -70px; }
   .pr-pack-sec.up { margin-top: -64px; }
   .pr-pack-sec.up .pr-wrap { padding-left: 28px; padding-right: 28px; }
   .pr-how { height: 220vh; }
@@ -181,4 +207,4 @@ html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
 .pr-mnav a { flex: none; padding: 7px 14px; border-radius: 200px; font-size: 14px; font-weight: 600; color: var(--text-2); border: 1px solid var(--line); }
 .pr-mnav a.on { color: #fff; background: var(--dark); border-color: var(--dark); }
 @media (max-width: 980px) { .pr-mnav { display: flex; } }
-@media (prefers-reduced-motion: reduce) { .pr-how { height: auto; } .pr-how-pin { position: static; height: auto; min-height: 0; padding: 64px 0; } .pr-btn, .pr-btn svg, .pr-step, .pr-step-obj { transition: none; } .pr-obj, .pr-chip { animation: none; } .pr-photo img { transform: none; filter: none; } }
+@media (prefers-reduced-motion: reduce) { .pr-how { height: auto; } .pr-how-pin { position: static; height: auto; min-height: 0; padding: 64px 0; } .pr-btn, .pr-btn svg, .pr-step, .pr-step-obj { transition: none; } .pr-obj, .pr-chip { animation: none; } .pr-photo img { transform: none; filter: none; } .pr-hs { height: auto; } .pr-hs-pin { position: relative; top: 0; height: 100vh; } }

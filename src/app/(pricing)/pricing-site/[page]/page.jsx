@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
 import Icon from '@/components/pricing/Icon'
 import HowWeWork from '@/components/pricing/HowWeWork'
-import HeroPhoto from '@/components/pricing/HeroPhoto'
+import HeroScroll from '@/components/pricing/HeroScroll'
 import { pricingPages, pricingBySlug, howWeWork, groupsFor, BOOK_URL } from '@/data/pricing'
 
 /* One pricing page. Served at its own subdomain (middleware rewrites e.g. pi-law-pricing.100bold.co/ to here) */
@@ -59,27 +59,7 @@ export default async function PricingPage({ params }) {
         {/* 1. Hero. With a photo: headline on cream, then a wide cinematic photo whose bottom edge the package card
             overlaps, so the hero runs straight into the price. Without one: the industry's 3D object on a cream stage. */}
         {p.photo ? (
-          <section className="pr-hero pr-hero-photo">
-            <div className="pr-wrap">
-              <div className="pr-hero-top">
-                <div>
-                  <p className="pr-eyebrow"><span className="pr-ic"><Icon name={p.icon} size={20} /></span>Pricing · {p.industry}</p>
-                  <h1>{p.h1}</h1>
-                </div>
-                <div className="pr-hero-side">
-                  <p className="pr-sub">{p.sub}</p>
-                  <div className="pr-hero-act">
-                    <Book>Book a call</Book>
-                    <p className="pr-from"><span>{p.pack.name} from</span><b>{p.pack.price}</b><span>{p.pack.per.replace('/ ', '/')}</span></p>
-                  </div>
-                </div>
-              </div>
-              <HeroPhoto src={p.photo}>
-                <span className="pr-chip c1"><Icon name="calendar" size={16} />Month to month</span>
-                <span className="pr-chip c2"><Icon name="key" size={16} />You own everything</span>
-              </HeroPhoto>
-            </div>
-          </section>
+          <HeroScroll p={p} />
         ) : (
           <section className="pr-hero">
             <div className="pr-wrap pr-hero-in">
