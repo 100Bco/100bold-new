@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import WebCard from './WebCard'
-import { sites as allSites, activeIndustries, industryBySlug, sitesFor } from '@/data/websites'
+import { sites as allSites, activeIndustries, industryBySlug, sitesFor, featured } from '@/data/websites'
 
 const host = (u) => {
   try { return u.includes('claude.ai') ? 'Concept site' : new URL(u).hostname.replace(/^www\./, '') } catch { return u }
@@ -43,16 +43,28 @@ export default function WebGallery({ active }) {
         {active ? (
           <Grid list={list} />
         ) : (
-          /* "All": one block per industry, most sites first, so similar work sits together */
-          activeIndustries.map((i, g) => (
-            <section key={i.slug} className="wg-group" aria-labelledby={`wg-g-${i.slug}`}>
+          /* "All": a featured row first, then one block per industry (most sites first) so similar work sits together */
+          <>
+            <section className="wg-group" aria-labelledby="wg-g-featured">
               <div className="wg-group-head">
-                <h2 id={`wg-g-${i.slug}`}>{i.name}<i>{i.count}</i></h2>
-                <Link href={`/services/web-design/${i.slug}`} className="wg-group-link">Industry page →</Link>
+                <h2 id="wg-g-featured">Featured</h2>
               </div>
-              <Grid list={sitesFor(i.slug)} eagerFirst={g === 0} />
+              <Grid list={featured.map((f) => allSites.find((x) => x.slug === f)).filter(Boolean)} />
             </section>
-          ))
+            {activeIndustries.map((i) => {
+              const rest = sitesFor(i.slug).filter((x) => !featured.includes(x.slug))
+              if (!rest.length) return null
+              return (
+                <section key={i.slug} className="wg-group" aria-labelledby={`wg-g-${i.slug}`}>
+                  <div className="wg-group-head">
+                    <h2 id={`wg-g-${i.slug}`}>{i.name}<i>{rest.length}</i></h2>
+                    <Link href={`/services/web-design/${i.slug}`} className="wg-group-link">Industry page →</Link>
+                  </div>
+                  <Grid list={rest} eagerFirst={false} />
+                </section>
+              )
+            })}
+          </>
         )}
       </div>
     </section>

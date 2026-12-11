@@ -34,6 +34,9 @@ export const sites = [
   { slug: 'themark', name: 'The Mark', industry: 'professional-services', url: 'https://themark.100bold.co/', place: 'Austin, TX', line: "Done-for-you LinkedIn growth for founders and CEOs: the method, real client outcomes and an application to join.", media: '/websites/themark' },
 ]
 
+/* Shown first in the "All" view, in this order; they are not repeated in their industry blocks there */
+export const featured = ['houghgc', 'cailanventures', 'vlf']
+
 export const industryBySlug = Object.fromEntries(industries.map((i) => [i.slug, i]))
 
 /* Industries that have at least one site, most sites first (keeps the order above on ties) */
