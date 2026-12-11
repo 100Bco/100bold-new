@@ -39,9 +39,18 @@ export const pricingPages = [
     description: 'Simple monthly pricing for personal injury law firms: SEO, Google Business Profile, YouTube Ads and more. Month to month, no long-term contract.',
     industry: 'Personal injury law', ogTitle: 'Pricing for personal injury law firms', photo: '/pricing/pi-law-hero',
     h1: 'Marketing pricing for personal injury law firms',
-    sub: 'More signed cases from search, maps and video. Month to month.',
-    pack: { badge: 'Recommended for personal injury law firms', name: 'PI Growth', price: '$8,000', per: '/ month', note: '+ $3,000 one-time website build', cta: 'Get PI Growth',
-      items: ['SEO', 'Google Business Profile', 'YouTube Ads', 'Website build'] },
+    sub: 'More signed cases from search, maps and social. Month to month.',
+    pack: { badge: 'Recommended for personal injury law firms', name: 'PI Growth', price: '$8,000', per: '/ month', note: 'Save $1,000 a month against buying each one on its own', cta: 'Get PI Growth',
+      items: ['SEO', 'Google Business Profile', 'Meta Ads'] },
+    // the services this industry needs most, each with why it wins cases; everything else is an add-on
+    core: [
+      { name: 'SEO', price: '$4,000 / mo', img: '/pricing/cards/pi-law-seo.webp',
+        why: 'Most accident victims search Google within hours of the crash. If your firm isn\'t on page one for "car accident lawyer near me", that case goes to the firm that is.' },
+      { name: 'Google Business Profile', price: '$2,500 / mo', img: '/pricing/cards/pi-law-gbp.webp',
+        why: 'When someone is hurt, they call the firm at the top of the map with the most reviews. We keep yours active every week so you are the first call.' },
+      { name: 'Meta Ads', price: '$2,500 / mo', fee: true, img: '/pricing/cards/pi-law-meta.webp',
+        why: 'Injured people now look for a lawyer on Facebook and Instagram, often while recovering at home. Ads put your firm in their feed before they ever search.' },
+    ],
     rows: [
       row('seo', '$4,000 / mo', { hot: true }), row('gbp', '$2,500 / mo', { hot: true }), row('yt', '$1,500 / mo', { hot: true, fee: true }),
       row('web', '$3,000 one-time'), row('gpt', '$2,000 / mo', { fee: true }), row('meta', '$2,500 / mo', { fee: true }),

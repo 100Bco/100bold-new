@@ -46,9 +46,8 @@ export default function HowWeWork({ items }) {
           <ol>
             {items.map((it, i) => (
               <li key={it.title} className={'pr-step s' + (i + 1) + (line >= steps[i] ? ' on' : '')}>
-                <div className="pr-step-obj"><img src={`/pricing/3d/${it.obj}.webp`} alt="" width={682} height={576} loading="lazy" /></div>
+                <div className="pr-step-obj"><span>0{i + 1}</span></div>
                 <div className="pr-step-copy">
-                  <span className="pr-step-n">0{i + 1}</span>
                   <h3>{it.title}</h3>
                   <p>{it.text}</p>
                 </div>
