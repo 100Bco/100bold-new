@@ -95,7 +95,7 @@ html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
 .pr-core { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto auto 1fr; column-gap: clamp(16px, 2vw, 28px); row-gap: 0; }
 /* each card spans four shared rows (picture, name, price, why) so the parts line up across cards */
 .pr-cc { grid-row: span 4; display: grid; grid-template-rows: subgrid; border-radius: 28px; overflow: hidden; background: #fff; border: 1px solid var(--line); box-shadow: 0 30px 60px -45px rgba(26,24,22,.45); }
-.pr-cc-img { position: relative; aspect-ratio: 1 / .92; overflow: hidden; background: linear-gradient(150deg, #1d2433 0%, #2d3a52 55%, #4a3b35 100%); display: grid; place-items: center; padding: 14px; }
+.pr-cc-img { position: relative; min-height: clamp(260px, 26vw, 340px); background: linear-gradient(150deg, #1d2433 0%, #2d3a52 55%, #4a3b35 100%); display: grid; place-items: center; padding: 14px; }
 .pr-cc-img .mk { width: 100%; max-width: none; font-size: 13.5px; }
 .pr-cc h3 { padding: 24px 26px 0; font-family: 'Archivo', sans-serif; font-weight: 800; font-size: clamp(20px, 1.7vw, 25px); letter-spacing: -.035em; line-height: 1.1; white-space: nowrap; }
 .pr-cc-price { padding: 8px 26px 16px; margin: 0 26px; padding-left: 0; padding-right: 0; border-bottom: 1px solid var(--line); font-family: 'Archivo', sans-serif; font-weight: 800; font-size: clamp(32px, 2.8vw, 40px); letter-spacing: -.04em; line-height: 1.1; color: var(--red); }
@@ -105,7 +105,7 @@ html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
 .pr-core.n2, .pr-core.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .pr-core.n4 { grid-template-rows: auto auto auto 1fr auto auto auto 1fr; row-gap: 0; }
 .pr-core.n4 .pr-cc:nth-child(n+3) { margin-top: clamp(16px, 2vw, 28px); }
-.pr-core.n2 .pr-cc-img, .pr-core.n4 .pr-cc-img { aspect-ratio: 16 / 10; }
+.pr-core.n2 .pr-cc-img, .pr-core.n4 .pr-cc-img { min-height: clamp(260px, 22vw, 320px); }
 .pr-core.n2 .pr-cc-img .mk, .pr-core.n4 .pr-cc-img .mk { max-width: 440px; }
 .pr-core.n2 .mk-tilesq span, .pr-core.n4 .mk-tilesq span { aspect-ratio: 1.7; }
 
@@ -339,6 +339,7 @@ html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
   .pr-top-in { justify-content: space-between; }
   .pr-hero-in, .pr-pack, .pr-head, .pr-groups, .pr-hero-top, .pr-core, .pr-core.n2, .pr-core.n4, .pr-addons ul, .pr-more ul { grid-template-columns: minmax(0, 1fr); }
   .pr-core.n4 .pr-cc:nth-child(n+3) { margin-top: 0; }
+  .pr-cc-img, .pr-core.n2 .pr-cc-img, .pr-core.n4 .pr-cc-img { min-height: 0; padding: 18px 14px; }
   .pr-core { row-gap: 18px; grid-template-rows: none; }
   .pr-cc { grid-row: auto; grid-template-rows: auto; }
   .pr-hb { min-height: calc(100vh - 72px); background-image: var(--hbm); background-position: 70% 50%; }
