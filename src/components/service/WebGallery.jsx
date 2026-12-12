@@ -40,26 +40,9 @@ export default function WebGallery({ active }) {
           ))}
         </nav>
 
-        {active ? (
-          <Grid list={list} />
-        ) : (
-          /* "All": one block per industry (pinned first, then most sites first) so similar work sits together */
-          <>
-            {activeIndustries.map((i) => {
-              const rest = sitesFor(i.slug)
-              if (!rest.length) return null
-              return (
-                <section key={i.slug} className="wg-group" aria-labelledby={`wg-g-${i.slug}`}>
-                  <div className="wg-group-head">
-                    <h2 id={`wg-g-${i.slug}`}>{i.name}<i>{rest.length}</i></h2>
-                    <Link href={`/services/web-design/${i.slug}`} className="wg-group-link">Industry page →</Link>
-                  </div>
-                  <Grid list={rest} eagerFirst={false} />
-                </section>
-              )
-            })}
-          </>
-        )}
+        {/* "All": one continuous 3-per-row grid, ordered by industry (pinned first, then most sites first)
+            so sites of the same industry sit next to each other */}
+        <Grid list={active ? list : activeIndustries.flatMap((i) => sitesFor(i.slug))} />
       </div>
     </section>
   )
