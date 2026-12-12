@@ -14,6 +14,7 @@ export const industries = [
   { slug: 'finance', name: 'Investment & advisory', short: 'Investment', line: 'Investment firms and advisors. Sites with the weight a serious partner expects and a clear story about how you work.' },
   { slug: 'nonprofit', name: 'Community & nonprofit', short: 'Nonprofit', line: 'Associations, forums and community groups. Sites that tell the founding story, show the people and grow membership.' },
   { slug: 'gifting', name: 'Corporate gifts & packaging', short: 'Gifts & packaging', line: 'Corporate gifting and packaging brands. Sites that sell the feeling of the gift and make a bulk order easy to start.' },
+  { slug: 'landscaping', name: 'Lawn care & landscaping', short: 'Lawn care', line: 'Lawn care, landscaping and outdoor services. Sites that show the yard before and after, explain the plan in plain words and turn a quote request into a weekly route.' },
   { slug: 'professional-services', name: 'Professional services', short: 'Professional services', line: 'Consultants, agencies and personal brands. Sites that sell expertise and fill the calendar with the right calls.' },
 ]
 
@@ -33,6 +34,10 @@ export const sites = [
   { slug: 'nailhaus', name: 'Nailhaus', industry: 'beauty', url: 'https://nailhaus.100bold.co/', place: 'Austin, TX', concept: true, line: 'Nail salon concept site on South Congress: gel, Gel-X and hand-painted nail art, a find-your-shade picker and online booking.', media: '/websites/nailhaus' },
   { slug: 'chelseabakehouse', name: 'Chelsea Bakehouse', industry: 'restaurants', url: 'https://chelseabakehouse.100bold.co/', place: 'Norfolk, VA', line: 'Sourdough, laminated pastry and wood-fired pizza across four locations, with menus, hours and pickup links.', media: '/websites/chelseabakehouse' },
   { slug: 'themark', name: 'The Mark', industry: 'professional-services', url: 'https://themark.100bold.co/', place: 'Austin, TX', line: "Done-for-you LinkedIn growth for founders and CEOs: the method, real client outcomes and an application to join.", media: '/websites/themark' },
+  { slug: 'buildcore', name: 'Buildcore', industry: 'construction', url: 'https://buildcore.100bold.co/', place: 'Dallas–Fort Worth, TX', concept: true, line: 'Commercial general contractor concept site: a building that rises from empty lot to opening day as you scroll, services, recent work and the build process.', media: '/websites/buildcore' },
+  { slug: 'autoworks', name: 'AutoWorks', industry: 'automotive', url: 'https://autoworks.100bold.co/', place: 'Houston, TX', concept: true, line: 'Auto repair concept site: a 3D car that helps you find what is wrong, every system in one shop, photo inspections before any fix and online booking.', media: '/websites/autoworks' },
+  { slug: 'greenworks', name: 'Greenworks', industry: 'landscaping', url: 'https://greenworks.100bold.co/', place: 'San Antonio, TX', concept: true, line: 'Lawn care concept site: one crew on one route day, a dive from grass blade to roots, a San Antonio lawn year and a build-your-plan tool.', media: '/websites/greenworks' },
+  { slug: 'zad', name: 'ZAD Agency', industry: 'professional-services', url: 'https://www.zadagency.co/en', place: 'Hanoi, Vietnam', line: 'Brand identity and brand building agency: strategy-led design, the stories they have written for clients and the brands behind them.', media: '/websites/zad' },
 ]
 
 export const industryBySlug = Object.fromEntries(industries.map((i) => [i.slug, i]))
