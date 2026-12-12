@@ -12,7 +12,7 @@
 .wg-filter a.on { background: var(--dark); border-color: var(--dark); color: #fff; }
 .wg-filter a.on i { color: rgba(255,255,255,.6); }
 
-.wg-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(32px, 3.4vw, 56px) clamp(16px, 1.8vw, 28px); }
+.wg-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(40px, 4.4vw, 72px) clamp(20px, 3.4vw, 56px); }
 .wg-link { display: block; color: inherit; }
 .wg-frame { position: relative; border-radius: 18px; overflow: hidden; background: #fff; border: 1px solid rgba(26,24,22,.09); box-shadow: 0 40px 70px -50px rgba(26,24,22,.55); transform: translateZ(0); transition: transform .5s var(--ease-out); }
 .wg-bar { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; background: #FBF8F3; border-bottom: 1px solid rgba(26,24,22,.07); }
