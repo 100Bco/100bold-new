@@ -3,7 +3,7 @@ import WebCard from './WebCard'
 import { sites as allSites, activeIndustries, industryBySlug, sitesFor } from '@/data/websites'
 
 const host = (u) => {
-  try { return u.includes('claude.ai') ? 'Concept site' : new URL(u).hostname.replace(/^www\./, '') } catch { return u }
+  try { return u.includes('claude.ai') ? 'Sample site' : new URL(u).hostname.replace(/^www\./, '') } catch { return u }
 }
 
 /* Website library: the sites we built, filtered by industry. Each filter is its own page,
@@ -11,8 +11,6 @@ const host = (u) => {
 export default function WebGallery({ active }) {
   const ind = active ? industryBySlug[active] : null
   const list = sitesFor(active)
-  const concepts = allSites.filter((s) => s.concept).length
-  const live = allSites.length - concepts
   return (
     <section className="wg" aria-labelledby="wg-h1">
       <div className="mx">
@@ -25,7 +23,7 @@ export default function WebGallery({ active }) {
             {ind ? <>Websites for <span className="r">{ind.name.toLowerCase()}</span></> : <>Websites we <span className="r">built</span></>}
           </h1>
           <p className="wg-lede">
-            {ind ? ind.line : `${live} live sites${concepts ? ` and ${concepts === 1 ? 'one concept' : concepts + ' concepts'}` : ''} for service businesses, from Austin contractors to a Norfolk bakery. Pick an industry, watch each site scroll, then open it live.`}
+            {ind ? ind.line : `${allSites.length} sites for service businesses, from Austin contractors to a Norfolk bakery. Pick an industry, watch each site scroll, then open it live.`}
           </p>
         </div>
 

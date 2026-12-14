@@ -61,7 +61,6 @@ export default function WebCard({ s, host, sub, eager }) {
           </video>
           <span className="wg-prog" aria-hidden="true"><b ref={bar} /></span>
         </div>
-        {s.concept && <em className="wg-tag">Concept</em>}
       </div>
       <div className="wg-meta">
         <div className="wg-top">
