@@ -32,12 +32,12 @@ export const pricingPages = [
     core: [
       { name: 'SEO', price: '$4,000 / mo', mock: 'search', m: { query: 'best home services company near me', domain: 'yourcompany.com', path: 'services', firm: 'Your Company', title: 'Trusted Local Experts', snippet: 'Licensed, insured and booked by thousands of local customers. Get a quote today.', other: 'competitor.com' },
         why: 'Your next customer is comparing you on Google right now. Rank for the searches that bring revenue, not just traffic, and stay there as you grow.' },
-      { name: 'Website build', price: '$3,000 one-time', mock: 'site', m: { domain: 'yourcompany.com', brand: 'Your Company', headline: 'The team your neighbors already trust', button: 'Book a call', image: '/pricing/standard-hero-m.webp' },
+      { name: 'Website build', price: '$3,000 one-time', mock: 'site', m: { sites: [{ slug: 'cailanventures', name: 'Cailan Ventures', domain: 'cailanventures.100bold.co' }, { slug: 'themark', name: 'The Mark', domain: 'themark.100bold.co' }, { slug: 'chelseabakehouse', name: 'Chelsea Bakehouse', domain: 'chelseabakehouse.100bold.co' }] },
         why: 'A company your size can\'t look smaller online than it is. A fast, sharp site closes the gap between your reputation and your first impression.' },
       { name: 'Meta Ads', price: '$2,500 / mo', fee: true, mock: 'feed', m: { firm: 'Your Company', initials: 'YC', copy: 'Planning a project this season? See why local businesses choose us.', image: '/pricing/standard-hero-m.webp', domain: 'yourcompany.com', headline: 'Get a free quote', button: 'Learn more' },
         why: 'Reach the right buyers in your area before they start searching, then follow up with everyone who visited your site and didn\'t call.' },
-      { name: 'Social Management', price: '$2,500 / mo', mock: 'grid', m: { handle: 'yourcompany', initials: 'YC', stats: '4 posts a week · 12.4k followers', tiles: [
-          { img: '/pricing/standard-hero-m.webp', pos: '70% 50%' }, { text: 'Project of the month', bg: '#C8102E' }, { img: '/pricing/trades-hero-m.webp', pos: '50% 60%' },
+      { name: 'Social Management', price: '$2,500 / mo', mock: 'grid', m: { handle: 'yourcompany', firm: 'Your Company', initials: 'YC', caption: 'Project of the month: a full exterior refresh, finished two weeks early. Swipe for the before and after.', tag: 'Project of the month', tiles: [
+          { img: '/pricing/cards/trades-after.webp', pos: '50% 60%' }, { text: 'Project of the month', bg: '#C8102E' }, { img: '/pricing/trades-hero-m.webp', pos: '50% 60%' },
           { text: 'Customer spotlight', bg: '#1A1816' }, { img: '/pricing/standard-hero-m.webp', pos: '15% 40%' }, { text: 'Meet the team', bg: '#E9DFD2' } ] },
         why: 'Buyers check your pages before they call. An active, consistent feed tells them you are busy, trusted and still growing.' },
     ],
@@ -108,7 +108,7 @@ export const pricingPages = [
     coreH: 'What contractors need most', coreSub: 'Start with the services that bring in jobs. Add the rest when you are ready.',
     cta: { h: 'Ready to book more jobs?', sub: 'Tell us where you want to grow. We will map out the plan in one free call.' },
     core: [
-      { name: 'Website build', price: '$3,000 one-time', mock: 'site', m: { domain: 'yourcompany.com', brand: 'Your Company', headline: 'Homes built right, start to finish', button: 'Get an estimate', image: '/pricing/cards/trades-after.webp' },
+      { name: 'Website build', price: '$3,000 one-time', mock: 'site', m: { sites: [{ slug: 'buildcore', name: 'Buildcore', domain: 'buildcore.100bold.co' }, { slug: 'profusionrc', name: 'ProFusion GC', domain: 'profusionrc.100bold.co' }, { slug: 'rochastowing', name: "Rocha's Towing", domain: 'rochastowing.100bold.co' }] },
         why: 'Most contractors still explain every past job to every new lead, one by one. A site with your project portfolio does it for you: send one link and every project, review and estimate form is right there.' },
       { name: 'Google Business Profile', price: '$1,500 / mo', mock: 'map', m: { firm: 'Your Company Construction', category: 'General contractor', open: 'Open today · 7 AM to 6 PM', button: 'Call', other: 'Another Builder' },
         why: 'Homeowners hire who they find on the map with real project photos and fresh reviews. We post your work every week so you are the one they call.' },
@@ -136,7 +136,7 @@ export const pricingPages = [
     core: [
       { name: 'Google Business Profile', price: '$800 / mo', mock: 'map', m: { firm: 'Your Salon Nail Studio', category: 'Nail salon', open: 'Open today · 10 AM to 7 PM', button: 'Book', other: 'Another Salon' },
         why: '"Nail salon near me" is how most new clients find you. More photos and fresh reviews put your salon at the top of the map.' },
-      { name: 'Social Management', price: '$1,000 / mo', mock: 'grid', m: { handle: 'yoursalon.nails', initials: 'YS', stats: '5 posts a week · 8.1k followers', tiles: [
+      { name: 'Social Management', price: '$1,000 / mo', mock: 'grid', m: { handle: 'yoursalon.nails', firm: 'Your Salon Nail Studio', initials: 'YS', caption: 'New fall sets just dropped. Which one are you booking this week?', tag: 'New fall sets', tiles: [
           { img: '/pricing/nail-hero-m.webp', pos: '20% 40%' }, { text: 'New fall sets', bg: '#C8102E' }, { img: '/pricing/nail-hero-m.webp', pos: '75% 70%' },
           { text: 'Gel-X, 3 ways', bg: '#E8C7C8' }, { img: '/pricing/nail-hero-m.webp', pos: '50% 90%' }, { text: 'Book your spot', bg: '#1A1816' } ] },
         why: 'Clients choose a salon by its nail art. We post your best sets every week so your feed books appointments for you.' },

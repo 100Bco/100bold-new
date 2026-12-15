@@ -378,3 +378,67 @@ html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
   .pr-group-head h3 { font-size: 22px; }
 }
 @media (prefers-reduced-motion: reduce) { .pr-how { height: auto; } .pr-how-pin { position: static; height: auto; min-height: 0; padding: 64px 0; } .pr-btn, .pr-btn svg, .pr-step, .pr-step-obj { transition: none; } .pr-obj, .pr-chip { animation: none; } .pr-photo img { transform: none; filter: none; } .pr-hs { height: auto; } .pr-hs-pin { position: relative; top: 0; height: 100vh; } }
+
+/* ---------- platform-true mockups: Facebook ad, social post, site showcase ---------- */
+.mk-wrapfb { width: 100%; display: grid; gap: 10px; }
+.pr-cc-img .mk-wrapfb .mk { width: 100%; }
+.mk-where { display: flex; align-items: center; gap: 6px; justify-self: center; font: 600 12px/1 'Outfit', sans-serif; color: #fff; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18); backdrop-filter: blur(6px); border-radius: 200px; padding: 6px 12px 6px 7px; }
+.mk-where span { margin-left: 3px; }
+.mk-logo { flex: none; display: block; }
+.mk-post-head .mk-name { font-size: 13px; }
+.mk-dots { margin-left: auto; color: #65676b; font-weight: 800; letter-spacing: 1px; }
+.mk-react { display: flex; align-items: center; gap: 6px; padding: 8px 14px 6px; color: #65676b; font-size: 11.5px; }
+.mk-rx { display: inline-flex; }
+.mk-rx i { display: grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; font-style: normal; font-size: 9px; border: 1.5px solid #fff; }
+.mk-rx i.like { background: #0866FF; }
+.mk-rx i.love { background: #F33E58; color: #fff; margin-left: -4px; }
+.mk-rx-r { margin-left: auto; }
+.mk-acts { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid #e4e6eb; margin: 0 10px; padding: 6px 0 8px; }
+.mk-acts span { text-align: center; color: #65676b; font-weight: 600; font-size: 11.5px; }
+.mk-feed .mk-btn { background: #e4e6eb; }
+.mk-grid .mk-follow { background: #0866FF; }
+.mk-post-img { position: relative; height: 130px; background-size: cover; }
+.mk-post-tag { position: absolute; left: 10px; bottom: 10px; font-style: normal; font: 800 12px/1 'Archivo', sans-serif; color: #fff; background: var(--red); border-radius: 6px; padding: 6px 9px; }
+
+.mk-show { position: relative; width: 100%; max-width: 420px; padding: 18px 0 10px; }
+.mk-show .mk-site { max-width: none; }
+.mk-show .mk-front { position: relative; z-index: 2; }
+.mk-show .mk-back { position: absolute; top: 0; width: 88%; z-index: 1; opacity: .85; }
+.mk-show .mk-back.b0 { left: -6%; transform: rotate(-5deg); }
+.mk-show .mk-back.b1 { right: -6%; transform: rotate(5deg); }
+.mk-show .mk-back .mk-shot { height: 150px; }
+.mk-vid { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #1c2230; }
+.mk-show .mk-badge { z-index: 3; bottom: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .mk-show .mk-back.b0 { animation: mk-fan-l 7s ease-in-out infinite; }
+  .mk-show .mk-back.b1 { animation: mk-fan-r 7s ease-in-out infinite; }
+  .mk-post-tag { animation: mk-pop 7s var(--ease-out) infinite; }
+}
+@keyframes mk-fan-l { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(-7deg) translateX(-6px); } }
+@keyframes mk-fan-r { 0%, 100% { transform: rotate(3deg); } 50% { transform: rotate(7deg) translateX(6px); } }
+
+/* ---------- founder (same as the 100bold.co homepage) ---------- */
+.pf { background: var(--cream); padding: clamp(80px, 10vw, 140px) 0; }
+.pf-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(40px, 5vw, 80px); align-items: center; }
+.pf-port { position: relative; aspect-ratio: 4 / 5; border-radius: 30px; overflow: hidden; color: #fff; box-shadow: 0 30px 60px -30px rgba(26,24,22,.35); }
+.pf-port img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.pf-port::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(14,12,11,.85) 0%, rgba(14,12,11,.35) 28%, transparent 50%); }
+.pf-nm { position: absolute; left: 24px; right: 24px; bottom: 22px; z-index: 2; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+.pf-nm b { display: block; font: 800 clamp(28px, 2.6vw, 38px) 'Archivo', sans-serif; letter-spacing: -.03em; }
+.pf-nm span { color: rgba(255,255,255,.6); font-size: 14px; }
+.pf-link { color: #fff; font-weight: 700; font-size: 15px; white-space: nowrap; border-bottom: 1px solid rgba(255,255,255,.5); padding-bottom: 2px; }
+.pf-link:hover { border-color: #fff; }
+.pf-copy h2 { font-size: clamp(36px, 4.4vw, 64px); }
+.pf-stats { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); margin: clamp(28px, 3vw, 44px) 0; border-top: 1px solid rgba(26,24,22,.12); border-bottom: 1px solid rgba(26,24,22,.12); }
+.pf-stats li { padding: 24px 18px 24px 0; }
+.pf-stats li + li { padding-left: 22px; border-left: 1px solid rgba(26,24,22,.12); }
+.pf-stats b { display: block; font: 900 clamp(40px, 4.4vw, 64px) 'Archivo', sans-serif; letter-spacing: -.05em; color: var(--red); line-height: .9; }
+.pf-stats span { display: block; color: var(--text-2); font-size: 14px; margin-top: 10px; line-height: 1.4; }
+.pf-q p { font: 600 clamp(17px, 1.5vw, 22px)/1.45 'Archivo', sans-serif; letter-spacing: -.015em; color: var(--dark); }
+.pf-q cite { display: block; font-style: normal; margin-top: 14px; color: #8b847d; font-size: 14px; }
+@media (max-width: 900px) {
+  .pf-grid { grid-template-columns: 1fr; }
+  .pf-port { max-width: 420px; }
+  .pf-stats li { padding: 18px 10px 18px 0; } .pf-stats li + li { padding-left: 12px; }
+  .pf-stats b { font-size: 34px; }
+}

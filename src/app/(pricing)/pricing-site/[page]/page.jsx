@@ -1,9 +1,9 @@
 import { notFound } from 'next/navigation'
 import Icon from '@/components/pricing/Icon'
-import HowWeWork from '@/components/pricing/HowWeWork'
+import Founder from '@/components/pricing/Founder'
 import HeroScroll from '@/components/pricing/HeroScroll'
 import Mockup from '@/components/pricing/Mockups'
-import { pricingPages, pricingBySlug, howWeWork, groupsFor, BOOK_URL } from '@/data/pricing'
+import { pricingPages, pricingBySlug, groupsFor, BOOK_URL } from '@/data/pricing'
 import { company } from '@/data/company'
 
 /* One pricing page. Served at its own subdomain (middleware rewrites e.g. pi-law-pricing.100bold.co/ to here) */
@@ -109,8 +109,8 @@ export default async function PricingPage({ params }) {
             </div>
           </section>
 
-          {/* 4. How we work */}
-          <HowWeWork items={howWeWork} />
+          {/* 4. Founder */}
+          <Founder />
 
           {/* 5. Final CTA */}
           <section className="pr-cta">
@@ -210,8 +210,8 @@ export default async function PricingPage({ params }) {
             </div>
           </section>
   
-          {/* 4. How we work */}
-          <HowWeWork items={howWeWork} />
+          {/* 4. Founder */}
+          <Founder />
   
           {/* 5. Final CTA */}
           <section className="pr-cta">
