@@ -1,6 +1,8 @@
 /* Drawn-in-code pictures of the result each service brings: a search results page, a map listing, a Facebook ad,
    a showcase of sites we built, a social post. Sharp text, one look across cards. Content comes from the page data (`m`). */
 
+import { sites, industries, industryBySlug } from '@/data/websites'
+
 /* small platform marks, drawn so the card reads as Facebook / Instagram / LinkedIn at a glance */
 export const Logo = ({ k, size = 18 }) => {
   if (k === 'fb') return (
@@ -100,27 +102,38 @@ export function FeedMock({ m }) {
   )
 }
 
-/* a showcase of sites we built, in a row of three like the web design library: each window plays a real scroll
-   recording. Falls back to a drawn layout when no `sites` are given. */
-export function SiteMock({ m }) {
-  if (m.sites) {
-    return (
-      <div className="mk-row">
-        <div className="mk-row-in">
-          {m.sites.slice(0, 3).map((s) => (
-            <figure key={s.slug} className="mk-rw">
-              <div className="mk mk-site">
-                <div className="mk-chrome"><i /><i /><i /></div>
-                <video className="mk-vid" src={`/websites/${s.slug}.mp4`} poster={`/websites/${s.slug}.jpg`} autoPlay muted loop playsInline preload="metadata" disablePictureInPicture disableRemotePlayback controlsList="nodownload nofullscreen noremoteplayback" aria-label={`${s.name}, a site built by 100Bold`} />
-              </div>
-              <figcaption>{s.name}</figcaption>
-            </figure>
-          ))}
-        </div>
-        <span className="mk-badge">{m.badge || 'Sites we built'}</span>
-      </div>
-    )
+/* the web design library in miniature: a white page of every site we built, three to a row, scrolling by on its own.
+   Pictures only (no video) to keep the pricing page light. `lead` puts the page's own industries first. */
+function LibraryMock({ m }) {
+  const order = (s) => {
+    const l = (m.lead || []).indexOf(s.industry)
+    return l >= 0 ? l : (m.lead || []).length + industries.findIndex((i) => i.slug === s.industry)
   }
+  const list = sites.filter((s) => s.slug !== 'houghgc').sort((a, b) => order(a) - order(b))
+  const grid = (hidden) => (
+    <ul className="mk-lib-grid" aria-hidden={hidden || undefined}>
+      {list.map((s) => (
+        <li key={s.slug}>
+          <span className="mk-lib-img" style={{ backgroundImage: `url(/pricing/lib/${s.slug}.webp)` }} />
+          <b>{s.name}</b>
+          <small>{industryBySlug[s.industry]?.short}</small>
+        </li>
+      ))}
+    </ul>
+  )
+  return (
+    <div className="mk mk-lib">
+      <div className="mk-chrome"><i /><i /><i /><span>100bold.co/services/web-design</span></div>
+      <div className="mk-lib-page">
+        <div className="mk-lib-head"><b>Websites we built</b><small>{list.length} sites for service businesses</small></div>
+        <div className="mk-lib-view"><div className="mk-lib-track">{grid(false)}{grid(true)}</div></div>
+      </div>
+    </div>
+  )
+}
+
+export function SiteMock({ m }) {
+  if (m.library) return <LibraryMock m={m} />
   return (
     <div className="mk mk-site">
       <div className="mk-chrome"><i /><i /><i /><span>{m.domain}</span></div>

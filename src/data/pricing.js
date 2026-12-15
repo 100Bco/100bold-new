@@ -32,7 +32,7 @@ export const pricingPages = [
     core: [
       { name: 'SEO', price: '$4,000 / mo', mock: 'search', m: { query: 'best home services company near me', domain: 'yourcompany.com', path: 'services', firm: 'Your Company', title: 'Trusted Local Experts', snippet: 'Licensed, insured and booked by thousands of local customers. Get a quote today.', other: 'competitor.com' },
         why: 'Your next customer is comparing you on Google right now. Rank for the searches that bring revenue, not just traffic, and stay there as you grow.' },
-      { name: 'Website build', price: '$3,000 one-time', mock: 'site', m: { sites: [{ slug: 'cailanventures', name: 'Cailan Ventures', domain: 'cailanventures.100bold.co' }, { slug: 'themark', name: 'The Mark', domain: 'themark.100bold.co' }, { slug: 'chelseabakehouse', name: 'Chelsea Bakehouse', domain: 'chelseabakehouse.100bold.co' }] },
+      { name: 'Website build', price: '$3,000 one-time', mock: 'site', m: { library: true },
         why: 'A company your size can\'t look smaller online than it is. A fast, sharp site closes the gap between your reputation and your first impression.' },
       { name: 'Meta Ads', price: '$2,500 / mo', fee: true, mock: 'feed', m: { firm: 'Your Company', initials: 'YC', copy: 'Planning a project this season? See why local businesses choose us.', image: '/pricing/standard-ad.webp', domain: 'yourcompany.com', headline: 'Get a free quote', button: 'Learn more' },
         why: 'Reach the right buyers in your area before they start searching, then follow up with everyone who visited your site and didn\'t call.' },
@@ -108,7 +108,7 @@ export const pricingPages = [
     coreH: 'What contractors need most', coreSub: 'Start with the services that bring in jobs. Add the rest when you are ready.',
     cta: { h: 'Ready to book more jobs?', sub: 'Tell us where you want to grow. We will map out the plan in one free call.' },
     core: [
-      { name: 'Website build', price: '$3,000 one-time', mock: 'site', m: { sites: [{ slug: 'buildcore', name: 'Buildcore', domain: 'buildcore.100bold.co' }, { slug: 'profusionrc', name: 'ProFusion GC', domain: 'profusionrc.100bold.co' }, { slug: 'rochastowing', name: "Rocha's Towing", domain: 'rochastowing.100bold.co' }] },
+      { name: 'Website build', price: '$3,000 one-time', mock: 'site', m: { library: true, lead: ['construction', 'automotive', 'landscaping'] },
         why: 'Most contractors still explain every past job to every new lead, one by one. A site with your project portfolio does it for you: send one link and every project, review and estimate form is right there.' },
       { name: 'Google Business Profile', price: '$1,500 / mo', mock: 'map', m: { firm: 'Your Company Construction', category: 'General contractor', open: 'Open today · 7 AM to 6 PM', button: 'Call', other: 'Another Builder' },
         why: 'Homeowners hire who they find on the map with real project photos and fresh reviews. We post your work every week so you are the one they call.' },
