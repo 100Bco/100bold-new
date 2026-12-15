@@ -70,9 +70,15 @@ export function FeedMock({ m }) {
   return (
     <div className="mk-wrapfb">
       <p className="mk-where"><Logo k="fb" size={16} /><Logo k="ig" size={16} /><span>Ad on Facebook &amp; Instagram</span></p>
+      <div className="mk-stage">
+      {/* intro: the two app icons fly in, get tapped, and Facebook opens into the ad */}
+      <div className="mk-intro" aria-hidden="true">
+        <span className="i-fb"><Logo k="fb" size={60} /></span>
+        <span className="i-ig"><Logo k="ig" size={60} /></span>
+      </div>
       <div className="mk mk-feed">
         <div className="mk-post-head">
-          <span className="mk-avatar">{m.initials || 'YF'}</span>
+          <span className="mk-avatar fb"><Logo k="fb" size={32} /></span>
           <div><p className="mk-name">{m.firm}</p><p className="mk-sp">Sponsored · <span aria-hidden="true">🌐</span></p></div>
           <span className="mk-dots" aria-hidden="true">···</span>
         </div>
@@ -89,26 +95,27 @@ export function FeedMock({ m }) {
         <div className="mk-cta-row"><div><p className="mk-dom">{m.domain}</p><p className="mk-head">{m.headline}</p></div><span className="mk-btn">{m.button}</span></div>
         <Reactions />
       </div>
+      </div>
     </div>
   )
 }
 
-/* a showcase of sites we built: the front window plays a real scroll recording, two more sit behind it.
-   Falls back to a drawn layout when no `sites` are given. */
+/* a showcase of sites we built, in a row of three like the web design library: each window plays a real scroll
+   recording. Falls back to a drawn layout when no `sites` are given. */
 export function SiteMock({ m }) {
   if (m.sites) {
-    const [front, ...back] = m.sites
     return (
-      <div className="mk-show">
-        {back.map((b, i) => (
-          <div key={b.slug} className={`mk mk-site mk-back b${i}`} aria-hidden="true">
-            <div className="mk-chrome"><i /><i /><i /><span>{b.domain}</span></div>
-            <div className="mk-shot" style={{ backgroundImage: `url(/websites/${b.slug}.jpg)` }} />
-          </div>
-        ))}
-        <div className="mk mk-site mk-front">
-          <div className="mk-chrome"><i /><i /><i /><span>{front.domain}</span></div>
-          <video className="mk-vid" src={`/websites/${front.slug}.mp4`} poster={`/websites/${front.slug}.jpg`} autoPlay muted loop playsInline preload="metadata" aria-label={`${front.name}, a site built by 100Bold`} />
+      <div className="mk-row">
+        <div className="mk-row-in">
+          {m.sites.slice(0, 3).map((s) => (
+            <figure key={s.slug} className="mk-rw">
+              <div className="mk mk-site">
+                <div className="mk-chrome"><i /><i /><i /></div>
+                <video className="mk-vid" src={`/websites/${s.slug}.mp4`} poster={`/websites/${s.slug}.jpg`} autoPlay muted loop playsInline preload="metadata" disablePictureInPicture disableRemotePlayback controlsList="nodownload nofullscreen noremoteplayback" aria-label={`${s.name}, a site built by 100Bold`} />
+              </div>
+              <figcaption>{s.name}</figcaption>
+            </figure>
+          ))}
         </div>
         <span className="mk-badge">{m.badge || 'Sites we built'}</span>
       </div>
