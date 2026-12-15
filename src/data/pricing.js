@@ -34,11 +34,11 @@ export const pricingPages = [
         why: 'Your next customer is comparing you on Google right now. Rank for the searches that bring revenue, not just traffic, and stay there as you grow.' },
       { name: 'Website build', price: '$3,000 one-time', mock: 'site', m: { sites: [{ slug: 'cailanventures', name: 'Cailan Ventures', domain: 'cailanventures.100bold.co' }, { slug: 'themark', name: 'The Mark', domain: 'themark.100bold.co' }, { slug: 'chelseabakehouse', name: 'Chelsea Bakehouse', domain: 'chelseabakehouse.100bold.co' }] },
         why: 'A company your size can\'t look smaller online than it is. A fast, sharp site closes the gap between your reputation and your first impression.' },
-      { name: 'Meta Ads', price: '$2,500 / mo', fee: true, mock: 'feed', m: { firm: 'Your Company', initials: 'YC', copy: 'Planning a project this season? See why local businesses choose us.', image: '/pricing/standard-hero-m.webp', domain: 'yourcompany.com', headline: 'Get a free quote', button: 'Learn more' },
+      { name: 'Meta Ads', price: '$2,500 / mo', fee: true, mock: 'feed', m: { firm: 'Your Company', initials: 'YC', copy: 'Planning a project this season? See why local businesses choose us.', image: '/pricing/standard-ad.webp', domain: 'yourcompany.com', headline: 'Get a free quote', button: 'Learn more' },
         why: 'Reach the right buyers in your area before they start searching, then follow up with everyone who visited your site and didn\'t call.' },
       { name: 'Social Management', price: '$2,500 / mo', mock: 'grid', m: { handle: 'yourcompany', firm: 'Your Company', initials: 'YC', caption: 'Project of the month: a full exterior refresh, finished two weeks early. Swipe for the before and after.', tag: 'Project of the month', tiles: [
           { img: '/pricing/cards/trades-after.webp', pos: '50% 60%' }, { text: 'Project of the month', bg: '#C8102E' }, { img: '/pricing/trades-hero-m.webp', pos: '50% 60%' },
-          { text: 'Customer spotlight', bg: '#1A1816' }, { img: '/pricing/standard-hero-m.webp', pos: '15% 40%' }, { text: 'Meet the team', bg: '#E9DFD2' } ] },
+          { text: 'Customer spotlight', bg: '#1A1816' }, { img: '/pricing/standard-ad.webp', pos: '50% 40%' }, { text: 'Meet the team', bg: '#E9DFD2' } ] },
         why: 'Buyers check your pages before they call. An active, consistent feed tells them you are busy, trusted and still growing.' },
     ],
     rows: [
