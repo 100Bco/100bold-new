@@ -285,7 +285,7 @@
 .mk-rf-old em, .mk-rf-tag { position: absolute; top: 10px; right: 10px; font: 800 10px/1 'Outfit', sans-serif; font-style: normal; color: #fff; background: rgba(0,0,0,.55); border-radius: 200px; padding: 4px 8px; }
 .mk-rf-new { background: #fff; clip-path: inset(0 0 0 0); }
 .mk-rf-new .mk-hero { height: 190px; }
-.mk-rf-tag { background: var(--red); left: 10px; right: auto; top: auto; bottom: 10px; }
+.mk-rf-tag { background: var(--red); top: auto; bottom: 10px; right: 10px; }
 .mk-rf-line { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   .mk-rf-new { animation: mk-wipe 8s ease-in-out infinite; }
