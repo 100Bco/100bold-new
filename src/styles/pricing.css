@@ -100,8 +100,9 @@ h2 { font-size: var(--t-title); }
 .sv-row { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(var(--s4), 6vw, var(--s7)); align-items: center; }
 .sv-row.flip { grid-template-columns: .9fr 1.1fr; }
 .sv-row.flip .pv { order: 2; }
-.pv { display: grid; place-items: center; min-height: clamp(320px, 30vw, 420px); padding: clamp(var(--s3), 4vw, var(--s5)); background: var(--sand); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-.pv > .mk, .pv > .mk-wrapfb { max-width: 400px; }
+.pv { display: grid; place-items: center; }
+/* the picture sits straight on the page, drawn larger (zoom keeps text and lines sharp) */
+.pv > .mk, .pv > .mk-wrapfb { max-width: 400px; zoom: 1.3; }
 .sv-num { font: 800 14px/1 'Archivo', sans-serif; color: var(--red); margin-bottom: var(--s2); }
 .sv-txt h3 { font-size: clamp(28px, 3vw, 40px); }
 .pr-svc-name a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size .35s var(--ease-out); }
@@ -129,10 +130,10 @@ h2 { font-size: var(--t-title); }
 .sv-more + .pr-notes { margin-top: var(--s3); }
 
 /* websites we built */
-.pt-in { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(var(--s4), 6vw, var(--s7)); align-items: center; }
+.pt-in { display: grid; grid-template-columns: .7fr 1.3fr; gap: clamp(var(--s4), 6vw, var(--s7)); align-items: center; }
 .pt-copy .pr-tlink { margin-top: var(--s4); }
-.pt-lib { padding: clamp(var(--s2), 3vw, var(--s4)); background: var(--sand); border: 1px solid var(--line); border-radius: var(--radius); }
-.pt-lib .mk-lib-view { height: clamp(320px, 34vw, 460px); }
+.pt-lib { min-width: 0; }
+.pt-lib .mk-lib-view { height: clamp(340px, 40vw, 540px); }
 .pt-lib .mk-lib-grid { gap: 16px 14px; padding: 14px 16px 6px; }
 .pt-lib .mk-lib-grid b { font-size: 12px; }
 
@@ -206,7 +207,8 @@ h2 { font-size: var(--t-title); }
   .pr-logo img { height: 22px; }
   .pr-nav-label { padding-left: 12px; font-size: 13px; }
   .pr-nav-cta { padding: 0 14px; min-height: 38px; font-size: 13px; }
-  .pv { min-height: 0; padding: var(--s3) var(--s2); }
+  .pv > .mk, .pv > .mk-wrapfb { zoom: 1; max-width: none; }
+  .pv .mk-stage .mk { max-width: none; }
   .sv-row { gap: var(--s3); }
   .sv-menu li { grid-template-columns: 1fr; gap: var(--s1); }
   .sv-menu .pr-price-sm { text-align: left; }
