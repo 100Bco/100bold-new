@@ -86,21 +86,15 @@ export default async function PricingPage({ params }) {
       </header>
 
       <main id="main">
-        {/* hero: the promise on the left, the industry photo on the right */}
-        <section className="pr-hero">
-          <div className="pr-wrap pr-hero-in">
-            <div className="pr-hero-copy">
-              <h1>{p.h1}</h1>
-              <p className="pr-lead">{p.sub}</p>
-              <div className="pr-hero-act">
-                <Book />
-                <a href="#packages" className="pr-from">Packages from <b>{fmt(from)}/mo</b></a>
-              </div>
+        {/* hero: the industry photo full width with the headline on it */}
+        <section className="pr-hb" style={{ '--hb': `url(${p.photo}.webp)`, '--hbm': `url(${p.photo}-m.webp)` }}>
+          <div className="pr-wrap pr-hb-in">
+            <h1>{p.h1}</h1>
+            <p className="pr-lead">{p.sub}</p>
+            <div className="pr-hero-act">
+              <Book />
+              <a href="#packages" className="pr-from">Packages from <b>{fmt(from)}/mo</b></a>
             </div>
-            <picture className="pr-hero-ph">
-              <source media="(max-width: 700px)" srcSet={`${p.photo}-m.webp`} />
-              <img src={`${p.photo}.webp`} alt="" width="1100" height="1227" fetchPriority="high" />
-            </picture>
           </div>
         </section>
 
