@@ -1,12 +1,12 @@
 import { notFound } from 'next/navigation'
 import Icon from '@/components/pricing/Icon'
 import Founder from '@/components/pricing/Founder'
-import HeroScroll from '@/components/pricing/HeroScroll'
-import Mockup from '@/components/pricing/Mockups'
-import { pricingPages, pricingBySlug, groupsFor, BOOK_URL } from '@/data/pricing'
+import Mockup, { LibraryMock } from '@/components/pricing/Mockups'
+import { pricingPages, pricingBySlug, BOOK_URL, planUrl, priceLabel, fmt } from '@/data/pricing'
 import { company } from '@/data/company'
 
-/* One pricing page. Served at its own subdomain (middleware rewrites e.g. pi-law-pricing.100bold.co/ to here) */
+/* One pricing page. Served at its own subdomain (middleware rewrites e.g. pi-law-pricing.100bold.co/ to here).
+   Order (handoff A5): hero, packages, all services, websites we built, founder, final call to action, footer. */
 
 export const dynamicParams = false
 export function generateStaticParams() {
@@ -28,226 +28,182 @@ export async function generateMetadata({ params }) {
   }
 }
 
-const Book = ({ children, className = 'pr-btn pr-btn-red' }) => (
+const LOGO = '/100BOLD - OP3-09 (1).png'
+const AD_NOTE = 'Ad spend is paid directly to the platform and is not included in our fee.'
+const WEB_NOTE = 'Free website requires 6 months of service. If you cancel before month 6, the remaining build cost is billed, prorated by month.'
+
+const Book = ({ className = 'pr-btn pr-btn-red', children = 'Book a free call' }) => (
   <a href={BOOK_URL} className={className}>{children} <Icon name="arrow" size={18} /></a>
 )
+// a service name links to its page on 100bold.co when it has one
+const Name = ({ r, as: Tag = 'span' }) => (
+  <Tag className="pr-svc-name">{r.link ? <a href={r.link}>{r.name}</a> : r.name}</Tag>
+)
+const Price = ({ r }) => (
+  <span className="pr-price-sm"><b>{priceLabel(r)}</b>{r.ad && <small>+ ad spend</small>}</span>
+)
+
+function Tier({ p, t, all }) {
+  const isFree = (a) => a === 'Client Reactivation'
+  return (
+    <article className={'pk-col' + (t.popular ? ' pop' : '')} aria-labelledby={`pk-${t.key}`}>
+      {t.popular && <span className="pk-badge">Most popular</span>}
+      <h3 id={`pk-${t.key}`} className="pk-name">{t.name}{t.tag && <small>{t.tag}</small>}</h3>
+      <p className="pk-was"><s>{fmt(t.total)}/mo</s> if bought separately</p>
+      <p className="pk-price"><b>{fmt(t.price)}</b><span>/mo</span></p>
+      <p className="pk-save">Save {fmt(t.save)}/mo</p>
+      <p className="pk-terms">Month to month. No long-term contract.</p>
+      <a href={planUrl(p, t.key)} className={'pr-btn ' + (t.popular ? 'pr-btn-red' : 'pr-btn-line')}>Start with {t.name} <Icon name="arrow" size={18} /></a>
+      <div className="pk-inc">
+        <p className="pk-inc-h">Includes</p>
+        <ul>
+          {all.map((a) => (
+            <li key={a}><Icon name="check" size={18} /><span>{a}{isFree(a) && t.freeNote && <small> ({t.freeNote})</small>}</span>{isFree(a) && <em className="pk-free">Free</em>}</li>
+          ))}
+        </ul>
+        <p className="pk-web">{t.web}</p>
+      </div>
+    </article>
+  )
+}
 
 export default async function PricingPage({ params }) {
   const { page } = await params
   const p = pricingBySlug[page]
   if (!p) notFound()
-  const hasFee = p.rows.some((r) => r.fee)
+  const from = Math.min(...p.tiers.map((t) => t.price))
+  const big = p.rows.filter((r) => r.big)
+  const rest = p.rows.filter((r) => !r.big)
 
   return (
     <>
-      <header className="pr-top">
-        <div className="pr-wrap pr-top-in">
-          <span className="pr-logo"><img src="/100BOLD - OP3-09 (1).png" alt="100Bold" /></span>
-          <a href={BOOK_URL} className="pr-btn pr-btn-dark pr-top-cta">Book a call</a>
+      <header className="pr-nav">
+        <div className="pr-wrap pr-nav-in">
+          <a href="https://100bold.co/" className="pr-logo" aria-label="100Bold home"><img src={LOGO} alt="100Bold" /></a>
+          <span className="pr-nav-label">{p.label}</span>
+          <Book className="pr-btn pr-btn-dark pr-nav-cta" />
         </div>
       </header>
 
-      {p.core ? (
-        <main id="main">
-          {/* 1. Hero: the industry photo full width with the headline on it */}
-          <section className="pr-hb" style={{ '--hb': `url(${p.photo}.webp)`, '--hbm': `url(${p.photo}-m.webp)` }}>
-            <div className="pr-wrap pr-hb-in">
-              <p className="pr-eyebrow">{p.industry}</p>
+      <main id="main">
+        {/* hero: the promise on the left, the industry photo on the right */}
+        <section className="pr-hero">
+          <div className="pr-wrap pr-hero-in">
+            <div className="pr-hero-copy">
               <h1>{p.h1}</h1>
-              <p className="pr-sub">{p.sub}</p>
-              <Book>Book a call</Book>
-            </div>
-          </section>
-
-          {/* 2. What this industry needs most, and why; everything else as add-ons */}
-          <section className="pr-core-sec" aria-labelledby="core-h">
-            <div className="pr-wrap">
-              <div className="pr-head">
-                <h2 id="core-h">{p.coreH}</h2>
-                <p>{p.coreSub}</p>
-              </div>
-              <div className={`pr-core n${p.core.length}`}>
-                {p.core.map((c) => (
-                  <article key={c.name} className="pr-cc">
-                    <div className="pr-cc-img"><Mockup type={c.mock} m={c.m} /></div>
-                    <h3>{c.name}</h3>
-                    <p className="pr-cc-price">{c.price}{c.fee && <sup>*</sup>}</p>
-                    <p className="pr-cc-why">{c.why}</p>
-                  </article>
-                ))}
-              </div>
-              <details className="pr-more">
-                <summary><span className="pr-more-plus" aria-hidden="true">+</span>See all other services</summary>
-                <ul>
-                  {p.rows.filter((r) => !p.core.some((c) => c.name === r.name)).map((r) => (
-                    <li key={r.name}><span>{r.name}</span><b>{r.price}{r.fee && <sup>*</sup>}</b></li>
-                  ))}
-                </ul>
-              </details>
-              {hasFee && <p className="pr-foot">* Management fee. Ad spend is paid directly to the platform and is not included.</p>}
-            </div>
-          </section>
-
-          {/* 3. The package that bundles them */}
-          <section className="pr-pack-sec" aria-labelledby="pack-h">
-            <div className="pr-wrap">
-              <div className="pr-pack">
-                <div className="pr-pack-main">
-                  <p className="pr-badge">{p.pack.badge}</p>
-                  <h2 id="pack-h">{p.pack.name}</h2>
-                  <p className="pr-price"><b>{p.pack.price}</b> <span>{p.pack.per}</span></p>
-                  <p className="pr-note">{p.pack.note}</p>
-                  <Book>{p.pack.cta}</Book>
-                </div>
-                <div className="pr-pack-list">
-                  <p className="pr-list-h">What&apos;s included</p>
-                  <ul>
-                    {p.pack.items.map((it) => <li key={it}><span className="pr-tick"><Icon name="check" size={16} /></span>{it}</li>)}
-                  </ul>
-                </div>
+              <p className="pr-lead">{p.sub}</p>
+              <div className="pr-hero-act">
+                <Book />
+                <a href="#packages" className="pr-from">Packages from <b>{fmt(from)}/mo</b></a>
               </div>
             </div>
-          </section>
+            <picture className="pr-hero-ph">
+              <source media="(max-width: 700px)" srcSet={`${p.photo}-m.webp`} />
+              <img src={`${p.photo}.webp`} alt="" width="1100" height="1227" fetchPriority="high" />
+            </picture>
+          </div>
+        </section>
 
-          {/* 4. Founder */}
-          <Founder />
-
-          {/* 5. Final CTA */}
-          <section className="pr-cta">
-            <div className="pr-wrap">
-              <div className="pr-cta-box">
-                <h2>{p.cta?.h || 'Let\'s build your plan'}</h2>
-                <p>{p.cta?.sub || 'Tell us where you want to grow. We will map out the plan in one free call.'}</p>
-                <Book>Book a call</Book>
-              </div>
+        {/* packages: one table, Growth in the middle on ink */}
+        <section className="pr-sec pk" id="packages" aria-labelledby="pk-h">
+          <div className="pr-wrap">
+            <div className="pr-head">
+              <p className="pr-kicker">Packages</p>
+              <h2 id="pk-h">Bundle and save every month</h2>
+              <p className="pr-head-sub">Each package costs less than buying the same services one by one.</p>
             </div>
-          </section>
-        </main>
-      ) : (
-  <main id="main">
-          {/* 1. Hero. With a photo: headline on cream, then a wide cinematic photo whose bottom edge the package card
-              overlaps, so the hero runs straight into the price. Without one: the industry's 3D object on a cream stage. */}
-          {p.photo ? (
-            <HeroScroll p={p} />
-          ) : (
-            <section className="pr-hero">
-              <div className="pr-wrap pr-hero-in">
-                <div className="pr-hero-copy">
-                  <p className="pr-eyebrow"><span className="pr-ic"><Icon name={p.icon} size={20} /></span>{p.industry}</p>
-                  <h1>{p.h1}</h1>
-                  <p className="pr-sub">{p.sub}</p>
-                  <div className="pr-hero-act">
-                    <Book>Book a call</Book>
-                    <p className="pr-from"><span>{p.pack.name} from</span><b>{p.pack.price}</b><span>{p.pack.per.replace('/ ', '/')}</span></p>
+            <div className="pk-grid">
+              {p.tiers.map((t, i) => <Tier key={t.key} p={p} t={t} all={p.tiers.slice(0, i + 1).flatMap((x) => x.adds)} />)}
+            </div>
+            <div className="pr-notes">
+              <p>{WEB_NOTE}</p>
+              <p>{AD_NOTE}</p>
+            </div>
+          </div>
+        </section>
+
+        {/* every service on its own: the main ones with a picture of the result, the rest as a menu */}
+        <section className="pr-sec sv" id="services" aria-labelledby="sv-h">
+          <div className="pr-wrap">
+            <div className="pr-head">
+              <p className="pr-kicker">All services</p>
+              <h2 id="sv-h">Or pick only what you need</h2>
+              <p className="pr-head-sub">Every service is priced on its own and runs month to month.</p>
+            </div>
+            <div className="sv-rows">
+              {big.map((r, i) => (
+                <article key={r.k} className={'sv-row' + (i % 2 ? ' flip' : '')}>
+                  <div className="pv"><Mockup type={r.mock} m={r.m} /></div>
+                  <div className="sv-txt">
+                    <p className="sv-num">{String(i + 1).padStart(2, '0')}</p>
+                    <Name r={r} as="h3" />
+                    <p className="sv-what">{r.what}</p>
+                    <Price r={r} />
+                    {r.link && <a href={r.link} className="pr-tlink">How it works <Icon name="arrow" size={16} /></a>}
                   </div>
-                </div>
-                <div className="pr-stage" aria-hidden="true">
-                  <span className="pr-ring" />
-                  <img className="pr-obj" src={`/pricing/3d/${p.obj}.webp`} alt="" width={682} height={576} />
-                  <span className="pr-chip c1"><Icon name="calendar" size={16} />Month to month</span>
-                  <span className="pr-chip c2"><Icon name="key" size={16} />You own everything</span>
-                  <span className="pr-chip c3"><Icon name="check" size={16} />{p.pack.items.length} services in {p.pack.name}</span>
-                </div>
-              </div>
-            </section>
-          )}
-  
-          {/* 2. Recommended package */}
-          <section className={'pr-pack-sec' + (p.photo ? ' up' : '')} aria-labelledby="pack-h">
-            <div className="pr-wrap">
-              <div className="pr-pack">
-                <div className="pr-pack-main">
-                  <p className="pr-badge">{p.pack.badge}</p>
-                  <h2 id="pack-h">{p.pack.name}</h2>
-                  <p className="pr-price"><b>{p.pack.price}</b> <span>{p.pack.per}</span></p>
-                  <p className="pr-note">{p.pack.note}</p>
-                  <Book>{p.pack.cta}</Book>
-                </div>
-                <div className="pr-pack-list">
-                  <p className="pr-list-h">What&apos;s included</p>
-                  <ul>
-                    {p.pack.items.map((it) => <li key={it}><span className="pr-tick"><Icon name="check" size={16} /></span>{it}</li>)}
-                  </ul>
-                </div>
-              </div>
+                </article>
+              ))}
             </div>
-          </section>
-  
-          {/* 3. All services */}
-          <section className="pr-list-sec" aria-labelledby="all-h">
-            <div className="pr-wrap">
-              <div className="pr-head">
-                <h2 id="all-h">Every service, one price list</h2>
-                <p>Start with what you need most. Add any service when you are ready.</p>
-              </div>
-              <div className="pr-groups">
-                {groupsFor(p).map((g) => (
-                  <article key={g.key} className={'pr-group' + (g.hot ? ' hot' : '')}>
-                    <header className="pr-group-head">
-                      <div className="pr-group-obj"><img src={`/pricing/3d/${g.obj}.webp`} alt="" width={682} height={576} loading="lazy" /></div>
-                      <div>
-                        <h3>{g.title}</h3>
-                        <p>{g.line}</p>
-                      </div>
-                    </header>
-                    <ul>
-                      {g.rows.map((r) => (
-                        <li key={r.name} className={r.hot ? 'hot' : ''}>
-                          <details>
-                            <summary>
-                              <span className="pr-svc">{r.name}{r.hot && <em>Most needed</em>}</span>
-                              <span className="pr-pill">{r.price}{r.fee && <sup>*</sup>}</span>
-                            </summary>
-                            <p>{r.what}</p>
-                          </details>
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
+            <details className="sv-more">
+              <summary><span>See all services</span><span className="sv-plus" aria-hidden="true" /></summary>
+              <ul className="sv-menu">
+                {rest.map((r) => (
+                  <li key={r.k}>
+                    <div><Name r={r} /><p>{r.what}</p></div>
+                    <Price r={r} />
+                  </li>
                 ))}
-              </div>
-              {hasFee && <p className="pr-foot">* Management fee. Ad spend is paid directly to the platform and is not included.</p>}
+              </ul>
+            </details>
+            <div className="pr-notes"><p>{AD_NOTE}</p></div>
+          </div>
+        </section>
+
+        {/* websites we built: the library, scrolling by */}
+        <section className="pr-sec pt" aria-labelledby="pt-h">
+          <div className="pr-wrap pt-in">
+            <div className="pt-copy">
+              <p className="pr-kicker">Portfolio</p>
+              <h2 id="pt-h">Websites we built</h2>
+              <p className="pr-head-sub">Sites for law firms, clinics, contractors and local businesses. Built to load fast and turn visitors into calls.</p>
+              <a href={p.webLink} className="pr-tlink">See the full library <Icon name="arrow" size={16} /></a>
             </div>
-          </section>
-  
-          {/* 4. Founder */}
-          <Founder />
-  
-          {/* 5. Final CTA */}
-          <section className="pr-cta">
-            <div className="pr-wrap">
-              <div className="pr-cta-box">
-                <h2>Not sure where to start?</h2>
-                <p>Tell us about your business. We will recommend a plan in one free call.</p>
-                <Book>Book a call</Book>
-              </div>
+            <div className="pt-lib"><LibraryMock m={{ href: p.webLink }} /></div>
+          </div>
+        </section>
+
+        <Founder />
+
+        <section className="pr-cta" aria-labelledby="cta-h">
+          <div className="pr-wrap pr-cta-in">
+            <h2 id="cta-h">Let&apos;s map your plan</h2>
+            <p>Tell us your goals. We&apos;ll lay out the plan on one free call.</p>
+            <div className="pr-cta-act">
+              <Book />
+              <a href={p.industry.href} className="pr-tlink">{p.industry.text} <Icon name="arrow" size={16} /></a>
             </div>
-          </section>
-        </main>
-      )}
+          </div>
+        </section>
+      </main>
 
       <footer className="pr-footer">
         <div className="pr-wrap">
           <div className="pr-foot-grid">
             <div className="pr-foot-brand">
-              <span className="pr-logo"><img src="/100BOLD - OP3-09 (1).png" alt="100Bold" /></span>
-              <p className="pr-slogan">Start Brave. Stay Bold.</p>
-              <p>Full-stack US marketing for service businesses: SEO, Google Business Profile, ads, websites and client reactivation, run by one team.</p>
+              <a href="https://100bold.co/" className="pr-logo" aria-label="100Bold home"><img src={LOGO} alt="100Bold" /></a>
+              <p>SEO, Google Business Profile, ads, websites and client reactivation for service businesses. One team.</p>
             </div>
             <div>
               <p className="pr-foot-h">Talk to us</p>
               <ul>
                 <li><a href={`tel:${company.tel}`}>{company.phone}</a></li>
                 <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
-                <li><a href={BOOK_URL} className="pr-foot-cta">Book a call <Icon name="arrow" size={16} /></a></li>
+                <li><a href={BOOK_URL}>Book a free call</a></li>
               </ul>
             </div>
             <div>
-              <p className="pr-foot-h">Offices</p>
-              <ul>
-                <li><b>Austin, Texas</b><br />{company.address}</li>
-                <li><b>Hanoi, Vietnam</b></li>
-              </ul>
+              <p className="pr-foot-h">Office</p>
+              <ul><li>Austin, Texas<br />{company.address}</li></ul>
             </div>
             <div>
               <p className="pr-foot-h">Follow</p>
@@ -259,8 +215,8 @@ export default async function PricingPage({ params }) {
             </div>
           </div>
           <div className="pr-foot-base">
-            <p>© 2026 100Bold. Prices in USD, per brand or location.</p>
-            <p className="pr-legal"><a href="https://100bold.co/privacy">Privacy</a> · <a href="https://100bold.co/terms">Terms</a></p>
+            <p>© 2026 100Bold. Prices per brand or location.</p>
+            <p><a href="https://100bold.co/privacy">Privacy</a> · <a href="https://100bold.co/terms">Terms</a></p>
           </div>
         </div>
       </footer>

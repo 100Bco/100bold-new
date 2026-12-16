@@ -1,4 +1,5 @@
 import '@/styles/pricing.css'
+import '@/styles/pricing-mock.css'
 
 /* Root layout for the hidden pricing subdomains: same fonts and colors as 100bold.co, none of its nav, chat or analytics */
 export const metadata = {
