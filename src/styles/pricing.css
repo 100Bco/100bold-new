@@ -43,7 +43,7 @@ h2 { font-size: var(--t-title); }
 :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
 
 /* nav: logo | industry label, book on the right */
-.pr-nav { position: sticky; top: 0; z-index: 20; background: rgba(247,243,237,.92); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--line); }
+.pr-nav { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--line); }
 .pr-nav-in { display: flex; align-items: center; gap: var(--s2); height: 68px; }
 .pr-logo { display: inline-flex; align-items: center; min-height: 44px; }
 .pr-logo img { height: 26px; width: auto; }
