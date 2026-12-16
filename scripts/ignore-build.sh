@@ -3,8 +3,8 @@
 #   bash scripts/ignore-build.sh main      -> 100bold-new (100bold.co)
 #   bash scripts/ignore-build.sh pricing   -> 100bold-pricing (the *-pricing.100bold.co pages)
 # Exit 0 = skip this build, exit 1 = build. When unsure, build.
-PRICING='^(src/app/\(pricing\)/|src/components/pricing/|src/data/pricing\.js|src/styles/pricing\.css|public/pricing/|src/og-assets/img/pricing-)'
-SHARED='^(src/middleware\.js|src/lib/|src/og-assets/(fonts|logo)|src/data/company\.js|package(-lock)?\.json|next\.config\.js|jsconfig\.json|scripts/ignore-build\.sh)'
+PRICING='^(src/app/\(pricing\)/|src/components/pricing/|src/data/pricing\.js|src/styles/pricing(-mock)?\.css|public/pricing/|src/og-assets/img/pricing-)'
+SHARED='^(src/middleware\.js|src/lib/|src/og-assets/(fonts|logo)|src/data/company\.js|src/data/websites\.js|public/founder/|package(-lock)?\.json|next\.config\.js|jsconfig\.json|scripts/ignore-build\.sh)'
 
 prev="${VERCEL_GIT_PREVIOUS_SHA:-}"
 [ -z "$prev" ] && exit 1
