@@ -48,7 +48,7 @@ export const pricingPages = [
     ],
     rows: [
       row('seo', 4000, { big: true, mock: 'search', m: { query: 'best home services company near me', domain: 'yourcompany.com', path: 'services', firm: 'Your Company', title: 'Trusted Local Experts', snippet: 'Licensed, insured and booked by thousands of local customers. Get a quote today.', other: 'competitor.com' } }),
-      row('web', 7500, { once: true, big: true, link: 'https://100bold.co/services/web-design', mock: 'site', m: { domain: 'cailanventures.100bold.co', shot: '/pricing/lib/cailanventures.webp' } }),
+      row('web', 7500, { once: true, big: true, link: 'https://100bold.co/services/web-design', mock: 'site', m: { library: true } }),
       row('meta', 2500, { big: true, mock: 'feed', m: { firm: 'Your Company', copy: 'Planning a project this season? See why local businesses choose us.', image: '/pricing/standard-ad.webp', domain: 'yourcompany.com', headline: 'Get a free quote', button: 'Learn more' } }),
       row('social', 2500, { big: true, mock: 'grid', m: { handle: 'yourcompany', firm: 'Your Company', initials: 'YC', caption: 'Project of the month: a full exterior refresh, finished two weeks early. Swipe for the before and after.', tag: 'Project of the month', tiles: [{ img: '/pricing/cards/trades-after.webp', pos: '50% 60%' }] } }),
       row('gbp', 1500), row('yt', 1500), row('gpt', 1500), row('crm', 1000),
@@ -121,7 +121,7 @@ export const pricingPages = [
       tier('scale', 'Scale', ['YouTube Ads', 'Social Management', 'ChatGPT Ads'], 9000, 6800, 'Free website ($3,000 value) + free rebrand', { freeWeb: true }),
     ],
     rows: [
-      row('web', 3000, { once: true, big: true, what: 'Project portfolio, reviews and estimate forms, built to turn visitors into calls.', mock: 'site', m: { domain: 'buildcore.100bold.co', shot: '/pricing/lib/buildcore.webp' } }),
+      row('web', 3000, { once: true, big: true, what: 'Project portfolio, reviews and estimate forms, built to turn visitors into calls.', mock: 'site', m: { library: true, lead: ['construction', 'automotive', 'landscaping'] } }),
       row('meta', 1500, { big: true, what: "Reach homeowners in your area before they start searching, then follow up with everyone who visited and didn't call.", mock: 'feed', m: { firm: 'Your Company Construction', copy: 'Finished this one last week. Swipe to see where it started.', before: '/pricing/trades-hero-m.webp', image: '/pricing/cards/trades-after.webp', domain: 'yourcompany.com', headline: 'Get a free estimate', button: 'Learn more' } }),
       row('gbp', 1000, { big: true, what: 'Photos of finished jobs posted every week so you show up first on Maps.', mock: 'map', m: { firm: 'Your Company Construction', category: 'General contractor', open: 'Open today · 7 AM to 6 PM', button: 'Call', other: 'Another Builder' } }),
       row('seo', 2500, { big: true, what: 'Rank for "[your trade] near me" and the searches that turn into booked jobs.', mock: 'search', m: { query: 'roof repair near me', domain: 'yourcompany.com', path: 'roof-repair', firm: 'Your Company', title: 'Roof Repair and Replacement', snippet: 'Licensed and insured. Free estimates, most repairs done in one day.', other: 'competitor.com' } }),
