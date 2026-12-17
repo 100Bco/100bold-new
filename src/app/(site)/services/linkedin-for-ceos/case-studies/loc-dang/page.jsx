@@ -3,9 +3,11 @@ import CsxGallery from '@/components/the-mark/CsxGallery'
 import Reveal from '@/components/the-mark/Reveal'
 import ApplyBar from '@/components/the-mark/ApplyBar'
 import { OG_IMAGES } from '@/components/the-mark/meta'
+import { withSocial } from '@/lib/seo'
+import TmSchema from '@/components/the-mark/TmSchema'
 
 // Ported from https://themark.100bold.co/case-studies/loc-dang (markup converted from the live SSR output).
-export const metadata = {
+export const metadata = withSocial({
   title: "Loc Dang: 49K+ Impressions in 4 Months From Zero | The Mark",
   description: "How The Mark took Loc Dang from zero social media presence to 49K+ impressions, 3,596 followers, and a stream of inbound opportunities in just 4 months.",
   alternates: { canonical: '/services/linkedin-for-ceos/case-studies/loc-dang' },
@@ -16,11 +18,12 @@ export const metadata = {
     images: OG_IMAGES,
   },
   twitter: { card: 'summary_large_image', images: OG_IMAGES },
-}
+})
 
 export default function LocDangCaseStudy() {
   return (
     <>
+      <TmSchema trail={[['Case studies', '/services/linkedin-for-ceos/case-studies'], ['Loc Dang', '/services/linkedin-for-ceos/case-studies/loc-dang']]} name={metadata.title} description={metadata.description} path={'/services/linkedin-for-ceos/case-studies/loc-dang'} />
       <main className="csx">
         <section className="csx-hero">
           <div className="csx-wide">
@@ -32,7 +35,7 @@ export default function LocDangCaseStudy() {
             <div className="csx-namecard">
               <img src="/the-mark/images/loc-dang/Loc%20Dang.png" alt="" className="csx-avatar" style={{ objectPosition: "center 20%" }} />
               <div>
-                <div className="csx-name">Loc Dang<span className="tm-accent">.</span></div>
+                <h1 className="csx-name">Loc Dang<span className="tm-accent">.</span></h1>
                 <p className="csx-quote">“I never used social media before. Within 4 months, attorneys and business owners were reaching out to connect, podcast hosts were inviting me on their shows, and my name was being recognized in the Austin legal community, all from LinkedIn.”</p>
               </div>
             </div>

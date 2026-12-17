@@ -2,12 +2,13 @@ import LegalPage from '@/components/LegalPage'
 import CookieSettingsLink from '@/components/CookieSettingsLink'
 import { company as c } from '@/data/company'
 import '@/styles/legal.css'
+import { withSocial } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = withSocial({
   title: 'Privacy & Cookie Policy | 100Bold',
   description: 'How 100Bold collects, uses and protects your information, which cookies our site uses, and the privacy rights you have under US state laws.',
   alternates: { canonical: '/privacy' },
-}
+})
 
 const mail = <a href={'mailto:' + c.email}>{c.email}</a>
 const phone = <a href={'tel:' + c.tel}>{c.phone}</a>

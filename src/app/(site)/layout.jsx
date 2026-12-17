@@ -7,6 +7,8 @@ import Footer from '@/components/Footer'
 import RevealObserver from '@/components/RevealObserver'
 import SmoothScroll from '@/lib/SmoothScroll'
 import Cursor from '@/components/Cursor'
+import { company } from '@/data/company'
+import { SITE } from '@/lib/seo'
 import './globals.css'
 import '@/styles/kinetic.css'
 import '@/styles/home.css'
@@ -19,7 +21,7 @@ import '@/styles/cookie.css'
 const POSITIONING = '100Bold is a growth agency for $5M+ service businesses. We get you found on Google and in AI search, turn ad spend into signed clients and booked jobs, and make your CEO the best-known name in your market.'
 
 export const metadata = {
-  metadataBase: new URL('https://100bold.co'),
+  metadataBase: new URL(SITE),
   title: {
     default: '100Bold | Growth Agency for $5M+ Service Businesses',
     template: '%s',
@@ -28,82 +30,67 @@ export const metadata = {
   openGraph: {
     title: '100Bold | Growth Agency for $5M+ Service Businesses',
     description: 'Growth agency for $5M+ service businesses. SEO and AI search, Meta ads, and LinkedIn for CEOs.',
-    url: 'https://100bold.co',
     siteName: '100Bold',
-    images: [{ url: '/100BOLD - OP3-09 (1).png', width: 1200, height: 630 }],
+    locale: 'en_US',
+    images: [{ url: '/og/home.png?v=3', width: 1200, height: 630 }],
     type: 'website',
   },
-  twitter: {
-    card: 'summary_large_image',
-    images: ['/100BOLD - OP3-09 (1).png'],
-  },
-  icons: {
-    icon: '/100BOLD - OP3-02.png',
-  },
-  other: {
-    'llms': '/llms.txt',
-  },
+  twitter: { card: 'summary_large_image' },
+  icons: { icon: '/favicon.png' },
 }
 
-const address = {
-  '@type': 'PostalAddress',
-  streetAddress: '12516 Walnut Park Crossing #200',
-  addressLocality: 'Austin',
-  addressRegion: 'TX',
-  postalCode: '78753',
-  addressCountry: 'US',
-}
+/* One connected entity graph for the whole site. Contact details come from company.js,
+   so the address, phone and email stay identical everywhere they appear. */
+const [street, city, stateZip] = company.address.split(', ')
+const [region, postalCode] = stateZip.split(' ')
+const ORG_ID = SITE + '/#organization'
 
-const organizationSchema = {
+const siteSchema = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: '100Bold',
-  alternateName: '100Bold Agency',
-  url: 'https://100bold.co',
-  logo: 'https://100bold.co/100BOLD%20-%20OP3-09%20(1).png',
-  description: POSITIONING,
-  email: 'start@100bold.co',
-  telephone: '+1-757-773-5707',
-  address,
-  founder: { '@type': 'Person', name: 'Minh Mac' },
-  sameAs: [
-    'https://www.facebook.com/100bold.co',
-    'https://www.linkedin.com/company/100bold',
-    'https://www.instagram.com/100bold.co/',
+  '@graph': [
+    {
+      '@type': ['Organization', 'ProfessionalService'],
+      '@id': ORG_ID,
+      name: company.name,
+      alternateName: '100Bold Agency',
+      url: SITE,
+      logo: { '@type': 'ImageObject', '@id': SITE + '/#logo', url: SITE + '/logo.png', width: 1499, height: 921 },
+      image: { '@id': SITE + '/#logo' },
+      description: POSITIONING,
+      email: company.email,
+      telephone: '+1-' + company.phone,
+      address: { '@type': 'PostalAddress', streetAddress: street, addressLocality: city, addressRegion: region, postalCode, addressCountry: 'US' },
+      areaServed: { '@type': 'Country', name: 'United States' },
+      founder: { '@type': 'Person', '@id': SITE + '/about#minh-mac', name: 'Minh Mac', jobTitle: 'Founder', url: SITE + '/about' },
+      sameAs: [
+        'https://www.facebook.com/100bold.co',
+        'https://www.linkedin.com/company/100bold',
+        'https://www.instagram.com/100bold.co/',
+      ],
+      slogan: 'Start Brave. Stay Bold.',
+      knowsAbout: ['AI SEO', 'Generative engine optimization', 'Local SEO', 'Web design', 'Meta ads', 'LinkedIn for CEOs', 'AI video production'],
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Services',
+        itemListElement: [
+          ['SEO and AI Search', '/services/seo-ai-search'],
+          ['Web design', '/services/web-design'],
+          ['Meta ads', '/services/meta-ads'],
+          ['AI Production', '/services/ai-production'],
+          ['LinkedIn for CEOs', '/services/linkedin-for-ceos'],
+        ].map(([name, path]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', '@id': SITE + path + '#service', name, url: SITE + path, provider: { '@id': ORG_ID } } })),
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': SITE + '/#website',
+      name: company.name,
+      url: SITE,
+      description: POSITIONING,
+      inLanguage: 'en-US',
+      publisher: { '@id': ORG_ID },
+    },
   ],
-  slogan: 'Start Brave. Stay Bold.',
-  knowsAbout: ['AI SEO', 'Generative engine optimization', 'Local SEO', 'Web design', 'Meta ads', 'LinkedIn for CEOs', 'AI video production'],
-}
-
-const localBusinessSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  name: '100Bold',
-  url: 'https://100bold.co',
-  description: POSITIONING,
-  email: 'start@100bold.co',
-  telephone: '+1-757-773-5707',
-  address,
-  areaServed: { '@type': 'Country', name: 'United States' },
-  hasOfferCatalog: {
-    '@type': 'OfferCatalog',
-    name: 'Services',
-    itemListElement: [
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'SEO and AI Search', url: 'https://100bold.co/services/seo-ai-search' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Web design', url: 'https://100bold.co/services/web-design' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Meta ads', url: 'https://100bold.co/services/meta-ads' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI Production', url: 'https://100bold.co/services/ai-production' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'LinkedIn for CEOs', url: 'https://100bold.co/the-mark' } },
-    ],
-  },
-}
-
-const websiteSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: '100Bold',
-  url: 'https://100bold.co',
-  description: POSITIONING,
 }
 
 export default function RootLayout({ children }) {
@@ -123,9 +110,7 @@ export default function RootLayout({ children }) {
         <Footer />
 
         {/* Schema Markup */}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema) }} />
 
         {/* Cookie notice; loads Google Analytics only after consent */}
         <CookieBanner />

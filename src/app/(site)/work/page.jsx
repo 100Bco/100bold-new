@@ -9,12 +9,13 @@ import '@/styles/service-detail.css'
 import '@/styles/industries.css'
 import '@/styles/work-mark.css'
 import '@/styles/work.css'
+import { withSocial } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = withSocial({
   title: 'Client Results and Case Studies | 100Bold',
   description: 'Results, with names and numbers: case studies from Dang Law Group, T98 Rehab, LT Commercial Group, Bee Construction, and more.',
   alternates: { canonical: '/work' },
-}
+})
 
 const schema = [
   { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Client Results and Case Studies', url: 'https://100bold.co/work', hasPart: cases.map((c) => ({ '@type': 'Article', headline: c.client + ': ' + c.big + ' ' + c.label, url: 'https://100bold.co' + c.to })) },

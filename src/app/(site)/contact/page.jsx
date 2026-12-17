@@ -6,10 +6,11 @@ import '@/styles/services.css'
 import '@/styles/service-detail.css'
 import '@/styles/industries.css'
 import '@/styles/about.css'
+import { withSocial } from '@/lib/seo'
 
-export const metadata = { title: contact.title, description: contact.description, alternates: { canonical: '/contact' } }
+export const metadata = withSocial({ title: contact.title, description: contact.description, alternates: { canonical: '/contact' } })
 
-const schema = { '@context': 'https://schema.org', '@type': 'ContactPage', name: contact.title, url: 'https://100bold.co/contact', mainEntity: { '@type': 'Organization', name: '100Bold', email: contact.email, telephone: contact.phone, address: { '@type': 'PostalAddress', streetAddress: '12516 Walnut Park Crossing #200', addressLocality: 'Austin', addressRegion: 'TX', postalCode: '78753', addressCountry: 'US' } } }
+const schema = { '@context': 'https://schema.org', '@type': 'ContactPage', name: contact.title, url: 'https://100bold.co/contact', mainEntity: { '@type': 'Organization', '@id': 'https://100bold.co/#organization', name: '100Bold', email: contact.email, telephone: contact.phone, address: { '@type': 'PostalAddress', streetAddress: '12516 Walnut Park Crossing #200', addressLocality: 'Austin', addressRegion: 'TX', postalCode: '78753', addressCountry: 'US' } } }
 
 export default function ContactPage() {
   return (

@@ -9,17 +9,18 @@ import { bySlug } from '@/data/industries'
 import '@/styles/services.css'
 import '@/styles/service-detail.css'
 import '@/styles/industries.css'
+import { withSocial } from '@/lib/seo'
 
 const d = bySlug['local-services']
 
-export const metadata = {
+export const metadata = withSocial({
   title: d.title,
   description: d.description,
   alternates: { canonical: '/industries/' + d.slug },
-}
+})
 
 const schema = [
-  { '@context': 'https://schema.org', '@type': 'Service', name: 'Marketing for ' + d.name.toLowerCase(), description: d.hero.line, url: 'https://100bold.co/industries/' + d.slug, audience: { '@type': 'BusinessAudience', name: d.name }, provider: { '@type': 'Organization', name: '100Bold', url: 'https://100bold.co' }, areaServed: 'United States' },
+  { '@context': 'https://schema.org', '@type': 'Service', name: 'Marketing for ' + d.name.toLowerCase(), description: d.hero.line, url: 'https://100bold.co/industries/' + d.slug, audience: { '@type': 'BusinessAudience', name: d.name }, provider: { '@type': 'Organization', '@id': 'https://100bold.co/#organization', name: '100Bold', url: 'https://100bold.co' }, areaServed: 'United States' },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://100bold.co/' },

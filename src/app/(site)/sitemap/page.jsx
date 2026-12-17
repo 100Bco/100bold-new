@@ -1,12 +1,13 @@
 import Link from 'next/link'
 import { siteGroups } from '@/data/sitemap'
 import '@/styles/legal.css'
+import { withSocial } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = withSocial({
   title: 'Sitemap | 100Bold',
   description: 'Every page on the 100Bold website: services, industries, work, insights and legal pages.',
   alternates: { canonical: '/sitemap' },
-}
+})
 
 export default function Page() {
   return (

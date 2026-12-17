@@ -4,12 +4,13 @@ import Together from '@/components/services/Together'
 import Closing from '@/components/home/Closing'
 import { offers } from '@/data/services'
 import '@/styles/services.css'
+import { withSocial } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = withSocial({
   title: 'Services | SEO, AI Search, Meta Ads, Web Design | 100Bold',
   description: 'How 100Bold grows $5M+ service businesses: SEO and AI search, web design, Meta ads, LinkedIn for CEOs, and our AI Production team.',
   alternates: { canonical: '/services' },
-}
+})
 
 const schema = {
   '@context': 'https://schema.org',
@@ -21,7 +22,7 @@ const schema = {
     name: o.name,
     description: o.line,
     url: 'https://100bold.co' + o.to,
-    provider: { '@type': 'Organization', name: '100Bold', url: 'https://100bold.co' },
+    provider: { '@type': 'Organization', '@id': 'https://100bold.co/#organization', name: '100Bold', url: 'https://100bold.co' },
   })),
 }
 

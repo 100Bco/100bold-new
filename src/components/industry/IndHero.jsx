@@ -24,7 +24,7 @@ export default function IndHero({ d }) {
   stats.push({ k: String(d.who.items.length), v: 'Business types we serve' })
   return (
     <section className="ihx" ref={ref}>
-      <div className="ihx-bg" aria-hidden="true"><img src={d.heroImg} alt="" fetchPriority="high" /></div>
+      <div className="ihx-bg" aria-hidden="true"><img src={d.heroImg} alt={d.heroAlt || ''} fetchPriority="high" /></div>
       <div className="ihx-shade" aria-hidden="true" />
       <div className="mx ihx-in">
         <p className="ihx-eyebrow"><Link href="/industries">Industries</Link><span>/</span>{d.name}</p>

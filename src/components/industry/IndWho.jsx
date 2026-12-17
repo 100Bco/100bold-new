@@ -19,7 +19,7 @@ export default function IndWho({ d }) {
         <ul className={'iwc-grid n' + d.items.length}>
           {d.items.map((t, i) => (
             <li className="iwc" key={t.k}>
-              {t.img && <img className="iwc-img" src={t.img} alt="" loading="lazy" aria-hidden="true" />}
+              {t.img && <img className="iwc-img" src={t.img} alt={t.k} loading="lazy" aria-hidden="true" />}
               <span className="iwc-fade" aria-hidden="true" />
               <span className="iwc-ic"><WhoIcon name={t.i} /></span>
               <h3>{t.k}</h3>

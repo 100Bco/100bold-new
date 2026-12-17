@@ -1,4 +1,5 @@
 import ComingSoon from '@/components/ComingSoon'
+import { withSocial } from '@/lib/seo'
 import { cases } from '@/data/work'
 import { isLive } from '@/lib/cases'
 
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }) {
   const { slug: s } = await params
   const c = cases.find((x) => slug(x.to) === s)
   const title = c ? `${c.client}: ${c.big} ${c.label} | 100Bold` : 'Case study | 100Bold'
-  return { title, alternates: { canonical: `/work/${s}` }, robots: c && isLive(c.to) ? undefined : { index: false, follow: true } }
+  return withSocial({ title, alternates: { canonical: `/work/${s}` }, robots: c && isLive(c.to) ? undefined : { index: false, follow: true } })
 }
 
 export default async function CaseStudyPage({ params }) {

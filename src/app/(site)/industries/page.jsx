@@ -5,12 +5,13 @@ import { industries, hub } from '@/data/industries'
 import '@/styles/services.css'
 import '@/styles/service-detail.css'
 import '@/styles/industries.css'
+import { withSocial } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = withSocial({
   title: 'Industries We Serve | 100Bold',
   description: '100Bold works with $5M+ service businesses in personal injury law, PI medical, real estate, construction and trades, and local services.',
   alternates: { canonical: '/industries' },
-}
+})
 
 const schema = [
   { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Industries We Serve', url: 'https://100bold.co/industries', hasPart: industries.map((d) => ({ '@type': 'WebPage', name: d.name, url: 'https://100bold.co/industries/' + d.slug })) },

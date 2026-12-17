@@ -3,9 +3,11 @@ import CsxGallery from '@/components/the-mark/CsxGallery'
 import Reveal from '@/components/the-mark/Reveal'
 import ApplyBar from '@/components/the-mark/ApplyBar'
 import { OG_IMAGES } from '@/components/the-mark/meta'
+import { withSocial } from '@/lib/seo'
+import TmSchema from '@/components/the-mark/TmSchema'
 
 // Ported from https://themark.100bold.co/case-studies/tung-cao (markup converted from the live SSR output).
-export const metadata = {
+export const metadata = withSocial({
   title: "Tung Cao: 1M+ LinkedIn Impressions in 12 Months | The Mark",
   description: "How The Mark took Tung Cao from zero LinkedIn presence to 1 million impressions, 296K members reached, 2 speaker invitations, and a pipeline of inbound deals.",
   alternates: { canonical: '/services/linkedin-for-ceos/case-studies/tung-cao' },
@@ -16,11 +18,12 @@ export const metadata = {
     images: OG_IMAGES,
   },
   twitter: { card: 'summary_large_image', images: OG_IMAGES },
-}
+})
 
 export default function TungCaoCaseStudy() {
   return (
     <>
+      <TmSchema trail={[['Case studies', '/services/linkedin-for-ceos/case-studies'], ['Tung Cao', '/services/linkedin-for-ceos/case-studies/tung-cao']]} name={metadata.title} description={metadata.description} path={'/services/linkedin-for-ceos/case-studies/tung-cao'} />
       <main className="csx">
         <section className="csx-hero">
           <div className="csx-wide">
@@ -32,7 +35,7 @@ export default function TungCaoCaseStudy() {
             <div className="csx-namecard">
               <img src="/the-mark/images/tung-cao/Tung%20Cao%20Photo.png" alt="" className="csx-avatar" style={{ objectPosition: "center" }} />
               <div>
-                <div className="csx-name">Tung Cao<span className="tm-accent">.</span></div>
+                <h1 className="csx-name">Tung Cao<span className="tm-accent">.</span></h1>
                 <p className="csx-quote">“Within 12 months, investors and partners I had never met started reaching out. I was invited to speak at the International Manufacturing Congress in Hanoi. The content opened doors that moved my business forward.”</p>
               </div>
             </div>

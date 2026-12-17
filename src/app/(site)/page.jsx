@@ -9,8 +9,9 @@ import ProcessGauge from '@/components/home/ProcessGauge'
 import Faq from '@/components/home/Faq'
 import Closing from '@/components/home/Closing'
 import { faq } from '@/data/home'
+import { withSocial } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = withSocial({
   title: '100Bold | Growth Agency for $5M+ Service Businesses',
   description: '100Bold helps $5M+ service businesses win more of the right clients through SEO and AI search, Meta ads, and LinkedIn for CEOs. Based in Austin, Texas.',
   alternates: { canonical: '/' },
@@ -23,7 +24,7 @@ export const metadata = {
     images: [{ url: '/og/home.png?v=3', width: 1200, height: 630, alt: '100Bold: SEO, AI search, ads, video and LinkedIn in one growth system' }],
   },
   twitter: { card: 'summary_large_image', images: ['/og/home.png?v=3'] },
-}
+})
 
 const faqSchema = {
   '@context': 'https://schema.org',

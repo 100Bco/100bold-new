@@ -6,10 +6,11 @@ import '@/styles/services.css'
 import '@/styles/service-detail.css'
 import '@/styles/industries.css'
 import '@/styles/about.css'
+import { withSocial } from '@/lib/seo'
 
-export const metadata = { title: insights.title, description: insights.description, alternates: { canonical: '/insights' } }
+export const metadata = withSocial({ title: insights.title, description: insights.description, alternates: { canonical: '/insights' } })
 
-const schema = { '@context': 'https://schema.org', '@type': 'Blog', name: '100Bold Insights', url: 'https://100bold.co/insights', author: { '@type': 'Person', name: 'Minh Mac' }, publisher: { '@type': 'Organization', name: '100Bold' } }
+const schema = { '@context': 'https://schema.org', '@type': 'Blog', name: '100Bold Insights', url: 'https://100bold.co/insights', author: { '@type': 'Person', '@id': 'https://100bold.co/about#minh-mac', name: 'Minh Mac' }, publisher: { '@type': 'Organization', '@id': 'https://100bold.co/#organization', name: '100Bold' } }
 
 export default function InsightsPage() {
   return (

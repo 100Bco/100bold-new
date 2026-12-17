@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation'
+import { withSocial } from '@/lib/seo'
 import WebGallery from '@/components/service/WebGallery'
 import Journey from '@/components/service/Journey'
 import Closing from '@/components/home/Closing'
@@ -18,11 +19,11 @@ export async function generateMetadata({ params }) {
   const ind = industryBySlug[industry]
   if (!ind) return {}
   const n = sitesFor(industry).length
-  return {
-    title: `Website Design for ${ind.name.replace(/^./, (c) => c.toUpperCase())} | 100Bold`,
+  return withSocial({
+    title: `${ind.name.replace(/\b[a-z]/g, (c) => c.toUpperCase())} Website Design | 100Bold`,
     description: `${n} ${n === 1 ? 'website' : 'websites'} we designed and built for ${ind.name.toLowerCase()}. ${ind.line.split('. ').slice(1).join('. ')}`.trim(),
     alternates: { canonical: `/services/web-design/${industry}` },
-  }
+  })
 }
 
 export default async function Page({ params }) {

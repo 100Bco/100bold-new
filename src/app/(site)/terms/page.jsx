@@ -2,12 +2,13 @@ import Link from 'next/link'
 import LegalPage from '@/components/LegalPage'
 import { company as c } from '@/data/company'
 import '@/styles/legal.css'
+import { withSocial } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = withSocial({
   title: 'Terms of Use & Disclaimer | 100Bold',
   description: 'The terms for using the 100Bold website, and important notes about case study results, AI-generated content and third-party trademarks.',
   alternates: { canonical: '/terms' },
-}
+})
 
 const mail = <a href={'mailto:' + c.email}>{c.email}</a>
 

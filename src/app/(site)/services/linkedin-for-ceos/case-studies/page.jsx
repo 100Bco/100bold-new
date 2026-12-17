@@ -3,9 +3,11 @@ import CaseCard from '@/components/the-mark/CaseCard'
 import Reveal from '@/components/the-mark/Reveal'
 import ApplyBar from '@/components/the-mark/ApplyBar'
 import { OG_IMAGES } from '@/components/the-mark/meta'
+import { withSocial } from '@/lib/seo'
+import TmSchema from '@/components/the-mark/TmSchema'
 
 // Ported from https://themark.100bold.co/case-studies (markup converted from the live SSR output).
-export const metadata = {
+export const metadata = withSocial({
   title: "Case Studies | The Mark",
   description: "Real results from real founders. See how The Mark turned zero LinkedIn presence into 1M+ impressions, speaker invitations, and inbound deals.",
   alternates: { canonical: '/services/linkedin-for-ceos/case-studies' },
@@ -16,11 +18,12 @@ export const metadata = {
     images: OG_IMAGES,
   },
   twitter: { card: 'summary_large_image', images: OG_IMAGES },
-}
+})
 
 export default function CaseStudiesPage() {
   return (
     <>
+      <TmSchema trail={[['Case studies', '/services/linkedin-for-ceos/case-studies']]} name={metadata.title} description={metadata.description} path={'/services/linkedin-for-ceos/case-studies'} />
       <section className="tm-page-hero" style={{ background: "#091020", padding: "160px 64px 80px", textAlign: "center" }}>
         <div style={{ maxWidth: "800px", margin: "0 auto" }}>
           <div className="tm-section-label">Case Studies</div>

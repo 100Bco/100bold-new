@@ -20,6 +20,7 @@ export const industries = [
   {
     slug: 'personal-injury-law-firms',
     heroImg: '/industries/law.jpg',
+    heroAlt: 'Law firm conference room with scales of justice overlooking a city skyline at dusk',
     name: 'Law firms',
     short: 'Law firms',
     title: 'Marketing for Personal Injury Law Firms | 100Bold',
@@ -55,6 +56,7 @@ export const industries = [
   {
     slug: 'pi-medical-providers',
     heroImg: '/industries/medical.jpg',
+    heroAlt: 'Injury clinic treatment room with a therapy table and a spine model',
     name: 'PI medical providers',
     short: 'PI medical',
     title: 'Marketing for PI Medical Providers and Injury Clinics | 100Bold',
@@ -91,6 +93,7 @@ export const industries = [
   {
     slug: 'real-estate',
     heroImg: '/industries/realestate.jpg',
+    heroAlt: 'Modern office buildings in a landscaped business park at sunset',
     name: 'Real estate',
     short: 'Real estate',
     title: 'Real Estate Marketing Agency for Developers and Brokerages | 100Bold',
@@ -126,6 +129,7 @@ export const industries = [
   {
     slug: 'construction-trades',
     heroImg: '/industries/construction.jpg',
+    heroAlt: 'Tower cranes over a commercial building under construction at sunset',
     name: 'Construction and trades',
     short: 'Construction',
     mode: 'You bid on projects and contracts',
@@ -161,6 +165,7 @@ export const industries = [
   {
     slug: 'local-services',
     heroImg: '/industries/local.jpg',
+    heroAlt: 'Service van parked outside a lit suburban home at dusk',
     img: '/works/thumbs/local.jpg', imgAlt: 'Local service van at a client home', imgPos: '80% 45%',
     name: 'Local services',
     short: 'Local services',

@@ -1,8 +1,10 @@
 import ApplyForm from '@/components/the-mark/ApplyForm'
 import { OG_IMAGES } from '@/components/the-mark/meta'
+import { withSocial } from '@/lib/seo'
+import TmSchema from '@/components/the-mark/TmSchema'
 
 // Ported from https://themark.100bold.co/apply (markup converted from the live SSR output).
-export const metadata = {
+export const metadata = withSocial({
   title: "Apply | The Mark",
   description: "Apply to work with The Mark. Tell us about your business and your goals on LinkedIn.",
   alternates: { canonical: '/services/linkedin-for-ceos/apply' },
@@ -13,11 +15,12 @@ export const metadata = {
     images: OG_IMAGES,
   },
   twitter: { card: 'summary_large_image', images: OG_IMAGES },
-}
+})
 
 export default function ApplyPage() {
   return (
     <>
+      <TmSchema trail={[['Apply', '/services/linkedin-for-ceos/apply']]} name={metadata.title} description={metadata.description} path={'/services/linkedin-for-ceos/apply'} />
       <main className="ap">
         <div className="ap-wrap">
           <div className="ap-head">

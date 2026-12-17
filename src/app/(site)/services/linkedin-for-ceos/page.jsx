@@ -4,9 +4,11 @@ import Journey from '@/components/the-mark/Journey'
 import CaseCard from '@/components/the-mark/CaseCard'
 import Reveal from '@/components/the-mark/Reveal'
 import ApplyBar from '@/components/the-mark/ApplyBar'
+import { withSocial } from '@/lib/seo'
+import TmSchema from '@/components/the-mark/TmSchema'
 
 // Ported from https://themark.100bold.co/ (markup converted from the live SSR output).
-export const metadata = {
+export const metadata = withSocial({
   title: "The Mark | Done-for-you LinkedIn Growth for Founders & CEOs",
   description: "Fully managed LinkedIn service that builds your authority and turns attention into deals, partnerships, and speaking invitations. By 100Bold.",
   alternates: { canonical: '/services/linkedin-for-ceos' },
@@ -16,11 +18,12 @@ export const metadata = {
     url: '/services/linkedin-for-ceos',
   },
   twitter: { card: 'summary_large_image' },
-}
+})
 
 export default function TheMarkHome() {
   return (
     <>
+      <TmSchema trail={[]} name={metadata.title} description={metadata.description} path={'/services/linkedin-for-ceos'} service />
       <section className="tm-hero">
         <div className="hero-eyebrow">The Mark by 100Bold</div>
         <h1 className="hero-headline">Done-for-you<br className="br-m" /> LinkedIn growth for <br className="br-m" /><span style={{ color: "var(--gold)" }}>founders and CEOs.</span></h1>

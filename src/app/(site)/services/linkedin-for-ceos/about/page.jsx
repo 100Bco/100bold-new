@@ -2,9 +2,11 @@ import Link from 'next/link'
 import Reveal from '@/components/the-mark/Reveal'
 import ApplyBar from '@/components/the-mark/ApplyBar'
 import { OG_IMAGES } from '@/components/the-mark/meta'
+import { withSocial } from '@/lib/seo'
+import TmSchema from '@/components/the-mark/TmSchema'
 
 // Ported from https://themark.100bold.co/about (markup converted from the live SSR output).
-export const metadata = {
+export const metadata = withSocial({
   title: "About | The Mark",
   description: "The Mark is built by Minh Mac, Founder of 100Bold. 15 years building brands across Austin and Southeast Asia.",
   alternates: { canonical: '/services/linkedin-for-ceos/about' },
@@ -15,11 +17,12 @@ export const metadata = {
     images: OG_IMAGES,
   },
   twitter: { card: 'summary_large_image', images: OG_IMAGES },
-}
+})
 
 export default function AboutPage() {
   return (
     <>
+      <TmSchema trail={[['About the program', '/services/linkedin-for-ceos/about']]} name={metadata.title} description={metadata.description} path={'/services/linkedin-for-ceos/about'} />
       <main className="ab">
         <section className="ab-hero">
           <div className="ab-wrap">

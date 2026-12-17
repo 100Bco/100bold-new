@@ -17,16 +17,17 @@ import '@/styles/services.css'
 import '@/styles/service-detail.css'
 import '@/styles/web-gallery.css'
 import { sites } from '@/data/websites'
+import { withSocial } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = withSocial({
   title: 'Web Design Portfolio for Service Businesses | 100Bold',
   description: 'See the websites we designed and built for contractors, clinics, towing companies, restaurants and more. Filter by industry and open each live site.',
   alternates: { canonical: '/services/' + d.slug },
-}
+})
 
 const schema = [
   { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Websites built by 100Bold', url: 'https://100bold.co/services/web-design', hasPart: sites.filter((x) => !x.concept).map((x) => ({ '@type': 'WebSite', name: x.name, url: x.url })) },
-  { '@context': 'https://schema.org', '@type': 'Service', name: d.name, description: d.hero.line, url: 'https://100bold.co/services/' + d.slug, provider: { '@type': 'Organization', name: '100Bold', url: 'https://100bold.co' }, areaServed: 'United States' },
+  { '@context': 'https://schema.org', '@type': 'Service', name: d.name, description: d.hero.line, url: 'https://100bold.co/services/' + d.slug, provider: { '@type': 'Organization', '@id': 'https://100bold.co/#organization', name: '100Bold', url: 'https://100bold.co' }, areaServed: 'United States' },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.faq.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://100bold.co/' },
