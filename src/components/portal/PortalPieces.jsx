@@ -49,8 +49,8 @@ function TikTokPosts() {
   )
 }
 
-const Card = ({ p, onOpen }) => (
-  <article className="ptv" id={p.id}>
+const Card = ({ p, onOpen, wide }) => (
+  <article className={'ptv' + (wide ? ' ptv-wide' : '')} id={p.id}>
     <button type="button" className="ptv-thumb" onClick={() => onOpen(p)} aria-label={'Play ' + p.title}>
       <img src={p.poster} alt={p.title + ', ' + p.format + ' for ' + p.client} loading="lazy" />
       <span className="ptv-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg></span>
@@ -79,6 +79,7 @@ export default function PortalPieces() {
         {pieceGroups.map((g) => (
           <div className={'ptgp ptgp-' + g.key} key={g.key}>
             <div className="ptgp-head"><span className="ptgp-n">{g.n}</span><h3 className="ptgp-h">{g.h}</h3><p>{g.d}</p></div>
+            {g.feature && <Card p={byId[g.feature]} onOpen={setOpen} wide />}
             {g.ids
               ? <div className={'ptgrid n' + g.ids.length}>{g.ids.map((id) => <Card p={byId[id]} key={id} onOpen={setOpen} />)}</div>
               : <TikTokPosts />}

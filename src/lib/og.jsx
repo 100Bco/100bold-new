@@ -77,3 +77,46 @@ export async function renderPhotoOg({ title, img }) {
     { ...ogSize, fonts: [{ name: 'Archivo', data: a900, weight: 900, style: 'normal' }, { name: 'Outfit', data: o600, weight: 600, style: 'normal' }] }
   )
 }
+
+/* Showcase variant (web design): a tilted wall of real site screenshots on the right, the brand chip and a big
+   slanted headline on the left, on a near-black page. Screenshots live in src/og-assets/img/lib/<slug>.jpg */
+export async function renderShowcaseOg({ title, sub, shots }) {
+  const [a900, o600, logo, ...pics] = await Promise.all([
+    file('fonts/Archivo-wght-900.ttf'),
+    file('fonts/Outfit-wght-600.ttf'),
+    dataUrl('logo-light.png', 'image/png'),
+    ...shots.map((s) => dataUrl('img/lib/' + s + '.jpg', 'image/jpeg')),
+  ])
+  const cols = [pics.slice(0, 4), pics.slice(4, 8), pics.slice(8, 12)]
+  const W = 330, H = 206
+  return new ImageResponse(
+    (
+      <div style={{ width: '100%', height: '100%', display: 'flex', position: 'relative', background: '#0B0A09', overflow: 'hidden' }}>
+        <div style={{ position: 'absolute', left: 470, top: -190, display: 'flex', gap: 22, transform: 'rotate(-12deg)' }}>
+          {cols.map((c, i) => (
+            <div key={i} style={{ display: 'flex', flexDirection: 'column', gap: 22, marginTop: i * 70 }}>
+              {c.map((p, j) => (
+                <img key={j} src={p} width={W} height={H} style={{ width: W, height: H, borderRadius: 16, objectFit: 'cover', border: '1px solid rgba(255,255,255,.14)' }} />
+              ))}
+            </div>
+          ))}
+        </div>
+        <div style={{ position: 'absolute', left: 0, top: 0, width: 900, height: 630, display: 'flex', backgroundImage: 'linear-gradient(to right, #0B0A09 0%, #0B0A09 44%, rgba(11,10,9,.75) 66%, rgba(11,10,9,0) 100%)' }} />
+        <div style={{ position: 'absolute', left: 0, bottom: 0, width: 1200, height: 160, display: 'flex', backgroundImage: 'linear-gradient(to top, rgba(11,10,9,.9), rgba(11,10,9,0))' }} />
+        <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', justifyContent: 'center', height: '100%', padding: '0 0 0 68px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 76, height: 76, borderRadius: 20, background: '#1F1C19', border: '1px solid rgba(255,255,255,.16)' }}>
+              <img src={logo} width={52} height={32} style={{ width: 52, height: 32 }} />
+            </div>
+            <div style={{ display: 'flex', fontFamily: 'Outfit', fontWeight: 600, fontSize: 34, color: '#F7F3ED' }}>100bold.co</div>
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', marginTop: 44, fontFamily: 'Archivo', fontWeight: 900, fontSize: 84, lineHeight: 0.98, letterSpacing: -3, color: '#FFFFFF' }}>
+            {title.map((l, i) => <span key={i} style={{ display: 'flex', transform: 'skewX(-9deg)' }}>{l}</span>)}
+          </div>
+          {sub && <div style={{ display: 'flex', marginTop: 30, fontFamily: 'Outfit', fontWeight: 600, fontSize: 26, color: 'rgba(247,243,237,.72)' }}>{sub}</div>}
+        </div>
+      </div>
+    ),
+    { ...ogSize, fonts: [{ name: 'Archivo', data: a900, weight: 900, style: 'normal' }, { name: 'Outfit', data: o600, weight: 600, style: 'normal' }] }
+  )
+}

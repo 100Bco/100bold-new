@@ -14,11 +14,12 @@ export const portalPage = {
 
 const P = '/portal/'
 /* Videos stream from Wistia (wid = Wistia media id); posters stay on the site */
-const W = {"paperwork": "29oyagspnu", "bills-stacking": "bcb5jimxoh", "low-offer": "81wko7xvvp", "actor-to-client": "64gji135oj", "santa": "ir9zpj91ii", "halloween": "ob713ko3eu", "night-in": "pqxh1z0h28", "golden-hour": "ot3rnxtdd2", "clinic": "u5k7ksohvs"}
+const W = {"paperwork": "29oyagspnu", "bills-stacking": "bcb5jimxoh", "low-offer": "81wko7xvvp", "actor-to-client": "64gji135oj", "santa": "ir9zpj91ii", "halloween": "ob713ko3eu", "night-in": "pqxh1z0h28", "golden-hour": "ot3rnxtdd2", "clinic": "u5k7ksohvs", "final-verdict": "nqpsr4tfca"}
 const piece = (id, file, o) => ({ id, wid: W[id], src: 'https://fast.wistia.net/embed/iframe/' + W[id], poster: P + file + '-poster.jpg', transcript: null, turnaround: null, uploadDate: '2026-11-14T09:00:00-06:00', ...o })
 
 /* Every piece, in the order shown. ratio is the video's own shape (used by the pop-up player). */
 export const pieces = [
+  piece('final-verdict', 'dangman-final-verdict', { client: 'Dang Law Group', title: 'Dangman: The Final Verdict', format: 'Film trailer, widescreen', duration: '2:52', ratio: '16/9', uploadDate: '2026-12-17T09:00:00-06:00', description: 'A full movie-style trailer. A gala night turns into a city under attack, and Dangman leads a team of heroes into one last trial for humanity.' }),
   piece('paperwork', 'dang-man-v2', { client: 'Dang Law Group', title: 'The paperwork monster', format: 'Short film, vertical', duration: '0:33', ratio: '9/16', description: 'A crash victim is chased down the street by a monster made of insurance paperwork, until Dang-Man steps in and clears the way.' }),
   piece('bills-stacking', 'dlg-ad-2', { client: 'Dang Law Group', title: 'Bills stacking up', format: 'Short film, vertical', duration: '0:33', ratio: '9/16', description: 'After a crash, medical bills and statements take shape as a storm. Dang-Man answers the call and holds the line.' }),
   piece('low-offer', 'dlg-ad-3', { client: 'Dang Law Group', title: 'The low offer', format: 'Short film, vertical', duration: '0:29', ratio: '9/16', description: 'An insurance adjuster rolls a boulder marked “low offer” at an injured driver. Dang-Man pushes back with the facts of the case.' }),
@@ -38,7 +39,7 @@ export const tiktoks = [
 ]
 
 export const pieceGroups = [
-  { key: 'film', n: '01', h: 'AI Film Production', d: 'Short films and ads with characters people remember.', ids: ['paperwork', 'bills-stacking', 'low-offer', 'actor-to-client', 'santa', 'halloween'] },
+  { key: 'film', n: '01', h: 'AI Film Production', d: 'Short films and ads with characters people remember.', feature: 'final-verdict', ids: ['paperwork', 'bills-stacking', 'low-offer', 'actor-to-client', 'santa', 'halloween'] },
   { key: 'show', n: '02', h: 'Property & Project Showcase', d: 'Places and projects, shown at their best.', ids: ['night-in', 'golden-hour', 'clinic'] },
   { key: 'viral', n: '03', h: 'Viral Clips', d: 'Made for the feed. Real posts from TikTok.' },
 ]

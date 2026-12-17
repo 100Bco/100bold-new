@@ -1,9 +1,11 @@
-import { renderPhotoOg, ogSize, ogContentType } from '@/lib/og'
+import { renderShowcaseOg, ogSize, ogContentType } from '@/lib/og'
 
-export const alt = 'Web design by 100Bold'
+export const alt = 'Websites built by 100Bold'
 export const size = ogSize
 export const contentType = ogContentType
 
+const SHOTS = ['buildcore', 'cailanventures', 'frontline-er-houston', 'roofcraft', 'profusionrc', 'nailhaus', 'chelseabakehouse', 'smilelab', 'roofline', 'pimx-website', 'profusion', 'greenworks']
+
 export default function Image() {
-  return renderPhotoOg({ title: 'Websites we built', img: 'web-library.jpg' })
+  return renderShowcaseOg({ title: ['Websites that', 'turn visits', 'into calls'], sub: 'Custom sites for service businesses', shots: SHOTS })
 }
