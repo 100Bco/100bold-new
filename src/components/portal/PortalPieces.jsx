@@ -55,9 +55,20 @@ const Card = ({ p, onOpen, wide }) => (
       <img src={p.poster} alt={p.title + ', ' + p.format + ' for ' + p.client} loading="lazy" />
       <span className="ptv-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg></span>
     </button>
-    <h3>{p.title}</h3>
-    <small>{p.client}</small>
-    <p className="ptv-sr">{p.format}, {p.duration}. {p.description}</p>
+    {wide ? (
+      <div className="ptv-txt">
+        <h3>{p.title}</h3>
+        <small>{p.client}</small>
+        <span className="ptv-meta">{p.format} · {p.duration}</span>
+        <p>{p.description}</p>
+      </div>
+    ) : (
+      <>
+        <h3>{p.title}</h3>
+        <small>{p.client}</small>
+        <p className="ptv-sr">{p.format}, {p.duration}. {p.description}</p>
+      </>
+    )}
   </article>
 )
 

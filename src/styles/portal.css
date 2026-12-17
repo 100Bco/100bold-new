@@ -98,9 +98,13 @@ html.pt-lock, html.pt-lock body { overflow: hidden; }
 @media (max-width: 1200px) { .ptgrid.n6, .ptgrid.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .ptgrid.n6, .ptgrid.n3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* featured widescreen piece above a group's grid */
-.ptv-wide { margin-bottom: clamp(40px, 4.5vw, 64px); }
+.ptv-wide { display: grid; grid-template-columns: minmax(0, 720px) minmax(0, 380px); gap: clamp(28px, 3.5vw, 56px); align-items: center; margin-bottom: clamp(40px, 4.5vw, 64px); }
+.ptv-wide h3 { margin-top: 0; white-space: normal; }
+.ptv-meta { display: block; margin-top: 14px; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: rgba(255,255,255,.5); }
+.ptv-wide .ptv-txt p { margin-top: 12px; font-size: 16px; line-height: 1.6; color: rgba(255,255,255,.75); }
 .ptv-wide .ptv-thumb { aspect-ratio: 16 / 9; }
-.ptv-wide .ptv-play { width: 84px; height: 84px; margin: -42px 0 0 -42px; }
+.ptv-wide .ptv-play { width: 68px; height: 68px; margin: -34px 0 0 -34px; }
 .ptv-wide .ptv-play svg { width: 30px; height: 30px; }
-.ptv-wide h3 { font-size: clamp(20px, 1.8vw, 28px); }
+.ptv-wide h3 { font-size: clamp(24px, 2.2vw, 34px); }
+@media (max-width: 900px) { .ptv-wide { grid-template-columns: 1fr; gap: 18px; } }
 @media (max-width: 700px) { .ptv-wide .ptv-play { width: 58px; height: 58px; margin: -29px 0 0 -29px; } .ptv-wide .ptv-play svg { width: 22px; height: 22px; } .ptv-wide h3 { font-size: 18px; white-space: normal; } }
