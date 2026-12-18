@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import WebCard from './WebCard'
-import { sites as allSites, activeIndustries, industryBySlug, sitesFor } from '@/data/websites'
+import { sites as allSites, activeIndustries, industryBySlug, sitesFor, lowerName } from '@/data/websites'
 
 const host = (u) => {
   try { return u.includes('claude.ai') ? 'Sample site' : new URL(u).hostname.replace(/^www\./, '') } catch { return u }
@@ -20,7 +20,7 @@ export default function WebGallery({ active }) {
         </nav>
         <div className="wg-head">
           <h1 id="wg-h1" className="wg-h1">
-            {ind ? <>Websites for <span className="r">{ind.name.toLowerCase()}</span></> : <>Websites we <span className="r">built</span></>}
+            {ind ? <>Websites for <span className="r">{lowerName(ind.name)}</span></> : <>Websites we <span className="r">built</span></>}
           </h1>
           <p className="wg-lede">
             {ind ? ind.line : `${allSites.length} sites for service businesses, from Austin contractors to a Norfolk bakery. Pick an industry, watch each site scroll, then open it live.`}

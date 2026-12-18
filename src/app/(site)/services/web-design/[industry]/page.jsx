@@ -4,7 +4,7 @@ import WebGallery from '@/components/service/WebGallery'
 import Journey from '@/components/service/Journey'
 import Closing from '@/components/home/Closing'
 import { web as d } from '@/data/serviceDetail'
-import { activeIndustries, industryBySlug, sitesFor } from '@/data/websites'
+import { activeIndustries, industryBySlug, sitesFor, lowerName } from '@/data/websites'
 import '@/styles/services.css'
 import '@/styles/service-detail.css'
 import '@/styles/web-gallery.css'
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }) {
   const n = sitesFor(industry).length
   return withSocial({
     title: `${ind.name.replace(/\b[a-z]/g, (c) => c.toUpperCase())} Website Design | 100Bold`,
-    description: `${n} ${n === 1 ? 'website' : 'websites'} we designed and built for ${ind.name.toLowerCase()}. ${ind.line.split('. ').slice(1).join('. ')}`.trim(),
+    description: `${n} ${n === 1 ? 'website' : 'websites'} we designed and built for ${lowerName(ind.name)}. ${ind.line.split('. ').slice(1).join('. ')}`.trim(),
     alternates: { canonical: `/services/web-design/${industry}` },
   })
 }

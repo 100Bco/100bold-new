@@ -4,6 +4,7 @@
 
 export const industries = [
   { slug: 'construction', name: 'Construction & roofing', short: 'Construction', line: 'General contractors, roofers and builders. Sites that show the work, earn trust before the site visit and turn storm-season searches into calls.' },
+  { slug: 'hvac', name: 'HVAC & air conditioning', short: 'HVAC', line: 'Heating and air conditioning companies. Sites that help a homeowner find the cause first, explain repair or replace in plain words and turn a hot house into a booked service call.' },
   { slug: 'energy', name: 'Solar & energy', short: 'Solar & energy', line: 'Solar and energy consultants. Sites that turn a high electricity bill into a booked consultation.' },
   { slug: 'automotive', name: 'Towing & auto', short: 'Towing & auto', line: 'Towing, salvage and auto parts. Sites built for the driver on the side of the road and the buyer hunting for one part: fast, clear and one tap to call.' },
   { slug: 'healthcare', name: 'Healthcare & dental', short: 'Healthcare', line: 'Emergency rooms, dental studios and medical practices. Sites that answer the urgent question first and make the next step obvious.' },
@@ -38,6 +39,9 @@ const allSites = [
   { slug: 'buildcore', name: 'Buildcore', industry: 'construction', url: 'https://buildcore.100bold.co/', place: 'Dallas–Fort Worth, TX', concept: true, line: 'Commercial general contractor site: a building that rises from empty lot to opening day as you scroll, services, recent work and the build process.', media: '/websites/buildcore' },
   { slug: 'autoworks', name: 'AutoWorks', industry: 'automotive', url: 'https://autoworks.100bold.co/', place: 'Houston, TX', concept: true, line: 'Auto repair site: a 3D car that helps you find what is wrong, every system in one shop, photo inspections before any fix and online booking.', media: '/websites/autoworks' },
   { slug: 'greenworks', name: 'Greenworks', industry: 'landscaping', url: 'https://greenworks.100bold.co/', place: 'San Antonio, TX', concept: true, line: 'Lawn care site: one crew on one route day, a dive from grass blade to roots, a San Antonio lawn year and a build-your-plan tool.', media: '/websites/greenworks' },
+  { slug: 'landform', name: 'Landform', industry: 'landscaping', url: 'https://landform.100bold.co/', place: 'Dallas–Fort Worth, TX', concept: true, line: 'Landscape design-build site: a concept sketch that grows into a garden, night lighting switched on layer by layer, a before-and-after front yard and a pick-your-patio tool with installed prices.', media: '/websites/landform' },
+  { slug: 'reform', name: 'Reform', industry: 'construction', url: 'https://reform.100bold.co/', place: 'Houston, TX', concept: true, line: 'Home remodeling design-build site: one Houston living room from week 0 to week 12, drag-to-compare rooms, a try-a-style tool and a rough cost estimator.', media: '/websites/reform' },
+  { slug: 'airwell', name: 'Airwell', industry: 'hvac', url: 'https://airwell.100bold.co/', place: 'Austin, TX', concept: true, line: 'HVAC site: a heat map of where the sun gets in, a what-is-the-house-doing diagnosis tool, how air moves through the home and maintenance plans.', media: '/websites/airwell' },
   { slug: 'zad', name: 'ZAD Agency', industry: 'professional-services', url: 'https://www.zadagency.co/en', place: 'Hanoi, Vietnam', line: 'Brand identity and brand building agency: strategy-led design, the stories they have written for clients and the brands behind them.', media: '/websites/zad' },
 ]
 export const sites = allSites.filter((s) => !s.hidden)
@@ -50,3 +54,6 @@ export const activeIndustries = industries
   .filter((i) => i.count > 0)
 
 export const sitesFor = (slug) => (slug ? sites.filter((s) => s.industry === slug) : sites)
+
+/* Industry name for use mid-sentence: lower case, but acronyms such as HVAC stay as they are */
+export const lowerName = (n) => n.split(' ').map((w) => (/^[A-Z]{2,}$/.test(w) ? w : w.toLowerCase())).join(' ')
