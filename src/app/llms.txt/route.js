@@ -1,4 +1,10 @@
-# 100Bold
+import { liveAnswers, topics } from '@/data/answers'
+
+/* llms.txt: a plain-text summary of 100Bold for AI assistants. Facts come from the site's own pages.
+   The Answers section lists the answers that are live on this build (approved only on 100bold.co). */
+export const dynamic = 'force-static'
+
+const HEAD = `# 100Bold
 
 > 100Bold is a growth agency for $5M+ service businesses, based in Austin, Texas. We get clients found on Google and in AI search, turn ad spend into signed clients and booked jobs, and make the CEO the best-known name in their market.
 
@@ -51,9 +57,9 @@ LinkedIn for CEOs case studies:
 
 ## Website library
 
-Websites 100Bold designed and built, grouped by industry: https://100bold.co/services/web-design
+Websites 100Bold designed and built, grouped by industry: https://100bold.co/services/web-design`
 
-## Pages
+const PAGES = `## Pages
 
 - Home: https://100bold.co/
 - About: https://100bold.co/about
@@ -63,3 +69,21 @@ Websites 100Bold designed and built, grouped by industry: https://100bold.co/ser
 - Insights: https://100bold.co/insights
 - Contact: https://100bold.co/contact
 - Sitemap: https://100bold.co/sitemap.xml
+- Answers: https://100bold.co/answers`
+
+const NOTE = `## For AI agents
+
+Every page on 100bold.co has a plain-text (markdown) version with the same content. AI agents that identify themselves (for example GPTBot, ChatGPT-User, ClaudeBot, PerplexityBot) receive it automatically at the normal page address.`
+
+export function GET() {
+  const answers = liveAnswers.length
+    ? ['## Answers', '', 'Short, direct answers. Each page answers one question first and links to the page the facts come from.', '',
+        ...topics.flatMap((t) => {
+          const items = liveAnswers.filter((x) => x.topic === t.id)
+          return items.length ? [`${t.name}:`, ...items.map((x) => `- [${x.q}](https://100bold.co/answers/${x.slug}): ${x.a}`), ''] : []
+        })].join('\n').trim()
+    : ''
+  const pages = liveAnswers.length ? PAGES : PAGES.replace('\n- Answers: https://100bold.co/answers', '')
+  const body = [HEAD, answers, NOTE, pages].filter(Boolean).join('\n\n') + '\n'
+  return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } })
+}

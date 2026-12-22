@@ -3,5 +3,7 @@
 
 User-agent: *
 Allow: /
+# plain-text copies for AI agents are served at each page's own address; never index them separately
+Disallow: /md/
 
 Sitemap: https://100bold.co/sitemap.xml

@@ -6,6 +6,10 @@ const nextConfig = {
     // (used as <motion.div> in JSX member expressions)
     ignoreDuringBuilds: true,
   },
+  // the plain-text copies for AI agents (scripts/agent-md.mjs) are never indexed at their own address
+  async headers() {
+    return [{ source: '/md/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex' }, { key: 'Content-Type', value: 'text/markdown; charset=utf-8' }] }]
+  },
   async redirects() {
     return [
       { source: '/privacy-policy', destination: '/privacy', permanent: true },

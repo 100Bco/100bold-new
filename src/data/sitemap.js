@@ -1,5 +1,6 @@
 import { serviceLinks, industryLinks } from './nav'
 import { activeIndustries, lowerName } from './websites'
+import { liveAnswers } from './answers'
 
 /* One list of public pages: drives the /sitemap page and sitemap.xml */
 export const siteGroups = [
@@ -20,6 +21,7 @@ export const siteGroups = [
     { path: '/services/linkedin-for-ceos/apply', name: 'Apply' },
   ] },
   { h: 'Industries', links: [{ path: '/industries', name: 'All industries' }, ...industryLinks] },
+  ...(liveAnswers.length ? [{ h: 'Answers', links: [{ path: '/answers', name: 'All answers' }, ...liveAnswers.map((x) => ({ path: '/answers/' + x.slug, name: x.q }))] }] : []),
   { h: 'Legal', links: [
     { path: '/privacy', name: 'Privacy & Cookie Policy' },
     { path: '/terms', name: 'Terms of Use & Disclaimer' },
