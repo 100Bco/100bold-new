@@ -1,6 +1,8 @@
 {
   "/": "2026-12-17",
   "/about": "2026-12-17",
+  "/answers": "2026-12-22",
+  "/answers/[slug]": "2026-12-22",
   "/contact": "2026-12-17",
   "/industries": "2026-12-17",
   "/industries/construction-trades": "2026-12-17",
@@ -22,7 +24,7 @@
   "/services/seo-ai-search": "2026-12-17",
   "/services/web-design": "2026-12-18",
   "/services/web-design/[industry]": "2026-12-18",
-  "/sitemap": "2026-12-18",
+  "/sitemap": "2026-12-22",
   "/terms": "2026-12-17",
   "/work": "2026-12-17",
   "/work/[slug]": "2026-12-17"
