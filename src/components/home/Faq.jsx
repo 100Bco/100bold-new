@@ -22,7 +22,7 @@ export default function Faq({ data }) {
         <div className="xq-side">
           
           <h2 className="x-h2">{faq.h2}</h2>
-          <Link href="/contact" className="nk-btn nk-btn-red" data-magnetic="0.3">Book a call <Arrow /></Link>
+          <Link href={faq.href || '/contact'} className="nk-btn nk-btn-red" data-magnetic="0.3">{faq.cta || 'Book a call'} <Arrow /></Link>
         </div>
         <div className="xq-list">
           {faq.items.map((f, i) => (

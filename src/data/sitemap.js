@@ -10,6 +10,7 @@ export const siteGroups = [
     { path: '/insights', name: 'Insights' },
     { path: '/about', name: 'About' },
     { path: '/contact', name: 'Book a call' },
+    { path: '/free-ai-search-audit', name: 'Free AI search audit' },
   ] },
   { h: 'Services', links: [{ path: '/services', name: 'All services' }, ...serviceLinks.filter((l) => l.path)] },
   { h: 'Website library', links: activeIndustries.map((i) => ({ path: '/services/web-design/' + i.slug, name: 'Websites for ' + lowerName(i.name) })) },

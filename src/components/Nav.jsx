@@ -11,6 +11,7 @@ const menu = [
   { name: 'Work', path: '/work' },
   { name: 'Insights', path: '/insights' },
   { name: 'About', path: '/about' },
+  { name: 'Free AI Search Audit', path: '/free-ai-search-audit', hot: true },
 ]
 
 const Chevron = () => (
@@ -56,7 +57,7 @@ export default function Nav() {
               onMouseEnter={() => item.children && setOpen(item.name)}
               onMouseLeave={() => item.children && setOpen(null)}
             >
-              <Link href={item.path} className={`nk-link${isActive(item) ? ' active' : ''}`}>
+              <Link href={item.path} className={`nk-link${item.hot ? ' nk-hot' : ''}${isActive(item) ? ' active' : ''}`}>
                 <span>{item.name}</span>
                 {item.tag && <em className="nk-tag">{item.tag}</em>}
                 {item.children && <Chevron />}
@@ -89,7 +90,7 @@ export default function Nav() {
         <div className="nk-mobile-inner">
           {menu.map((item, i) => (
             <div key={item.name} className="nk-m-group" style={{ '--i': i }}>
-              <Link href={item.path} className={`nk-m-link${isActive(item) ? ' active' : ''}`}>
+              <Link href={item.path} className={`nk-m-link${item.hot ? ' nk-hot' : ''}${isActive(item) ? ' active' : ''}`}>
                 {item.name}{item.tag && <em className="nk-tag">{item.tag}</em>}
               </Link>
               {item.children && (

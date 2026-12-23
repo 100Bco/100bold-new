@@ -229,3 +229,8 @@ html.nav-locked { overflow: hidden; }
   .nk-m-sub a { font-size: 13.5px; }
   .nk-m-foot { padding-top: 20px; }
 }
+
+/* Free AI Search Audit: the one red menu item */
+.nk-link.nk-hot, .nk-m-link.nk-hot { color: var(--red); }
+.nk-link.nk-hot:hover, .nk-link.nk-hot.active { color: var(--red); }
+@media (min-width: 1101px) and (max-width: 1320px) { .nk-links { gap: 14px; } .nk-link { font-size: 14px; } }

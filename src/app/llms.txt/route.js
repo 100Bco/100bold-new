@@ -68,6 +68,7 @@ const PAGES = `## Pages
 - Work: https://100bold.co/work
 - Insights: https://100bold.co/insights
 - Contact: https://100bold.co/contact
+- Free AI search audit: https://100bold.co/free-ai-search-audit
 - Sitemap: https://100bold.co/sitemap.xml
 - Answers: https://100bold.co/answers`
 
