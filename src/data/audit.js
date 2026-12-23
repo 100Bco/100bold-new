@@ -1,6 +1,6 @@
 /* Free AI Search Audit (lead magnet). Copy from "100Bold – Free AI Search Audit – Website Copy".
    The sign-up form is a MinAI form: set its id in FORM_ID (from MinAI > Sites > Forms). */
-export const FORM_ID = process.env.NEXT_PUBLIC_AUDIT_FORM_ID || ''
+export const FORM_ID = process.env.NEXT_PUBLIC_AUDIT_FORM_ID || 'Kx18ByTHAzkRvhyMv3I0'
 // link to the full sample report (Roofline); the button shows once this is set
 export const SAMPLE_REPORT_URL = process.env.NEXT_PUBLIC_AUDIT_SAMPLE_URL || ''
 
