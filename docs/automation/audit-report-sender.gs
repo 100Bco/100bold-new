@@ -1,9 +1,13 @@
 /**
  * 100Bold Free AI Search Audit: report delivery trigger.
  *
- * Watches the "Audit Queue" tab. When a row gets a link in html_report_url
- * (column P), it sends that row to the MinAI inbound webhook once. The MinAI
- * workflow then saves the link on the contact and emails the customer.
+ * Watches the "Audit Queue" tab every 5 minutes and does two jobs:
+ *   1. Gives every new row without a report_id the next free ID
+ *      (PROD-0005, PROD-0006... or TEST-xxxx for TEST rows), so the audit
+ *      automation picks it up. IDs are never reused.
+ *   2. When a row reaches status HTML_READY with a link in html_report_url
+ *      (column P), sends it to the MinAI inbound webhook once. The MinAI
+ *      workflow then saves the link on the contact and emails the customer.
  *
  * Install (Extensions > Apps Script in the Masterfile):
  *   1. Paste this file, save.
@@ -21,6 +25,7 @@
 const SHEET_NAME = 'Audit Queue';
 const MODES_TO_SEND = ['PROD', 'TEST']; // remove 'TEST' once testing is done
 const SENT_PREFIX = 'sent_';
+const READY_STATUS = 'HTML_READY';
 
 function setup() {
   webhookUrl_(); // fails early if the property is missing
@@ -39,9 +44,11 @@ function checkReports() {
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(10000)) return;
   try {
+    assignReportIds_();
     const url = webhookUrl_();
     rows_().forEach(function (r) {
       if (!r.html_report_url || !r.email) return;
+      if (String(r.status).trim().toUpperCase() !== READY_STATUS) return;
       if (MODES_TO_SEND.indexOf(String(r.mode).trim().toUpperCase()) === -1) return;
       if (isSent_(r)) return;
       const payload = {
@@ -108,6 +115,32 @@ function resendRow(rowNumber) {
   if (!r) throw new Error('Row not found: ' + rowNumber);
   PropertiesService.getScriptProperties().deleteProperty(key_(r));
   checkReports();
+}
+
+/** Fill report_id for rows that have a website but no ID yet. */
+function assignReportIds_() {
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME);
+  const values = sh.getDataRange().getDisplayValues();
+  const header = values[0].map(function (h) { return String(h).trim(); });
+  const col = { id: header.indexOf('report_id'), web: header.indexOf('website_url'), mode: header.indexOf('mode') };
+  if (col.id < 0 || col.web < 0 || col.mode < 0) throw new Error('Missing report_id, website_url or mode column');
+  const props = PropertiesService.getScriptProperties();
+  const max = {};
+  values.slice(1).forEach(function (row) {
+    const m = String(row[col.id]).trim().match(/^([A-Z]+)-(\d+)$/);
+    if (m) max[m[1]] = Math.max(max[m[1]] || 0, parseInt(m[2], 10));
+  });
+  values.slice(1).forEach(function (row, i) {
+    if (String(row[col.id]).trim() || !String(row[col.web]).trim()) return;
+    const prefix = String(row[col.mode]).trim().toUpperCase() === 'TEST' ? 'TEST' : 'PROD';
+    const last = Math.max(max[prefix] || 0, parseInt(props.getProperty('last_' + prefix) || '0', 10));
+    const next = last + 1;
+    const id = prefix + '-' + ('000' + next).slice(-4);
+    sh.getRange(i + 2, col.id + 1).setValue(id);
+    max[prefix] = next;
+    props.setProperty('last_' + prefix, String(next));
+    Logger.log('Row ' + (i + 2) + ' got report_id ' + id);
+  });
 }
 
 function rows_() {
