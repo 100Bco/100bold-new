@@ -9,7 +9,9 @@
  *   1. Paste this file, save.
  *   2. Project Settings > Script properties > add
  *        MINAI_WEBHOOK_URL = <the Inbound Webhook URL from the MinAI workflow>
- *   3. Select the function "setup" and press Run once (approve access).
+ *   3. While building the MinAI workflow, run "sendSample" once so the
+ *      Inbound Webhook trigger receives a sample request.
+ *   4. When the workflow is ready, run "setup" once (approve access).
  *      setup marks every row that already has a report as sent, so old
  *      reports are never emailed, then checks the sheet every 5 minutes.
  *
@@ -71,6 +73,33 @@ function checkReports() {
   } finally {
     lock.releaseLock();
   }
+}
+
+/**
+ * Run once while building the MinAI workflow: sends one sample request so the
+ * Inbound Webhook trigger can be saved and its fields can be mapped. Uses the
+ * last TEST row in the sheet. Does not mark anything as sent.
+ */
+function sendSample() {
+  const tests = rows_().filter(function (r) { return String(r.mode).trim().toUpperCase() === 'TEST' && r.email; });
+  const r = tests[tests.length - 1] || {};
+  const payload = {
+    report_id: r.report_id || 'SAMPLE',
+    business_name: r.business_name || 'Sample Company',
+    website_url: r.website_url || 'https://www.example.com',
+    target_market: r.target_market || 'Austin, Texas, USA',
+    email: String(r.email || '').trim(),
+    mode: 'TEST',
+    status: 'HTML_READY',
+    html_report_url: r.html_report_url || 'https://100bold.co/free-ai-search-audit',
+    live_report_url: r.live_report_url || '',
+    sheet_row: r._row || 0
+  };
+  const res = UrlFetchApp.fetch(webhookUrl_(), {
+    method: 'post', contentType: 'application/json',
+    payload: JSON.stringify(payload), muteHttpExceptions: true
+  });
+  Logger.log('Sample sent: ' + res.getResponseCode() + ' ' + JSON.stringify(payload));
 }
 
 /** Run by hand to email one row again, e.g. resendRow(5). */
