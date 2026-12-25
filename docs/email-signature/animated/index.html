@@ -26,7 +26,7 @@
 <body>
 <div class="wrap">
   <h1>100Bold animated email signatures</h1>
-  <p class="note">Five directions, all without a photo. In each one only a single image moves and morphs (an animated GIF); name, phone and links stay real text. Gmail, Apple Mail and Outlook on the web/mobile play the animation. Outlook desktop for Windows shows only the first frame, so every first frame is a finished design. "Copy signature" copies the version with images from 100bold.co, so the GIFs must be deployed to /email/animated/ first.</p>
+  <p class="note">Eight directions (option 3 in two layouts), all without a photo. In each one only a single image moves and morphs (an animated GIF); name, phone and links stay real text. Gmail, Apple Mail and Outlook on the web/mobile play the animation. Outlook desktop for Windows shows only the first frame, so every first frame is a finished design. "Copy signature" copies the version with images from 100bold.co, so the GIFs must be deployed to /email/animated/ first.</p>
   <div class="grid">
   <div class="opt wide">
     <div class="tag">Option 1</div>
@@ -89,11 +89,11 @@
     <button onclick="copySig(2,this)">Copy signature</button>
   </div>
   <div class="opt">
-    <div class="tag">Option 3</div>
-    <h2>Shatter and rebuild banner</h2>
-    <p class="idea">Text header, then a dark banner. The 100BOLD logo and "Growth agency for $5M+ service businesses" break into glass-like shards (some flash red) that fly apart and rebuild as one line, "Start Brave. Stay Bold.", then shatter back into the logo.</p>
-    <p class="meta">7.2 s loop &middot; GIF 367 KB &middot; <a href="option-3/signature.html">signature.html</a></p>
-    <div class="sig" id="sig-3" data-abs="https://100bold.co/email/animated/">
+    <div class="tag">Option 3a</div>
+    <h2>Shatter banner, full width</h2>
+    <p class="idea">The banner now fills the whole width: 100BOLD logo, the "Growth agency for $5M+ service businesses" line and a red "Book a 30-minute call" pill. All three break into shards that sweep across the banner and rebuild as one big centred line, "Start Brave. Stay Bold.", then shatter back.</p>
+    <p class="meta">7.2 s loop &middot; GIF 377 KB &middot; <a href="option-3a/signature.html">signature.html</a></p>
+    <div class="sig" id="sig-3a" data-abs="https://100bold.co/email/animated/">
 <table cellpadding="0" cellspacing="0" border="0" width="560" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:#1A1816;">
   <tr>
     <td valign="middle">
@@ -104,12 +104,37 @@
   </tr>
   <tr>
     <td colspan="2" style="padding-top:12px;">
-      <a href="https://100bold.co"><img src="option-3/sig-shatter-banner.gif" width="560" height="120" alt="100Bold. Growth agency for $5M+ service businesses. Start Brave. Stay Bold." style="display:block;width:560px;max-width:100%;height:auto;border:0;"></a>
+      <a href="https://100bold.co/contact"><img src="option-3a/sig-shatter-banner-wide.gif" width="560" height="120" alt="100Bold. Growth agency for $5M+ service businesses. Book a 30-minute call. Start Brave. Stay Bold." style="display:block;width:560px;max-width:100%;height:auto;border:0;"></a>
     </td>
   </tr>
 </table>
     </div>
-    <button onclick="copySig(3,this)">Copy signature</button>
+    <button onclick="copySig(3a,this)">Copy signature</button>
+  </div>
+  <div class="opt">
+    <div class="tag">Option 3b</div>
+    <h2>Shatter card, two columns</h2>
+    <p class="idea">One dark card with no empty space: a 260x140 GIF on the left, where the 100BOLD logo shatters and rebuilds as "Start Brave. / Stay Bold." and back, and the name and contacts on the right as real text.</p>
+    <p class="meta">7.2 s loop &middot; GIF 273 KB &middot; <a href="option-3b/signature.html">signature.html</a></p>
+    <div class="sig" id="sig-3b" data-abs="https://100bold.co/email/animated/">
+<table cellpadding="0" cellspacing="0" border="0" width="560" bgcolor="#141210" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;background:#141210;">
+  <tr>
+    <td valign="middle" width="260" bgcolor="#141210" style="background:#141210;padding:0;line-height:0;font-size:0;">
+      <a href="https://100bold.co"><img src="option-3b/sig-shatter-card.gif" width="260" height="140" alt="100Bold. Start Brave. Stay Bold." style="display:block;width:260px;height:140px;border:0;"></a>
+    </td>
+    <td valign="middle" style="padding:14px 22px;border-left:3px solid #C8102E;">
+      <div style="font-family:'Arial Black',Arial,Helvetica,sans-serif;font-size:20px;font-weight:900;line-height:23px;letter-spacing:-0.4px;color:#F7F3ED;">Minh Mac<span style="color:#C8102E;">.</span></div>
+      <div style="font-size:12px;line-height:17px;color:#B8B0A6;padding-top:3px;">Founder, 100Bold &nbsp;&middot;&nbsp; Austin, TX</div>
+      <div style="font-size:13px;line-height:20px;padding-top:9px;">
+        <a href="tel:+17577735707" style="color:#F7F3ED;text-decoration:none;">(757) 773-5707</a><br>
+        <a href="mailto:start@100bold.co" style="color:#F7F3ED;text-decoration:none;">start@100bold.co</a><br>
+        <a href="https://100bold.co/contact" style="color:#C8102E;text-decoration:none;font-weight:bold;">Book a call &#8599;</a>
+      </div>
+    </td>
+  </tr>
+</table>
+    </div>
+    <button onclick="copySig(3b,this)">Copy signature</button>
   </div>
   <div class="opt">
     <div class="tag">Option 4</div>
@@ -153,6 +178,78 @@
 </table>
     </div>
     <button onclick="copySig(5,this)">Copy signature</button>
+  </div>
+  <div class="opt">
+    <div class="tag">Option 6</div>
+    <h2>Logo line-draw</h2>
+    <p class="idea">A clean white signature with the logo on the right. The solid 100BOLD mark empties into a thin red outline, the outline un-draws, then a red pen re-draws every letter. The fill wipes back in with a red-to-white sheen and the red dot pops back in.</p>
+    <p class="meta">6 s loop &middot; GIF 80 KB &middot; <a href="option-6/signature.html">signature.html</a></p>
+    <div class="sig" id="sig-6" data-abs="https://100bold.co/email/animated/">
+<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:#1A1816;">
+  <tr>
+    <td valign="middle" style="padding:0 20px 0 0;">
+      <div style="font-size:18px;font-weight:bold;line-height:22px;color:#1A1816;">Minh Mac</div>
+      <div style="font-size:13px;line-height:18px;color:#5C5750;padding-top:2px;">Founder, <b style="color:#1A1816;">100Bold</b> &nbsp;&middot;&nbsp; Austin, TX</div>
+      <div style="font-size:12px;line-height:17px;color:#8B847D;padding-top:2px;">Growth agency for $5M+ service businesses</div>
+      <div style="font-size:13px;line-height:20px;padding-top:10px;"><a href="tel:+17577735707" style="color:#1A1816;text-decoration:none;">(757) 773-5707</a><br><a href="mailto:start@100bold.co" style="color:#1A1816;text-decoration:none;">start@100bold.co</a><br><a href="https://100bold.co" style="color:#1A1816;text-decoration:none;">100bold.co</a></div>
+      <div style="font-size:12px;line-height:18px;padding-top:6px;"><a href="https://www.linkedin.com/company/100bold" style="color:#5C5750;text-decoration:none;">LinkedIn</a><span style="color:#C8102E;">&nbsp;&middot;&nbsp;</span><a href="https://www.instagram.com/100bold.co/" style="color:#5C5750;text-decoration:none;">Instagram</a><span style="color:#C8102E;">&nbsp;&middot;&nbsp;</span><a href="https://www.facebook.com/100bold.co" style="color:#5C5750;text-decoration:none;">Facebook</a></div>
+    </td>
+    <td valign="middle" style="border-left:2px solid #C8102E;padding:0 0 0 18px;">
+      <a href="https://100bold.co"><img src="option-6/sig-logo-linedraw.gif" width="200" height="124" alt="100Bold" style="display:block;width:200px;height:124px;border:0;"></a>
+    </td>
+  </tr>
+</table>
+    </div>
+    <button onclick="copySig(6,this)">Copy signature</button>
+  </div>
+  <div class="opt">
+    <div class="tag">Option 7</div>
+    <h2>3D logo spin</h2>
+    <p class="idea">A deep red tile where the flat white logo tilts into a solid 3D extruded mark, spins a full turn like a coin, settles back flat with a small overshoot, and a soft light glint runs across it.</p>
+    <p class="meta">6.4 s loop &middot; GIF 246 KB &middot; <a href="option-7/signature.html">signature.html</a></p>
+    <div class="sig" id="sig-7" data-abs="https://100bold.co/email/animated/">
+<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:#1A1816;">
+  <tr>
+    <td valign="top" width="150" style="padding:0 20px 0 0;">
+      <a href="https://100bold.co"><img src="option-7/sig-logo-3d-spin.gif" width="150" height="150" alt="100Bold" style="display:block;width:150px;height:150px;border:0;"></a>
+    </td>
+    <td valign="middle">
+      <div style="font-size:11px;line-height:14px;letter-spacing:2px;font-weight:bold;color:#C8102E;">GROWTH AGENCY &middot; AUSTIN, TX</div>
+      <div style="font-family:'Arial Black',Arial,Helvetica,sans-serif;font-size:21px;font-weight:900;line-height:24px;letter-spacing:-0.4px;color:#1A1816;padding-top:5px;">Minh Mac<span style="color:#C8102E;">.</span></div>
+      <div style="font-size:13px;line-height:18px;color:#5C5750;padding-top:2px;">Founder, 100Bold &nbsp;&middot;&nbsp; For $5M+ service businesses</div>
+      <div style="font-size:13px;line-height:20px;padding-top:8px;"><a href="tel:+17577735707" style="color:#1A1816;text-decoration:none;">(757) 773-5707</a><span style="color:#C8102E;">&nbsp;|&nbsp;</span><a href="mailto:start@100bold.co" style="color:#1A1816;text-decoration:none;">start@100bold.co</a><span style="color:#C8102E;">&nbsp;|&nbsp;</span><a href="https://100bold.co" style="color:#1A1816;text-decoration:none;">100bold.co</a></div>
+      <table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;margin-top:10px;">
+        <tr><td style="background:#C8102E;border-radius:20px;"><a href="https://100bold.co/contact" style="display:inline-block;padding:6px 14px;font-size:12px;font-weight:bold;color:#ffffff;text-decoration:none;">Book a call &#8599;</a></td>
+        <td style="padding-left:12px;font-size:12px;"><a href="https://www.linkedin.com/company/100bold" style="color:#5C5750;text-decoration:none;">LinkedIn</a><span style="color:#C8102E;">&nbsp;&middot;&nbsp;</span><a href="https://www.instagram.com/100bold.co/" style="color:#5C5750;text-decoration:none;">Instagram</a><span style="color:#C8102E;">&nbsp;&middot;&nbsp;</span><a href="https://www.facebook.com/100bold.co" style="color:#5C5750;text-decoration:none;">Facebook</a></td></tr>
+      </table>
+    </td>
+  </tr>
+</table>
+    </div>
+    <button onclick="copySig(7,this)">Copy signature</button>
+  </div>
+  <div class="opt">
+    <div class="tag">Option 8</div>
+    <h2>Kinetic logo build</h2>
+    <p class="idea">A cream card. The logo pulls itself apart letter by letter. The "1" slams down, the double-zero spins in, B-O-L-D spring up one after another, and the red dot drops from above and bounces into place with a squash and a ripple as the last beat.</p>
+    <p class="meta">6.4 s loop &middot; GIF 96 KB &middot; <a href="option-8/signature.html">signature.html</a></p>
+    <div class="sig" id="sig-8" data-abs="https://100bold.co/email/animated/">
+<table cellpadding="0" cellspacing="0" border="0" width="540" bgcolor="#F7F3ED" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:#1A1816;background:#F7F3ED;">
+  <tr>
+    <td valign="middle" width="220" style="padding:0;line-height:0;font-size:0;">
+      <a href="https://100bold.co"><img src="option-8/sig-logo-kinetic.gif" width="220" height="135" alt="100Bold" style="display:block;width:220px;height:135px;border:0;"></a>
+    </td>
+    <td valign="middle" style="padding:14px 22px 14px 6px;">
+      <div style="font-size:18px;font-weight:bold;line-height:22px;color:#1A1816;">Minh Mac</div>
+      <div style="font-size:13px;line-height:18px;color:#5C5750;padding-top:2px;">Founder, <b style="color:#1A1816;">100Bold</b> &nbsp;&middot;&nbsp; Austin, TX</div>
+      <div style="font-size:13px;line-height:20px;padding-top:8px;"><a href="tel:+17577735707" style="color:#1A1816;text-decoration:none;">(757) 773-5707</a><br><a href="mailto:start@100bold.co" style="color:#1A1816;text-decoration:none;">start@100bold.co</a></div>
+      <div style="font-size:12px;line-height:18px;padding-top:6px;"><a href="https://100bold.co" style="color:#C8102E;text-decoration:none;font-weight:bold;">100bold.co &#8599;</a>&nbsp;&nbsp;<a href="https://www.linkedin.com/company/100bold" style="color:#5C5750;text-decoration:none;">LinkedIn</a><span style="color:#C8102E;">&nbsp;&middot;&nbsp;</span><a href="https://www.instagram.com/100bold.co/" style="color:#5C5750;text-decoration:none;">Instagram</a><span style="color:#C8102E;">&nbsp;&middot;&nbsp;</span><a href="https://www.facebook.com/100bold.co" style="color:#5C5750;text-decoration:none;">Facebook</a></div>
+      <div style="font-size:12px;line-height:18px;font-weight:bold;color:#1A1816;padding-top:6px;">Start Brave. Stay Bold<span style="color:#C8102E;">.</span></div>
+    </td>
+  </tr>
+</table>
+    </div>
+    <button onclick="copySig(8,this)">Copy signature</button>
   </div>
   </div>
 </div>
