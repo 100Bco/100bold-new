@@ -17,6 +17,9 @@ export const industries = [
   { slug: 'fencing', name: 'Fences & decks', short: 'Fences & decks', line: 'Fence, deck and outdoor structure builders. Sites that let a homeowner pick a style, see it on a real yard and ask for a measure-and-quote visit.' },
   { slug: 'finance', name: 'Investment & advisory', short: 'Investment', line: 'Investment firms and advisors. Sites with the weight a serious partner expects and a clear story about how you work.' },
   { slug: 'nonprofit', name: 'Community & nonprofit', short: 'Nonprofit', line: 'Associations, forums and community groups. Sites that tell the founding story, show the people and grow membership.' },
+  { slug: 'pools', name: 'Pools & outdoor living', short: 'Pools', line: 'Pool builders and outdoor living designers. Sites that show the yard becoming the pool, help a homeowner pick a finish and book a design consultation.' },
+  { slug: 'cleaning', name: 'House & office cleaning', short: 'Cleaning', line: 'House, office and rental cleaning companies. Sites that show exactly what gets cleaned, price the visit up front and book it in minutes.' },
+  { slug: 'interior', name: 'Interior design & build', short: 'Interior design', line: 'Interior design and fit-out studios. Sites that walk a client through finished spaces, the materials up close and a clear way to book a consultation.' },
   { slug: 'gifting', name: 'Corporate gifts & packaging', short: 'Gifts & packaging', line: 'Corporate gifting and packaging brands. Sites that sell the feeling of the gift and make a bulk order easy to start.' },
 ]
 
@@ -46,6 +49,10 @@ const allSites = [
   { slug: 'airwell', name: 'Airwell', industry: 'hvac', url: 'https://airwell.100bold.co/', place: 'Austin, TX', concept: true, line: 'HVAC site: a heat map of where the sun gets in, a what-is-the-house-doing diagnosis tool, how air moves through the home and maintenance plans.', media: '/websites/airwell' },
   { slug: 'outpost', name: 'Outpost', industry: 'fencing', url: 'https://outpost.100bold.co/', place: 'Austin, TX', concept: true, line: 'Fence, deck and pergola site: a backyard built board by board as you scroll, a how-much-should-they-see privacy slider, a find-your-fence quiz and honest material trade-offs.', media: '/websites/outpost' },
   { slug: 'zad', name: 'ZAD Agency', industry: 'professional-services', url: 'https://www.zadagency.co/en', place: 'Hanoi, Vietnam', line: 'Brand identity and brand building agency: strategy-led design, the stories they have written for clients and the brands behind them.', media: '/websites/zad' },
+  { slug: 'manico', name: 'ManiCo', industry: 'beauty', url: 'https://manico.100bold.co/', place: 'Houston, TX', concept: true, line: 'Nail studio site in Montrose: tap a shade to paint the hands, build your set in three taps, try nail shapes and book a time.', media: '/websites/manico' },
+  { slug: 'aqualine', name: 'Aqualine', industry: 'pools', url: 'https://aqualine.100bold.co/', place: 'Austin, TX', concept: true, line: 'Custom pool and outdoor living site: an empty yard that becomes a pool as you scroll, four finishes for the same water and the build from survey to first swim.', media: '/websites/aqualine' },
+  { slug: 'cleanly', name: 'Cleanly', industry: 'cleaning', url: 'https://cleanly.100bold.co/', place: 'Austin, TX', concept: true, line: 'House and office cleaning site: tidy the room with your cursor, see the hours you get back each week, a room-by-room checklist and a standard-versus-deep compare.', media: '/websites/cleanly' },
+  { slug: 'ledesign', name: 'LÊ Design & Build', industry: 'interior', url: 'https://ledesign.100bold.co/', place: 'Hanoi, Vietnam', line: 'Interior design and build studio for restaurants, hotels, offices and homes: finished projects in 3D, the materials they use and a consultation booking.', media: '/websites/ledesign' },
 ]
 export const sites = allSites.filter((s) => !s.hidden)
 
