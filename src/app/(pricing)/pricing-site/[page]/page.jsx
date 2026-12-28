@@ -35,6 +35,18 @@ const WEB_NOTE = 'Free website requires 6 months of service. If you cancel befor
 const Book = ({ className = 'pr-btn pr-btn-red', children = 'Book a free call' }) => (
   <a href={BOOK_URL} className={className}>{children} <Icon name="arrow" size={18} /></a>
 )
+const Orbit = () => (
+  <svg className="pr-orbit" width="1300" height="560" viewBox="-650 -280 1300 560" fill="none" aria-hidden="true" focusable="false">
+    <defs><radialGradient id="pr-orbit-glow"><stop offset="0" stopColor="#C8102E" stopOpacity=".5" /><stop offset="1" stopColor="#C8102E" stopOpacity="0" /></radialGradient></defs>
+    <circle r="260" fill="url(#pr-orbit-glow)" />
+    <g transform="rotate(-8)">
+      {[200, 330, 460, 600].map((r, i) => <ellipse key={r} rx={r} ry={r * 0.36} stroke={`rgba(255,255,255,${0.16 - i * 0.03})`} strokeWidth="1.2" />)}
+    </g>
+    <circle cx="-430" cy="70" r="7" fill="#C8102E" />
+    <circle cx="592" cy="-51" r="5" fill="#fff" opacity=".6" />
+    <circle cx="560" cy="110" r="4" fill="#C8102E" opacity=".8" />
+  </svg>
+)
 // a service name links to its page on 100bold.co when it has one
 const Name = ({ r, as: Tag = 'span' }) => (
   <Tag className="pr-svc-name">{r.link ? <a href={r.link}>{r.name}</a> : r.name}</Tag>
@@ -168,7 +180,11 @@ export default async function PricingPage({ params }) {
 
         <Founder />
 
+      </main>
+
+      <div className="pr-end">
         <section className="pr-cta" aria-labelledby="cta-h">
+          <Orbit />
           <div className="pr-wrap pr-cta-in">
             <h2 id="cta-h">Let&apos;s map your plan</h2>
             <p>Tell us your goals. We&apos;ll lay out the plan on one free call.</p>
@@ -178,7 +194,6 @@ export default async function PricingPage({ params }) {
             </div>
           </div>
         </section>
-      </main>
 
       <footer className="pr-footer">
         <div className="pr-wrap">
@@ -186,7 +201,6 @@ export default async function PricingPage({ params }) {
             <div className="pr-foot-brand">
               <a href="https://100bold.co/" className="pr-logo" aria-label="100Bold home"><img src={LOGO} alt="100Bold" /></a>
               <p>SEO, Google Business Profile, ads, websites and client reactivation for service businesses. Specialized teams.</p>
-              <Book className="pr-btn pr-btn-red pr-foot-cta" />
             </div>
             <div>
               <p className="pr-foot-h">Talk to us</p>
@@ -213,6 +227,7 @@ export default async function PricingPage({ params }) {
           </div>
         </div>
       </footer>
+      </div>
     </>
   )
 }
