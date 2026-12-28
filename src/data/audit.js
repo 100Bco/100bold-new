@@ -1,4 +1,4 @@
-/* Free AI Search Audit (lead magnet). Copy from "100Bold – Free AI Search Audit – Website Copy".
+/* Free AI Search Audit (lead magnet). Copy from the 100Bold Free AI Search Audit website copy doc.
    The sign-up form is a MinAI form: set its id in FORM_ID (from MinAI > Sites > Forms). */
 export const FORM_ID = process.env.NEXT_PUBLIC_AUDIT_FORM_ID || 'Kx18ByTHAzkRvhyMv3I0'
 
@@ -7,11 +7,9 @@ export const audit = {
   title: 'Free AI Search Audit | See How Your Business Appears in AI Search | 100Bold',
   description: 'Find out how your business appears in ChatGPT, Claude, and Google. Compare yourself with competitors and get a free, personalized 90-day action plan.',
   hero: {
-    eyebrow: 'Free AI search audit · report in 24 hours',
-    h1a: 'Is AI recommending',
-    h1em: 'you',
-    h1b: ', or your competitors?',
-    sub: 'Your customers ask ChatGPT and Claude who to hire. We ask too, the way they do, and show you whose name comes back.',
+    eyebrow: 'Free AI search audit',
+    h1: 'Does AI mention your business?',
+    sub: 'See who ChatGPT and Claude mention, where you rank on Google, and what to fix first.',
     cta: 'Get my free audit',
     asks: ['best roofer in Austin', 'personal injury lawyer near me', 'chiropractor in Dallas for back pain', 'who fixes AC fast in San Antonio'],
     facts: ['Free', 'No call needed', 'No logins asked'],
@@ -53,14 +51,14 @@ export const audit = {
 
 /* "Explore the full audit": the fictional Roofline sample report (public/samples/roofline-audit.html). Illustrative data, labelled on the page. */
 export const report = {
-  eyebrow: 'Fictional example · Austin, TX',
+  eyebrow: 'Fictional example, Austin, TX',
   h2: 'Explore the full audit',
   lede: 'AI mentioned Roofline in 7 of 24 answers. See which roofers came up more often and what Roofline could do next.',
   caption: 'AI answers mentioning each roofer',
   of: 24,
   bars: [['Cedar Peak Roofing', 18], ['Hillcrest Roof Co.', 16], ['Roofline', 7]],
-  name: 'Roofline · Austin, TX',
-  meta: '12 sections · Fictional data',
+  name: 'Roofline, Austin, TX',
+  meta: '12 sections, fictional data',
   first: 'Key Findings',
   region: 'Roofline sample audit, 12 sections, fictional data',
   open: 'Open in a new tab',

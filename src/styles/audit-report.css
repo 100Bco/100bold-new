@@ -25,7 +25,7 @@
 #full nav b{display:block;margin:0 9px 16px;color:var(--muted)}
 #full .eyebrow,#full .phase{color:var(--red)}
 #full .eyebrow{display:flex;gap:13px;align-items:center}
-#full .eyebrow:before{content:"";width:23px;height:3px;background:currentColor}
+
 #full section{padding:48px 0;border-bottom:1px solid var(--line)}
 #full h1,#full h2,#full h3,#full h4,#full p,#full figure,#full blockquote{margin:0}
 #full h1,#full h2{max-width:32ch;letter-spacing:-.052em;line-height:1.09;font-weight:580;text-wrap:balance;margin:13px 0 14px}

@@ -103,7 +103,7 @@ export default function SampleReport() {
         <div className="au-sample-top">
           <div className="rv">
             <p className="au-label">{r.eyebrow}</p>
-            <h2 className="au-h2">{r.h2}<span className="au-dot">.</span></h2>
+            <h2 className="au-h2">{r.h2}</h2>
             <p className="au-sample-lede">{r.lede}</p>
           </div>
           <div className="rv rv-d1"><figure className={'au-compare' + (seen ? ' on' : '')} ref={bars}>
@@ -122,7 +122,7 @@ export default function SampleReport() {
           <div className="au-readerbar">
             <div className="au-reader-id">
               <strong id="au-reader-name">{r.name}</strong>
-              <small aria-live="polite">{html ? <>Section {String(at.n).padStart(2, '0')} of 12 · {at.t}</> : r.meta}</small>
+              <small aria-live="polite">{html ? <>Section {at.n} of 12: {at.t}</> : r.meta}</small>
             </div>
             <div className="au-reader-acts">
               <a href={FILE} target="_blank" rel="noopener">{r.open} <span aria-hidden="true">↗</span></a>
