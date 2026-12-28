@@ -5,6 +5,7 @@
 export const industries = [
   { slug: 'construction', name: 'Construction & roofing', short: 'Construction', line: 'General contractors, roofers and builders. Sites that show the work, earn trust before the site visit and turn storm-season searches into calls.' },
   { slug: 'hvac', name: 'HVAC & air conditioning', short: 'HVAC', line: 'Heating and air conditioning companies. Sites that help a homeowner find the cause first, explain repair or replace in plain words and turn a hot house into a booked service call.' },
+  { slug: 'electrical', name: 'Electricians', short: 'Electricians', line: 'Residential and commercial electricians. Sites that help a homeowner name the problem, see the fix in their own house and book a service call or a free estimate.' },
   { slug: 'energy', name: 'Solar & energy', short: 'Solar & energy', line: 'Solar and energy consultants. Sites that turn a high electricity bill into a booked consultation.' },
   { slug: 'automotive', name: 'Towing & auto', short: 'Towing & auto', line: 'Towing, salvage and auto parts. Sites built for the driver on the side of the road and the buyer hunting for one part: fast, clear and one tap to call.' },
   { slug: 'healthcare', name: 'Healthcare & dental', short: 'Healthcare', line: 'Emergency rooms, dental studios and medical practices. Sites that answer the urgent question first and make the next step obvious.' },
@@ -53,6 +54,8 @@ const allSites = [
   { slug: 'aqualine', name: 'Aqualine', industry: 'pools', url: 'https://aqualine.100bold.co/', place: 'Austin, TX', concept: true, line: 'Custom pool and outdoor living site: an empty yard that becomes a pool as you scroll, four finishes for the same water and the build from survey to first swim.', media: '/websites/aqualine' },
   { slug: 'cleanly', name: 'Cleanly', industry: 'cleaning', url: 'https://cleanly.100bold.co/', place: 'Austin, TX', concept: true, line: 'House and office cleaning site: tidy the room with your cursor, see the hours you get back each week, a room-by-room checklist and a standard-versus-deep compare.', media: '/websites/cleanly' },
   { slug: 'ledesign', name: 'LÊ Design & Build', industry: 'interior', url: 'https://ledesign.100bold.co/', place: 'Hanoi, Vietnam', line: 'Interior design and build studio for restaurants, hotels, offices and homes: finished projects in 3D, the materials they use and a consultation booking.', media: '/websites/ledesign' },
+  { slug: 'glowlab', name: 'GlowLab', industry: 'beauty', url: 'https://glowlab.100bold.co/', place: 'Austin, TX', concept: true, line: 'Medical spa site on South Lamar: a lens that looks below the skin, tap a concern on the face, how deep each treatment works and a find-your-ritual quiz.', media: '/websites/glowlab' },
+  { slug: 'wireworks', name: 'WireWorks', industry: 'electrical', url: 'https://wireworks.100bold.co/', place: 'Austin, TX', concept: true, line: 'Electrician site: a house that switches on room by room as you scroll, a what-is-it-doing fault finder, an EV charge-time calculator and one panel for every service.', media: '/websites/wireworks' },
 ]
 export const sites = allSites.filter((s) => !s.hidden)
 
