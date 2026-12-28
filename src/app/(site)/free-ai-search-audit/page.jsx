@@ -1,14 +1,14 @@
 import AuditHero from '@/components/audit/AuditHero'
-import ReportPreview from '@/components/audit/ReportPreview'
+import ClientLogos from '@/components/audit/ClientLogos'
+import SampleReport from '@/components/audit/SampleReport'
 import StickyCta from '@/components/audit/StickyCta'
-import AuditFilm from '@/components/audit/AuditFilm'
-import { ReportParts, HowItWorks } from '@/components/audit/AuditTurn'
 import Faq from '@/components/home/Faq'
 import Closing from '@/components/home/Closing'
 import { audit as d } from '@/data/audit'
 import '@/styles/services.css'
 import '@/styles/service-detail.css'
 import '@/styles/audit.css'
+import '@/styles/audit-report.css'
 import { withSocial } from '@/lib/seo'
 
 export const metadata = withSocial({ title: d.title, description: d.description, alternates: { canonical: '/' + d.slug } })
@@ -27,12 +27,10 @@ export default function Page() {
   return (
     <main id="main" className="sd-page au-page">
       <AuditHero />
-      <AuditFilm />
-      <ReportParts />
-      <ReportPreview />
-      <HowItWorks />
-      <Faq data={d.faq} />
+      <ClientLogos />
+      <SampleReport />
       <Closing data={d.closing} />
+      <Faq data={d.faq} />
       <StickyCta />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
     </main>

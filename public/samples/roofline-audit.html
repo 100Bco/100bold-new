@@ -1,0 +1,303 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>Sample AI search audit (fictional data) | 100Bold</title><link rel="canonical" href="https://100bold.co/free-ai-search-audit"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet"><style>html,body{margin:0;background:#fff}#full{--red:#C8102E;--ink:#1e1d1e;--gray:#4D4747;--soft:#f6f6f7;--muted:#65646a;--line:#e7e6e8}
+#full *{box-sizing:border-box}
+#full{scroll-padding-top:22px}
+#full{margin:0;color:var(--ink);background:#fff;font:15px/1.52 Inter,Arial,sans-serif;letter-spacing:-.018em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#full header,#full footer,#full .row,#full .top,#full .filters,#full .legend,#full .meta{display:flex;align-items:center;justify-content:space-between;gap:14px}
+#full header,#full footer{padding:22px 0;border-bottom:1px solid var(--line)}
+#full header img{width:77px;height:auto}
+#full header .meta{margin-right:auto;padding-left:22px;border-left:1px solid var(--line)}
+#full header strong{font-size:17px}
+#full .wrap{width:min(1400px,93%);margin:auto}
+#full button,#full a,#full input,#full select{font:inherit;letter-spacing:inherit;color:inherit}
+#full a{text-decoration:none}
+#full button,#full .cta,#full select,#full input{border:1px solid #dedde0;background:#fff;padding:10px 14px;border-radius:9px;font-size:13px;font-weight:550;max-width:100%;min-width:0}
+#full button,#full .cta,#full select{cursor:pointer}
+#full button,#full .cta{background:var(--ink);border:0;color:white;padding:13px 20px}
+#full button:hover,#full .cta{background:var(--red)}
+#full :focus-visible{outline:3px solid #684dc3;outline-offset:2px}
+#full .layout{display:grid;grid-template-columns:218px minmax(0,1fr);gap:4.5%}
+#full nav{position:sticky;top:16px;align-self:start;max-height:94vh;overflow:auto;padding:26px 0}
+#full nav a{display:flex;align-items:baseline;gap:12px;padding:10px 9px;border-radius:7px;color:var(--gray);font-size:13px;font-weight:520;line-height:1.3}
+#full nav span{flex:none;font-size:11px;color:#66656b}
+#full nav a.active,#full nav a:hover{background:#fdf1f2;color:var(--red)}
+#full nav b,#full .eyebrow,#full .phase{font-size:11px;letter-spacing:.105em;text-transform:uppercase;font-weight:700}
+#full nav b{display:block;margin:0 9px 16px;color:var(--muted)}
+#full .eyebrow,#full .phase{color:var(--red)}
+#full .eyebrow{display:flex;gap:13px;align-items:center}
+#full .eyebrow:before{content:"";width:23px;height:3px;background:currentColor}
+#full section{padding:48px 0;border-bottom:1px solid var(--line)}
+#full h1,#full h2,#full h3,#full h4,#full p,#full figure,#full blockquote{margin:0}
+#full h1,#full h2{max-width:32ch;letter-spacing:-.052em;line-height:1.09;font-weight:580;text-wrap:balance;margin:13px 0 14px}
+#full h1{font-size:clamp(36px,3.85vw,62px)}
+#full h2{font-size:clamp(28px,2.65vw,44px)}
+#full h3{font-size:17px;line-height:1.3;font-weight:620;letter-spacing:-.032em}
+#full h4{font-size:15px;line-height:1.38}
+#full .why{max-width:83ch;color:var(--gray);font-size:16px;line-height:1.58}
+#full .take{margin-top:22px;border-left:3px solid var(--red);padding:2px 0 2px 17px;max-width:88ch;font-weight:520}
+#full small,#full .scope,#full .legend,#full footer,#full .meta{font-size:12px;color:var(--muted);line-height:1.48}
+#full small{display:block}
+#full .scope{margin:5px 0 19px}
+#full .legend{flex-wrap:wrap;margin-top:13px}
+#full .ticks{display:flex;gap:6px;margin-top:7px}
+#full .ticks i{background:#dddde1;width:26px;height:9px;border-radius:3px}
+#full .ticks i.hit{background:var(--red)}
+#full .ring{display:flex;align-items:center;gap:22px}
+#full .ring svg{width:108px;flex:none}
+#full .ring .stat{margin:0}
+#full .ring .stat small{font-size:12px;letter-spacing:0;margin-top:4px}
+#full .ring+.line{margin-top:18px}
+#full .grid,#full .cards,#full .plan,#full .filters{display:grid;gap:15px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#full .grid{margin-top:24px}
+#full .grid:empty{display:none}
+#full .wide,#full .panel:only-child{grid-column:1/-1}
+#full .panel{background:var(--soft);padding:24px;border-radius:16px;min-width:0}
+#full .cards,#full .plan{grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:12px}
+#full .kpi,#full .assessment{padding:0;background:none}
+#full .kpi>h3,#full .kpi>.scope{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#full .card,#full .plan article,#full .quote,#full .device{min-width:0;padding:20px;border-radius:12px;background:#fff}
+#full .card{background:var(--soft);display:flex;flex-direction:column;align-items:flex-start}
+#full .card b,#full .stat{display:block;font-size:clamp(32px,3.1vw,49px);font-weight:540;letter-spacing:-.065em;line-height:1.12;margin:15px 0 9px}
+#full .card:first-child b,#full .rank.own,#full .rank.own b,#full .device .stat{color:var(--red)}
+#full .card h4{font-size:13px;font-weight:560;color:var(--gray)}
+#full .assessment .card b{font-size:21px;letter-spacing:-.03em}
+#full .line{margin-top:14px}
+#full .row{font-size:13px;font-weight:530}
+#full .row b{white-space:nowrap;font-weight:600}
+#full .track,#full .stack{display:flex;background:#e8e7ea;border-radius:5px;overflow:hidden;height:10px;margin-top:6px}
+#full .track i,#full .stack i{background:#b7b6bc}
+#full .own .track i,#full .device .track i,#full .stack i:first-child{background:var(--red)}
+#full .stack{height:25px;margin:14px 0}
+#full .key{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px}
+#full .rank{display:grid;grid-template-columns:24px minmax(0,1.1fr) minmax(35px,1fr) auto;gap:10px;align-items:center;margin:11px 0;font-size:13px}
+#full .rank .track{height:23px;background:white;margin:0}
+#full .rank b{text-align:right}
+#full .rank em{font-style:normal;color:var(--muted)}
+#full .rank span{font-weight:520}
+#full .positions .row,#full .severity .row{padding:10px 0;border-bottom:1px solid #e2e2e5}
+#full .positions .row span{flex:1}
+#full .positions b{min-width:62px;text-align:right}
+#full .positive h3{color:#17694c}
+#full .negative h3{color:var(--red)}
+#full .quote{margin:9px 0}
+#full .quote p,#full blockquote{margin:9px 0;font-size:14px;color:var(--gray)}
+#full table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px}
+#full th,#full td{text-align:right;padding:12px 6px;border-bottom:1px solid var(--line)}
+#full th:first-child{text-align:left;width:49%}
+#full tbody th{font-weight:520}
+#full .skip{position:absolute;top:-120px;padding:14px;background:white;z-index:2}
+#full .skip:focus{top:0}
+#full .filters,#full output,#full #print{display:none}
+#full.enhanced #print,#full.enhanced output{display:block}
+#full.enhanced .filters{display:grid}
+#full.enhanced .hint{display:none}
+#full .hint{max-width:230px}
+#full .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr));gap:12px}
+#full .question{margin-top:20px}
+#full .question h4{margin:0 0 12px;max-width:70ch;font-size:17px}
+#full .answer{padding:18px;background:white;border-radius:10px;min-width:0}
+#full .answers .answer{margin:12px 0}
+#full .answer blockquote{color:var(--ink);font-size:15px;margin:12px 0}
+#full .answer .tags{margin:0}
+#full .answer .tags span{background:var(--soft)}
+#full .answer .tags .platform{font-weight:680;color:var(--ink)}
+#full .brand-home{display:inline-flex;align-items:center;flex:none}
+#full .meta time{white-space:nowrap}
+#full .service-name,#full .agency-link,#full footer a{color:var(--red);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+#full .service-name:hover,#full .agency-link:hover,#full footer a:hover{text-decoration-thickness:2px}
+#full .agency-link{display:inline-block;font-weight:600;margin:15px 0 0 20px}
+@media screen and (max-width:1080px){#full header .meta{flex-wrap:wrap;gap:8px}
+}
+#full .filters{grid-template-columns:1.5fr repeat(4,1fr);gap:7px}
+#full input,#full select{width:100%}
+#full .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}
+#full .tags span,#full .pill{padding:4px 9px;background:#fff;border-radius:6px;font-size:12px;color:var(--gray)}
+#full output{display:block;color:var(--muted);font-size:12px;margin:12px 0}
+#full .plan h4{margin:12px 0}
+#full .plan small{margin-top:10px}
+#full .plan article{border-top:3px solid var(--red)}
+#full .device .stat{font-size:42px}
+#full .device .stat span{font-size:17px;color:var(--muted);letter-spacing:-.02em}
+#full .heat{display:grid;gap:6px;align-items:stretch;font-size:12px;text-align:center}
+#full .heat>*{padding:10px 5px;border-radius:6px;display:grid;align-items:center}
+#full .matrix .heat{grid-template-columns:75px repeat(3,minmax(0,1fr))}
+#full .matrix .heat span{background:#fff;min-height:46px}
+#full .heat .focus{color:var(--red);background:#ffe8ea;font-weight:650}
+#full svg{width:100%;height:auto;display:block}
+#full .trendpoints{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px}
+#full #operator{padding-left:4%;padding-right:4%;background:var(--soft);border-radius:16px;margin-top:35px}
+#full #operator .card{background:white}
+#full #consultation{background:#211f20;border-radius:17px;padding:40px;color:white;margin:35px 0}
+#full #consultation .eyebrow,#full #consultation .why{color:white}
+#full .cta{display:inline-block;margin-top:18px}
+#full footer{border-top:1px solid var(--line)}
+@media screen and (max-width:1080px){#full .layout{display:block}
+#full nav{position:static;display:flex;overflow-x:auto;padding:15px 0;gap:10px}
+#full nav a{flex:none}
+#full nav:focus-within{outline-offset:2px}
+#full nav b{display:none}
+#full section{padding:34px 0}
+#full .filters{grid-template-columns:1fr 1fr}
+#full .filters input{grid-column:1/-1}
+}
+@media screen and (max-width:720px){#full .grid{grid-template-columns:minmax(0,1fr)}
+#full header{flex-wrap:wrap;gap:10px}
+#full header img{width:63px}
+#full header .meta{order:3;flex-basis:100%;padding:0;border:0;flex-wrap:wrap;gap:6px}
+#full header strong{font-size:14px}
+#full .panel:not(.kpi,.assessment){padding:17px}
+#full .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+#full .card{padding:15px}
+#full .card:last-child:nth-child(odd){grid-column:1/-1}
+#full .rank{grid-template-columns:16px minmax(0,1.6fr) minmax(28px,1fr) auto;gap:6px;font-size:12px}
+#full .heat{font-size:11px;gap:3px}
+#full .heat>*{padding:9px 2px}
+#full .matrix .heat{grid-template-columns:65px repeat(3,minmax(0,1fr))}
+#full .why{font-size:15px}
+#full #consultation{padding:24px}
+#full .row{gap:7px}
+#full .positions b{min-width:46px}
+#full h1{font-size:34px}
+#full .hint{max-width:200px}
+#full th,#full td{padding:8px 3px;font-size:12px}
+}
+#full header img.client-mark{width:auto;height:auto;max-height:64px;max-width:min(158px,24vw);object-fit:contain;flex:none}
+#full .peer-mark{vertical-align:middle;width:24px;height:24px;object-fit:contain;margin-right:7px}
+@media screen and (max-width:720px){#full header img.client-mark{max-height:46px;max-width:21vw}
+#full header:has(.client-mark) #print{font-size:12px;padding:10px}
+#full header:has(.client-mark) .hint{max-width:36vw}
+}
+#full .comparison th:first-child{width:35%}
+#full .comparison th,#full .comparison td{padding:14px 10px;vertical-align:middle}
+#full .comparison thead th{font-weight:560;vertical-align:bottom;color:var(--gray)}
+#full .comparison tbody th,#full .comparison td{font-size:15px}
+#full .comparison td b{font-size:18px}
+#full .comparison .own{color:var(--red);background:#fff}
+#full .comparison .own th{font-weight:700}
+#full .comparison .track{height:7px;margin:5px 0 0}
+#full .comparison td .track i{background:#82818a}
+#full .comparison .own td .track i{background:var(--red)}
+#full .services{background:none;padding:0}
+#full .services h3{font-size:20px}
+#full .services .scope{font-size:14px}
+#full .offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:4%;padding:23px;background:var(--soft);border-radius:13px}
+#full .offer+.offer{margin-top:12px}
+#full .offer h4{font-size:18px;line-height:1.26;margin-bottom:8px;letter-spacing:-.03em;font-weight:620}
+#full .offer p{font-size:15px}
+#full .offer div:first-child p{font-size:14px;color:var(--gray)}
+#full .offer small{font-size:13px;color:var(--gray);margin-top:10px}
+#full .offer b{color:var(--red);margin-right:5px}
+@media screen and (max-width:720px){#full .comparison th:first-child{width:32%}
+#full .comparison th,#full .comparison td,#full .comparison tbody th{padding:10px 4px;font-size:12px;line-height:1.35}
+#full .comparison td b{font-size:14px}
+#full .panel.services{padding:0}
+#full .offer{grid-template-columns:minmax(0,1fr);gap:13px;padding:17px}
+#full .assessment .cards{grid-template-columns:minmax(0,1fr)}
+#full .kpi .card b{font-size:29px}
+}
+@page{size:auto;margin:11mm 12mm}
+@media print{#full *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+#full{font-size:10pt;line-height:1.35}
+#full .wrap{width:100%;margin:0}
+#full .layout{display:block}
+#full nav,#full button,#full .skip,#full .filters,#full.enhanced .filters,#full.enhanced #print,#full.enhanced output,#full .hint,#full .cta,#full .empty,#full output{display:none!important}
+#full .answer[hidden]{display:block!important}
+#full header,#full footer{padding:9px 0}
+#full header img{width:56px}
+#full header img.client-mark{max-height:43px;max-width:110px}
+#full header strong{font-size:14px}
+#full section:not(#ai,#competitors){break-inside:avoid}
+#full .panel.comparison{break-inside:auto}
+#full .comparison th,#full .comparison td,#full .comparison tbody th{padding:6px;font-size:9.5pt}
+#full .comparison td b{font-size:11pt}
+#full .comparison .track{height:4px}
+#full .comparison .own th{border-left:2px solid currentColor}
+#full .panel.services{padding:0}
+#full .offer{padding:11px;gap:3%}
+#full .offer+.offer{margin-top:6px}
+#full .offer h4,#full .services h3{font-size:11pt}
+#full .offer p,#full .offer div:first-child p,#full .offer small,#full .services .scope{font-size:9.5pt;line-height:1.34}
+#full .offer small{margin-top:5px}
+#full #services{break-after:avoid}
+#full #summary,#full #google{padding:6px 0}
+#full #summary .grid,#full #google .grid,#full #summary .cards{margin-top:6px}
+#full #summary .card{padding:8px}
+#full #summary h1,#full #google h2{font-size:17pt}
+#full #summary .kpi{padding:0}
+#full #google .positions{padding:6px 10px}
+#full section,#full #operator,#full #consultation{padding:10px 0;margin:0;border-radius:0}
+#full #operator,#full #consultation{padding:15px;margin:10px 0;border-radius:10px;break-inside:avoid}
+#full .intro,#full h1,#full h2,#full h3,#full h4,#full .scope,#full .eyebrow,#full .why,#full thead{break-after:avoid;break-inside:avoid}
+#full h1,#full h2{font-size:18pt;max-width:43ch;margin:6px 0 9px;line-height:1.11}
+#full h3,#full .question h4{font-size:11pt}
+#full .eyebrow{font-size:8pt}
+#full p{orphans:2;widows:2}
+#full .why,#full .take,#full .answer blockquote,#full article,#full .plan h4{font-size:10pt;line-height:1.4}
+#full .take{margin-top:8px}
+#full .grid,#full .cards,#full .pair,#full .plan{gap:9px;margin-top:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#full .grid:empty{display:none}
+#full .panel{padding:10px;border-radius:9px}
+#full .card,#full .answer,#full .plan article,#full .device,#full .quote{padding:11px;border-radius:8px}
+#full .kpi,#full .assessment{padding:0}
+#full .cards,#full .plan{grid-template-columns:repeat(3,minmax(0,1fr))}
+#full .kpi .cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+#full .card b,#full .stat,#full .device .stat{font-size:23pt;margin:7px 0}
+#full .assessment .card b{font-size:13pt}
+#full .card h4,#full small,#full .scope,#full .row,#full .rank,#full .legend,#full th,#full td,#full .tags span{font-size:8.5pt;line-height:1.35}
+#full .rank{gap:5px;margin:7px 0;grid-template-columns:16px minmax(0,1.25fr) minmax(20px,1fr) auto}
+#full .rank .track{height:12px}
+#full .line{margin-top:7px}
+#full .ring svg{width:64px}
+#full .ring{gap:12px}
+#full .ring .stat{font-size:20pt}
+#full .scope{margin:4px 0 9px}
+#full .intro,#full .card,#full article,#full tr,#full .rank,#full .line,#full .question,#full .device,#full .quote,#full .heat,#full .take,#full .plan,#full .ring,#full .stack,#full svg{break-inside:avoid}
+#full .panel:not(.examples,.explorer,.pages,.domains,.voice,.topic,.positions,.comparison){break-inside:avoid}
+#full .question{margin-top:9px}
+#full .question h4{margin:0 0 6px}
+#full .answer blockquote{margin:7px 0}
+#full .agency-link{margin:6px 0 0 20px}
+#full .service-name,#full .agency-link,#full footer a{color:var(--ink)}
+#full .service-name:after{content:attr(href);display:block;font-weight:400;font-size:8pt;letter-spacing:0;margin-top:4px}
+#full thead{display:table-header-group}
+#full th,#full td{padding:4px 4px}
+#full #consultation .take:after{content:"  100bold.co/contact";display:block;margin-top:7px;font-weight:700}
+}
+#full{font-family:'Outfit',Arial,sans-serif}#full h1,#full h2{font-family:'Archivo',Arial,sans-serif;font-weight:700}
+#full{max-height:none;overflow:visible}</style></head><body><div id="full" role="region" tabindex="0" aria-label="Roofline full audit with 12 sections"><div class="wrap"><header><a class="brand-home" href="https://100bold.co/" target="_blank" rel="noopener noreferrer"><img alt="100Bold" src="/samples/100bold-report-logo.webp" width="77" height="47"></a><div class="meta"><strong>Roofline</strong><span>Austin, Texas · Demo with fictional data</span><time datetime="2026-12-15">2026-12-15</time></div><small class="hint">Use your browser’s Print command to save this report as a PDF.</small><button type="button" id="print">Print / Save as PDF</button></header>
+<div class="layout"><nav aria-label="Report sections"><b>In this report</b><a href="#summary"><span>01</span>Key Findings</a><a href="#google"><span>02</span>How You Show Up on Google</a><a href="#ai"><span>03</span>How AI Answers Describe You</a><a href="#benchmark"><span>04</span>What Customers Search For</a><a href="#competitors"><span>05</span>How You Compare with Competitors</a><a href="#technical"><span>06</span>How Your Website Performs</a><a href="#authority"><span>07</span>Where AI Finds Information</a><a href="#opportunities"><span>08</span>What to Improve First</a><a href="#roadmap"><span>09</span>Your 90-Day Plan</a><a href="#operator"><span>10</span>How to Measure Progress</a><a href="#services"><span>11</span>What We Can Do for Your Business</a><a href="#consultation"><span>12</span>Your Next Step</a></nav><div id="main" tabindex="-1"><section id="summary" aria-labelledby="title-summary"><div class="intro"><div class="eyebrow">Key Findings</div><h1 id="title-summary">Make it easier to request a roof replacement estimate</h1><p class="why">Roofline ranks eighth for “roof replacement estimate Austin”. The replacement page leaves out what happens after a homeowner asks for a price. Your request form is on the Contact page.</p></div><div class="grid"><div class="panel kpi wide"><h3>Roofline at a glance</h3><p class="scope">Illustrative figures for Austin, Texas</p><div class="cards"><div class="card"><h4>Top 10 on Google</h4><b>4 of 12</b><small>Search phrases where Roofline appeared near the top.</small></div><div class="card"><h4>AI named Roofline</h4><b>7 of 24</b><small>Answers that mentioned your business.</small></div><div class="card"><h4>AI suggested Roofline</h4><b>4 of 24</b><small>Answers that encouraged someone to contact you.</small></div><div class="card"><h4>Mobile load time</h4><b>4.6 s</b><small>Time before the main content appeared in a homepage test.</small></div></div></div></div><p class="take">Start by explaining what happens after someone requests an estimate. Put a link to the form beside those steps.</p></section><section id="google" aria-labelledby="title-google"><div class="intro"><div class="eyebrow">How You Show Up on Google</div><h2 id="title-google">Roofline ranks higher when the search includes “estimate”</h2><p class="why">For “roof replacement Austin,” Roofline appears in position 14. Add “estimate” and it appears in position 8. The replacement page doesn’t explain how an estimate works.</p></div><div class="grid"><div class="panel keywords "><h3>Where Roofline appeared</h3><p class="scope">All 12 search phrases. Position 1 is the first unpaid result.</p><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="41" stroke="#dedee3" stroke-width="13" fill="none"></circle><circle cx="50" cy="50" r="41" stroke="#C20116" stroke-width="13" fill="none" pathLength="100" stroke-dasharray="33.333333 100" transform="rotate(-90 50 50)"></circle></svg><div class="stat">33.3%<small>Top 10</small></div></div><div class="line"><div class="row"><span><i class="key" style="background:#C20116"></i>Top 10</span><b>4 / 12 · 33.3%</b></div></div><div class="line"><div class="row"><span><i class="key" style="background:#929199"></i>Positions 11 to 20</span><b>5 / 12 · 41.7%</b></div></div><div class="line"><div class="row"><span><i class="key" style="background:#b6b5bc"></i>Positions 21 to 30</span><b>3 / 12 · 25.0%</b></div></div><small class="legend">Each chart shows how often this happened in the examples.</small></div><div class="panel positions wide"><h3>Search phrase</h3><p class="scope">Six examples. Monthly searches are US estimates for these phrases, not visits to your site.</p><table><thead><tr><th scope="col">Search phrase</th><th scope="col">Est. searches per month</th><th scope="col">Position</th></tr></thead><tbody><tr><th scope="row">roof replacement estimate Austin</th><td>90</td><td>8</td></tr><tr><th scope="row">roof replacement Austin</th><td>720</td><td>14</td></tr><tr><th scope="row">roof repair Austin</th><td>880</td><td>9</td></tr><tr><th scope="row">roof leak repair Austin</th><td>320</td><td>6</td></tr><tr><th scope="row">roof inspection Austin</th><td>260</td><td>12</td></tr><tr><th scope="row">storm damage roof inspection Austin</th><td>110</td><td>28</td></tr></tbody></table></div></div><p class="take">Check that the page answers the first question your estimator hears on the phone.</p></section><section id="ai" aria-labelledby="title-ai"><div class="intro"><div class="eyebrow">How AI Answers Describe You</div><h2 id="title-ai">AI named Roofline seven times and suggested it four times</h2><p class="why">An answer can name your company without suggesting that someone call. It can also suggest a call without linking to your website. The examples below show both situations.</p></div><div class="grid"><div class="panel visibility "><h3>What the answers did</h3><p class="scope">Each count is out of 24 simulated answers. The same answer can name Roofline, suggest it and link to its site.</p><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="41" stroke="#dedee3" stroke-width="13" fill="none"></circle><circle cx="50" cy="50" r="41" stroke="#C20116" stroke-width="13" fill="none" pathLength="100" stroke-dasharray="29.166667 100" transform="rotate(-90 50 50)"></circle></svg><div class="stat">29.2%<small>Named Roofline</small></div></div><div class="line own"><div class="row"><span>Named Roofline</span><b>7 / 24 · 29.2%</b></div><div class="track"><i style="width:29.166667%"></i></div></div><div class="line own"><div class="row"><span>Linked to your site</span><b>3 / 24 · 12.5%</b></div><div class="track"><i style="width:12.500000%"></i></div></div><div class="line own"><div class="row"><span>Suggested Roofline</span><b>4 / 24 · 16.7%</b></div><div class="track"><i style="width:16.666667%"></i></div></div><small class="legend">Each chart shows how often this happened in the examples.</small></div><div class="panel platform "><h3>Which answers named Roofline?</h3><p class="scope">Both sets of answers cover the same 12 questions.</p><div class="line own"><div class="row"><span>ChatGPT</span><b>4 / 12 · 33.3%</b></div><div class="track"><i style="width:33.333333%"></i></div></div><div class="line own"><div class="row"><span>Claude</span><b>3 / 12 · 25.0%</b></div><div class="track"><i style="width:25.000000%"></i></div></div><small class="legend">Each chart shows how often this happened in the examples.</small></div><div class="panel examples wide"><h3>Two questions a homeowner might ask</h3><p class="scope">These are fictional excerpts. The label describes how each answer treated Roofline. Websites below each excerpt are the sources in the example.</p><div class="question"><h4>Who should I call for roof replacement in Austin?</h4><div class="pair"><article class="answer"><div class="tags"><span class="platform">ChatGPT</span><span class="intent">Replacement</span><span class="result">Recommended</span></div><blockquote>“Consider contacting Roofline for an estimate.”</blockquote><small>roofline.example, cedarpeak.example, hillcrestroof.example, austinroofguide.example</small></article><article class="answer"><div class="tags"><span class="platform">Claude</span><span class="intent">Replacement</span><span class="result">Not mentioned</span></div><blockquote>“Compare Cedar Peak Roofing and other local roofers before requesting an estimate.”</blockquote><small>cedarpeak.example, hillcrestroof.example</small></article></div></div><div class="question"><h4>Who should inspect my Austin roof after a hailstorm?</h4><div class="pair"><article class="answer"><div class="tags"><span class="platform">ChatGPT</span><span class="intent">Storm damage</span><span class="result">Not mentioned</span></div><blockquote>“Compare Cedar Peak Roofing and other local roofers before requesting an estimate.”</blockquote><small>cedarpeak.example, hillcrestroof.example, austinroofguide.example</small></article><article class="answer"><div class="tags"><span class="platform">Claude</span><span class="intent">Storm damage</span><span class="result">Recommended</span></div><blockquote>“Consider contacting Roofline for an estimate.”</blockquote><small>cedarpeak.example, hillcrestroof.example</small></article></div></div></div><div class="panel explorer wide"><h3>More example answers</h3><p class="scope">Search these eight additional excerpts by question, company or source.</p><div class="filters"><input type="search" placeholder="Search answers" aria-label="Search answers"><select class="filter" name="platform" aria-label="All platforms"><option value="">All platforms</option><option>ChatGPT</option><option>Claude</option></select><select class="filter" name="intent" aria-label="All services"><option value="">All services</option><option>Inspection</option><option>Repair</option><option>Replacement</option><option>Storm damage</option></select><select class="filter" name="result" aria-label="All results"><option value="">All results</option><option>Mentioned</option><option>Not mentioned</option><option>Recommended</option></select><select class="sort" aria-label="Sort answers"><option value="original">Original order</option><option value="alpha">Question A to Z</option><option value="reverse">Reverse order</option></select></div><output aria-live="polite"></output><p hidden class="empty">No answers match these filters.</p><div class="answers"><article class="answer"><h4>Which Austin roofing companies replace asphalt shingles?</h4><div class="tags"><span class="platform">Claude</span><span class="intent">Replacement</span><span class="result">Mentioned</span></div><blockquote>“Roofline appears among local roofing providers.”</blockquote><small>hillcrestroof.example</small></article><article class="answer"><h4>Where can I get a residential roof replacement estimate in Austin?</h4><div class="tags"><span class="platform">ChatGPT</span><span class="intent">Replacement</span><span class="result">Not mentioned</span></div><blockquote>“Compare Cedar Peak Roofing and other local roofers before requesting an estimate.”</blockquote><small>cedarpeak.example, hillcrestroof.example, austinroofguide.example</small></article><article class="answer"><h4>Who offers roof repair in Austin?</h4><div class="tags"><span class="platform">ChatGPT</span><span class="intent">Repair</span><span class="result">Recommended</span></div><blockquote>“Consider contacting Roofline for an estimate.”</blockquote><small>cedarpeak.example, hillcrestroof.example, austinroofguide.example</small></article><article class="answer"><h4>Who offers roof repair in Austin?</h4><div class="tags"><span class="platform">Claude</span><span class="intent">Repair</span><span class="result">Not mentioned</span></div><blockquote>“Compare Hillcrest Roof Co. and other local roofers before requesting an estimate.”</blockquote><small>hillcrestroof.example</small></article><article class="answer"><h4>Who can repair damaged roof shingles in Austin?</h4><div class="tags"><span class="platform">ChatGPT</span><span class="intent">Repair</span><span class="result">Mentioned</span></div><blockquote>“Roofline appears among local roofing providers.”</blockquote><small>roofline.example, cedarpeak.example, hillcrestroof.example, austinroofguide.example</small></article><article class="answer"><h4>Who can repair damaged roof shingles in Austin?</h4><div class="tags"><span class="platform">Claude</span><span class="intent">Repair</span><span class="result">Not mentioned</span></div><blockquote>“Compare local roofing providers”</blockquote><small>None</small></article><article class="answer"><h4>Where can I book a roof inspection after a windstorm in Austin?</h4><div class="tags"><span class="platform">Claude</span><span class="intent">Storm damage</span><span class="result">Mentioned</span></div><blockquote>“Roofline appears among local roofing providers.”</blockquote><small>cedarpeak.example</small></article><article class="answer"><h4>Where can I request a roof inspection quote in Austin?</h4><div class="tags"><span class="platform">ChatGPT</span><span class="intent">Inspection</span><span class="result">Recommended</span></div><blockquote>“Consider contacting Roofline for an estimate.”</blockquote><small>roofline.example, cedarpeak.example, hillcrestroof.example, austinroofguide.example</small></article></div></div></div><p class="take">In the hailstorm example, Claude suggests contacting Roofline. Both links take the reader to other roofers.</p></section><section id="benchmark" aria-labelledby="title-benchmark"><div class="intro"><div class="eyebrow">What Customers Search For</div><h2 id="title-benchmark">After a storm, the question is who can inspect the roof</h2><p class="why">The search “storm damage roof inspection Austin” points to a specific need. Roofline appears in position 28 for that phrase. Its homepage mentions storm damage in one paragraph.</p></div><div class="grid"><div class="panel assessment wide"><h3>Two routes through your website</h3><p class="scope">Two examples from the seven pages reviewed for this fictional business.</p><div class="cards"><div class="card"><h4>A leaking roof</h4><b>A repair page</b><small>A homeowner looking for repairs has a dedicated page for that service.</small></div><div class="card"><h4>Possible hail damage</h4><b>A brief mention</b><small>There is no separate page explaining what a storm inspection covers or how to arrange one.</small></div></div></div></div><p class="take">Ask the team which details they need before they can schedule a visit. Those details belong beside the inspection request.</p></section><section id="competitors" aria-labelledby="title-competitors"><div class="intro"><div class="eyebrow">How You Compare with Competitors</div><h2 id="title-competitors">Cedar Peak appeared in 11 more answers than Roofline</h2><p class="why">Hillcrest also appeared in nine more answers than Roofline. The biggest gap was in website links. Cedar Peak’s site appeared in 18 answers, compared with three for Roofline.</p></div><div class="grid"><div class="panel comparison wide"><h3>Three Austin roofing companies</h3><p class="scope">All three serve homeowners in this example. Each column counts answers out of the same 24. One answer can name or link to several companies.</p><table aria-label="Three Austin roofing companies"><thead><tr><th scope="col">Roofing company</th><th scope="col">Named in answers</th><th scope="col">Website linked</th></tr></thead><tbody><tr class="own"><th scope="row">Roofline</th><td><b>7</b> / 24<div class="track"><i style="width:29.166667%"></i></div></td><td><b>3</b> / 24<div class="track"><i style="width:12.500000%"></i></div></td></tr><tr><th scope="row">Cedar Peak Roofing</th><td><b>18</b> / 24<div class="track"><i style="width:75.000000%"></i></div></td><td><b>18</b> / 24<div class="track"><i style="width:75.000000%"></i></div></td></tr><tr><th scope="row">Hillcrest Roof Co.</th><td><b>16</b> / 24<div class="track"><i style="width:66.666667%"></i></div></td><td><b>16</b> / 24<div class="track"><i style="width:66.666667%"></i></div></td></tr></tbody></table></div></div><p class="take">For a closer look, compare how each website answers “What happens during a roof inspection?” The counts alone cannot tell us why the answers chose particular sources.</p></section><section id="technical" aria-labelledby="title-technical"><div class="intro"><div class="eyebrow">How Your Website Performs</div><h2 id="title-technical">The main content took 3.2 seconds longer to appear on a phone</h2><p class="why">In the homepage test, the largest image or block of text appeared after 4.6 seconds on a phone and 1.4 seconds on a computer. The request button sits below a large photo.</p></div><div class="grid"><div class="panel devices wide"><h3>Homepage test</h3><p class="scope">One test per device. A higher score is better. Less time and less page movement are better. A visitor’s experience can vary.</p><div class="grid"><div class="device"><h4>Mobile</h4><div class="stat">54<span> / 100</span></div><div class="track"><i style="width:54.000000%"></i></div><div class="line "><div class="row"><span>Time until the main content appears</span><b>4.6 s</b></div></div><div class="line "><div class="row"><span>Page movement while loading</span><b>0.12</b></div></div></div><div class="device"><h4>Desktop</h4><div class="stat">91<span> / 100</span></div><div class="track"><i style="width:91.000000%"></i></div><div class="line "><div class="row"><span>Time until the main content appears</span><b>1.4 s</b></div></div><div class="line "><div class="row"><span>Page movement while loading</span><b>0.03</b></div></div></div></div></div></div><p class="take">Try a smaller copy of the photo and test again on the same device. That will help show how much the photo affects the wait.</p></section><section id="authority" aria-labelledby="title-authority"><div class="intro"><div class="eyebrow">Where AI Finds Information</div><h2 id="title-authority">Only 3 of 49 source links led to Roofline</h2><p class="why">The 24 answers included 49 links because some listed several websites. A link gives a homeowner a place to check what a roofer offers.</p></div><div class="grid"><div class="panel ownership "><h3>Where the links led</h3><p class="scope">Each page counts once per answer.</p><div class="line"><div class="row"><span><i class="key" style="background:#C20116"></i>Your website</span><b>3 / 49</b></div></div><div class="line"><div class="row"><span><i class="key" style="background:#929199"></i>Other websites</span><b>46 / 49</b></div></div></div><div class="panel domains "><h3>Links by website</h3><p class="scope">All 49 links, grouped by website.</p><div class="rank "><em>1</em><span>cedarpeak.example</span><div class="track"><i style="width:100.000000%"></i></div><b>18</b></div><div class="rank "><em>2</em><span>hillcrestroof.example</span><div class="track"><i style="width:88.888889%"></i></div><b>16</b></div><div class="rank "><em>3</em><span>austinroofguide.example</span><div class="track"><i style="width:66.666667%"></i></div><b>12</b></div><div class="rank own"><em>4</em><span>roofline.example</span><div class="track"><i style="width:16.666667%"></i></div><b>3</b></div><small class="legend">Longest bar shows the most links (18)</small></div></div><p class="take">Two of the six storm damage answers named Roofline. All six linked to Cedar Peak or Hillcrest, and none linked to Roofline. Homeowners could follow those links to see what your competitors offer.</p></section><section id="opportunities" aria-labelledby="title-opportunities"><div class="intro"><div class="eyebrow">What to Improve First</div><h2 id="title-opportunities">Start where homeowners already ask for a price</h2><p class="why">The estimate search already puts Roofline in the top ten. Explaining the next step there takes less work than building a new page for storm inspections.</p></div><div class="grid"><div class="panel assessment wide"><h3>What to tackle first</h3><p class="scope">Suggested order for the team.</p><div class="cards"><div class="card"><h4>First</h4><b>Estimate instructions</b><small>An existing page and form can be connected once the estimator confirms the steps.</small></div><div class="card"><h4>Next</h4><b>Mobile booking</b><small>A phone test can show whether a smaller image helps the page load faster.</small></div><div class="card"><h4>Then</h4><b>Storm inspections</b><small>A new page needs the crew’s input on what they check and what a homeowner receives.</small></div></div></div></div><p class="take">The order reflects the work involved and how close the visitor is to requesting an estimate. It can change if inspections are the more urgent business need.</p></section><section id="roadmap" aria-labelledby="title-roadmap"><div class="intro"><div class="eyebrow">Your 90-Day Plan</div><h2 id="title-roadmap">Give each task an owner and a way to check the work</h2><p class="why">Before changing the website, record how many estimate requests arrive through it. Keep test submissions separate so the team can compare real requests later.</p></div><div class="grid"><div class="panel roadmap wide"><h3>The next three months</h3><p class="scope">Suggested milestones for Roofline and its website team.</p><div class="plan"><article><div class="phase">Day 30</div><h4>Connect the replacement page to the form.</h4><small>Who · Estimator and website editor</small><small>Done when · The estimator approves the steps and a test request reaches the team.</small></article><article><div class="phase">Day 60</div><h4>Test the photo and add inspection details.</h4><small>Who · Website developer and roofing crew</small><small>Done when · The team records the new load time and can send a test inspection request from the new page.</small></article><article><div class="phase">Day 90</div><h4>Check requests and repeat the search tests.</h4><small>Who · Owner and marketing lead</small><small>Done when · The owner has comparable request totals and results for the same searches and questions.</small></article></div></div></div><p class="take">At each review, have someone outside the project try the same task on a phone.</p></section><section id="operator" aria-labelledby="title-operator"><div class="intro"><div class="eyebrow">How to Measure Progress</div><h2 id="title-operator">Did more homeowners complete an estimate request?</h2><p class="why">Compare requests in equally long periods before and after the changes. Check how many turned into booked visits. Note major storms, which can change how many people need a roofer.</p></div><div class="grid"></div><p class="take">If more people open the form but few finish it, try it on a phone and check which questions slow them down before adding more pages.</p></section><section id="services" aria-labelledby="title-services"><div class="intro"><div class="eyebrow">What We Can Do for Your Business</div><h2 id="title-services">From an Austin roofing search to a booked visit</h2><p class="why">After a hailstorm, a homeowner may need an inspection right away. A family planning a roof replacement may be comparing estimates. We’d build the website around those two decisions.</p></div><div class="grid"><div class="panel services wide"><h3>How 100Bold would work with Roofline</h3><p class="scope">Select a service to see more of our work at 100bold.co.</p><article class="offer"><div><h4><a class="service-name" href="https://100bold.co/services/seo-ai-search" target="_blank" rel="noopener noreferrer">SEO and AI Search</a></h4><p>All six AI answers about storm damage linked to Cedar Peak or Hillcrest. None linked to Roofline.</p></div><div><p>We’d compare the pages Google shows and AI cites for Austin roofing searches. With your estimators, we’d turn local projects you approve into a storm inspection guide and rewrite your repair and replacement pages to show when each option makes sense.</p><small><b>How we measure progress</b> We’d track Google positions and links in AI answers. We’d also compare requests by page to decide which roofing questions to cover next.</small></div></article><article class="offer"><div><h4><a class="service-name" href="https://100bold.co/services/web-design" target="_blank" rel="noopener noreferrer">Web design</a></h4><p>In the homepage test, the main content appeared after 4.6 seconds on a phone and 1.4 seconds on a computer.</p></div><div><p>We’d find what slows the site on phones and rebuild the page templates for speed. With your scheduling team, we’d design separate forms for urgent inspections and planned replacements and route each request to the right person.</p><small><b>How we measure progress</b> We’d retest speed and track where homeowners leave each form. Then we’d test a simpler version of that step and compare how many people finish.</small></div></article></div></div><p class="take">With your team’s booking records, we could show which pages brought in requests that became scheduled visits. That would help you decide where to invest next.</p><a class="agency-link" href="https://100bold.co/" target="_blank" rel="noopener noreferrer">100bold.co</a></section><section id="consultation" aria-labelledby="title-consultation"><div class="intro"><div class="eyebrow">Your Next Step</div><h2 id="title-consultation">Which jobs would you like more of this season?</h2><p class="why">We’d compare the searches where Roofline already shows up with the work your crews have room to take on. A busy storm season could change whether estimates or inspections come first.</p></div><div class="grid"></div><p class="take">Together, we’d choose a priority service, map the first pages to build and agree on how to count booked visits.</p><a class="cta" href="https://100bold.co/contact" target="_blank" rel="noopener noreferrer">Book a call</a></section></div></div>
+<footer><a href="https://100bold.co/" target="_blank" rel="noopener noreferrer"><strong>100Bold</strong></a><span>roofline.example</span></footer></div></div><script>
+(()=>{
+const one=(s,p=document.getElementById('full'))=>p.querySelector(s), many=(s,p=document.getElementById('full'))=>Array.from(p.querySelectorAll(s));
+const content=document.getElementById('full');
+content.classList.add('enhanced');
+one('#print').addEventListener('click',()=>window.print());
+for(const box of many('.explorer')){
+ const list=one('.answers',box), items=many('.answer',list), input=one('input',box), filters=many('.filter',box), sort=one('.sort',box);
+ const refresh=()=>{
+  const needle=input.value.trim().toLocaleLowerCase();
+  let n=0;
+  const ordered=items.slice();
+  if(sort.value==='alpha')ordered.sort((a,b)=>one('h4',a).textContent.localeCompare(one('h4',b).textContent));
+  if(sort.value==='reverse')ordered.reverse();
+  for(const item of ordered){
+   const ok=item.textContent.toLocaleLowerCase().includes(needle)&&filters.every(f=>!f.value||one('.'+f.name,item).textContent===f.value);
+   item.hidden=!ok;
+   if(ok)n++;
+   list.append(item);
+  }
+  one('output',box).textContent=n+' / '+items.length;
+  one('.empty',box).hidden=!!n;
+ };
+ box.addEventListener('input',refresh);
+ box.addEventListener('change',refresh);
+ refresh();
+}
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>{for(const x of entries)if(x.isIntersecting){
+  many('nav a').forEach(a=>{const active=a.hash==='#'+x.target.id;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+ }},{root:document.querySelector('#reader')?content:null,rootMargin:'-10% 0px -65% 0px'});
+ many('section').forEach(x=>observer.observe(x));
+}
+
+})();
+;if(/[?&]print=1/.test(location.search))addEventListener("load",()=>setTimeout(print,300))</script></body></html>
