@@ -40,7 +40,7 @@ export const audit = {
     countLabel: 'of 100 answers named Roofline Roofing',
     note: 'Sample report · fictional company · illustrative numbers',
   },
-  turn: { h2a: 'One report.', h2em: 'Six answers.', sub: 'Plain findings for your business and your market, and what to do first.' },
+  turn: { h2: 'One report. Six answers.', how: 'In your inbox within a day.' },
   inside: {
     h2: 'What the report shows',
     items: [
@@ -54,6 +54,7 @@ export const audit = {
   },
   steps: {
     h2: 'How it works',
+    when: ['Step one', 'Step two', 'Within 24 hours'],
     items: [
       ['You fill four fields', 'Company, website, market, email.'],
       ['We test real questions', 'In ChatGPT, Claude and Google, against your competitors.'],

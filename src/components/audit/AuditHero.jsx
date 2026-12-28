@@ -11,7 +11,7 @@ export default function AuditHero() {
       <div className="mx au-hero-grid">
         <div className="au-hero-copy">
           <p className="au-read"><span className="au-live" aria-hidden="true" />{h.eyebrow}</p>
-          <h1 className="au-h1">{h.h1a} <em>{h.h1em}</em>{h.h1b}</h1>
+          <h1 className="au-h1">{h.h1a} <span className="au-h1-hl">{h.h1em}</span>{h.h1b}</h1>
           <p className="au-lead">{h.sub}</p>
           <ul className="au-facts">{h.facts.map((f) => <li key={f}>{f}</li>)}</ul>
         </div>
