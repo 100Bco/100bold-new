@@ -15,8 +15,7 @@ export default function AuditForm() {
   }, [])
   return (
     <div className="au-form" id="audit-form">
-      <h2 className="au-form-h">{f.h2}</h2>
-      <p className="au-form-sub">{f.sub}</p>
+      <p className="au-form-h">Get your free audit</p>
       {FORM_ID ? (
         <div className="au-embed">
           <iframe src={`https://link.minai.biz/widget/form/${FORM_ID}`} id={`inline-${FORM_ID}`} data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-activation-type="alwaysActivated" data-deactivation-type="neverDeactivate" data-form-name="FREE AI SEARCH AUDIT - WEBSITE 100BOLD" data-layout-iframe-id={`inline-${FORM_ID}`} data-form-id={FORM_ID} data-height="515" data-cookie-consent="true" data-cookie-consent-provider="auto" title="Get your free AI search audit" />

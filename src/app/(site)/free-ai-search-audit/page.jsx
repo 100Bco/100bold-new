@@ -1,8 +1,8 @@
 import AuditHero from '@/components/audit/AuditHero'
 import ReportPreview from '@/components/audit/ReportPreview'
-import Shift from '@/components/audit/Shift'
 import StickyCta from '@/components/audit/StickyCta'
-import { Inside, Steps } from '@/components/audit/Inside'
+import AuditFilm from '@/components/audit/AuditFilm'
+import AuditTurn from '@/components/audit/AuditTurn'
 import Faq from '@/components/home/Faq'
 import Closing from '@/components/home/Closing'
 import { audit as d } from '@/data/audit'
@@ -27,10 +27,9 @@ export default function Page() {
   return (
     <main id="main" className="sd-page au-page">
       <AuditHero />
-      <Shift />
+      <AuditFilm />
+      <AuditTurn />
       <ReportPreview />
-      <Inside />
-      <Steps />
       <Faq data={d.faq} />
       <Closing data={d.closing} />
       <StickyCta />

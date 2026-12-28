@@ -1,21 +1,19 @@
 import { audit } from '@/data/audit'
-import AuditForm from './AuditForm'
-import AskAi from './AskAi'
+import PromptBar from './PromptBar'
 
+/* Hero: one stacked statement across the width, and the prompt box a customer types into */
 export default function AuditHero() {
   const h = audit.hero
   return (
     <section className="au-hero">
-      <div className="au-hero-glow" aria-hidden="true" />
-      <div className="mx au-hero-grid">
-        <div className="au-hero-copy">
-          <p className="au-pill"><span /> {h.eyebrow}</p>
-          <h1 className="au-h1">{h.h1}</h1>
+      <div className="mx">
+        <p className="au-read">{h.eyebrow}</p>
+        <h1 className="au-h1">{h.h1a} <em>{h.h1em}</em>{h.h1b}</h1>
+        <div className="au-hero-row">
           <p className="au-lead">{h.sub}</p>
-          <ul className="au-chips">{h.chips.map((c) => <li key={c}><span aria-hidden="true">✓</span>{c}</li>)}</ul>
+          <ul className="au-facts">{h.facts.map((f) => <li key={f}>{f}</li>)}</ul>
         </div>
-        <AuditForm />
-        <div className="au-hero-vis"><AskAi /></div>
+        <PromptBar />
       </div>
     </section>
   )
