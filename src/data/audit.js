@@ -19,7 +19,7 @@ export const audit = {
     facts: ['Free', 'No call needed', 'No logins asked'],
   },
   form: {
-    h2: 'Your turn.',
+    h2: 'Get your free audit',
     sub: 'Four fields. We do the research and email the report within 24 hours.',
     fields: [
       ['Company Name', 'Enter your company name'],
@@ -40,6 +40,7 @@ export const audit = {
     countLabel: 'of 100 answers named Roofline Roofing',
     note: 'Sample report · fictional company · illustrative numbers',
   },
+  turn: { h2a: 'One report.', h2em: 'Six answers.', sub: 'Plain findings for your business and your market, and what to do first.' },
   inside: {
     h2: 'What the report shows',
     items: [
