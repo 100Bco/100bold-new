@@ -152,11 +152,12 @@ h2 { font-size: var(--t-title); }
 .pf-q footer a:hover { color: var(--red); }
 
 /* final call to action: a solid ink band */
-.pr-end { position: relative; overflow: hidden; color: #fff; background: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.2px) 0 0 / 22px 22px, #141210; }
-.pr-end::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+.pr-end { position: relative; overflow: hidden; color: #fff; background: radial-gradient(70% 55% at 30% 25%, rgba(200,16,46,.45), transparent 70%), #120708; }
+.pr-silk { position: absolute; inset: 0; pointer-events: none; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .8s; }
+.pr-silk[data-on] { opacity: 1; }
 .pr-cta { position: relative; z-index: 1; color: #fff; padding: var(--sec) 0; }
 .pr-cta-in { position: relative; z-index: 1; }
-.pr-orbit { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; z-index: 0; }
+
 .pr-cta-in { text-align: center; display: grid; justify-items: center; }
 .pr-cta h2 { font-size: var(--t-display); letter-spacing: -.05em; }
 .pr-cta p { margin-top: var(--s3); font-size: var(--t-lead); color: rgba(255,255,255,.72); max-width: 44ch; }

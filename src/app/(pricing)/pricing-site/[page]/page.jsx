@@ -4,6 +4,7 @@ import Founder from '@/components/pricing/Founder'
 import Mockup, { LibraryMock } from '@/components/pricing/Mockups'
 import { pricingPages, pricingBySlug, BOOK_URL, planUrl, priceLabel, fmt } from '@/data/pricing'
 import { company } from '@/data/company'
+import Silk from '@/components/pricing/Silk'
 
 /* One pricing page. Served at its own subdomain (middleware rewrites e.g. pi-law-pricing.100bold.co/ to here).
    Order (handoff A5): hero, packages, all services, websites we built, founder, final call to action, footer. */
@@ -34,18 +35,6 @@ const WEB_NOTE = 'Free website requires 6 months of service. If you cancel befor
 
 const Book = ({ className = 'pr-btn pr-btn-red', children = 'Book a free call' }) => (
   <a href={BOOK_URL} className={className}>{children} <Icon name="arrow" size={18} /></a>
-)
-const Orbit = () => (
-  <svg className="pr-orbit" width="1300" height="560" viewBox="-650 -280 1300 560" fill="none" aria-hidden="true" focusable="false">
-    <defs><radialGradient id="pr-orbit-glow"><stop offset="0" stopColor="#C8102E" stopOpacity=".5" /><stop offset="1" stopColor="#C8102E" stopOpacity="0" /></radialGradient></defs>
-    <circle r="260" fill="url(#pr-orbit-glow)" />
-    <g transform="rotate(-8)">
-      {[200, 330, 460, 600].map((r, i) => <ellipse key={r} rx={r} ry={r * 0.36} stroke={`rgba(255,255,255,${0.16 - i * 0.03})`} strokeWidth="1.2" />)}
-    </g>
-    <circle cx="-430" cy="70" r="7" fill="#C8102E" />
-    <circle cx="592" cy="-51" r="5" fill="#fff" opacity=".6" />
-    <circle cx="560" cy="110" r="4" fill="#C8102E" opacity=".8" />
-  </svg>
 )
 // a service name links to its page on 100bold.co when it has one
 const Name = ({ r, as: Tag = 'span' }) => (
@@ -183,8 +172,8 @@ export default async function PricingPage({ params }) {
       </main>
 
       <div className="pr-end">
+        <Silk />
         <section className="pr-cta" aria-labelledby="cta-h">
-          <Orbit />
           <div className="pr-wrap pr-cta-in">
             <h2 id="cta-h">Let&apos;s map your plan</h2>
             <p>Tell us your goals. We&apos;ll lay out the plan on one free call.</p>
