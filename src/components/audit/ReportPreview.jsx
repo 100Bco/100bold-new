@@ -7,12 +7,12 @@ export default function ReportPreview() {
   return (
     <section className="au-sec au-preview">
       <div className="mx">
-        <div className="au-head">
+        <div className="au-head au-head-c rv">
           <p className="sd-eyebrow">Sample report</p>
           <h2 className="sd-h2">{p.h2}</h2>
           <p>{p.sub}</p>
         </div>
-        <div className="au-report">
+        <div className="au-report rv">
           <div className="au-report-bar">
             <span><b>{s.name}</b> · {s.market}</span>
             <em>Sample report · illustrative data for a fictional company</em>
@@ -20,7 +20,11 @@ export default function ReportPreview() {
           <div className="au-report-grid">
             <article className="au-card">
               <h3>AI Visibility</h3>
-              <div className="au-score"><strong>{s.ai.score}%</strong><span>of {s.ai.asked} real customer questions mention {s.name}</span></div>
+              <div className="au-score">
+                <svg className="au-ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" /><circle className="arc" cx="60" cy="60" r="50" pathLength="100" style={{ '--v': s.ai.score }} /></svg>
+                <strong>{s.ai.score}%</strong>
+                <span>of {s.ai.asked} real customer questions mention {s.name}</span>
+              </div>
               <ul className="au-bars">{s.ai.engines.map(([n, v]) => <li key={n}><span>{n}</span><i><b style={{ width: v + '%' }} /></i><em>{v}%</em></li>)}</ul>
               <p className="au-small">Sites AI links to: {s.ai.cited.join(', ')}</p>
             </article>
@@ -42,7 +46,7 @@ export default function ReportPreview() {
             </article>
           </div>
         </div>
-        <div className="au-actions">
+        <div className="au-actions au-actions-c">
           {SAMPLE_REPORT_URL && <a className="nk-btn nk-btn-ghost" href={SAMPLE_REPORT_URL} target="_blank" rel="noopener noreferrer">{p.button} ↗</a>}
           <a className="nk-btn nk-btn-red" href="#audit-form">{audit.form.button} ↗</a>
         </div>

@@ -1,5 +1,7 @@
 import AuditHero from '@/components/audit/AuditHero'
 import ReportPreview from '@/components/audit/ReportPreview'
+import Shift from '@/components/audit/Shift'
+import StickyCta from '@/components/audit/StickyCta'
 import { Inside, Steps } from '@/components/audit/Inside'
 import Faq from '@/components/home/Faq'
 import Closing from '@/components/home/Closing'
@@ -25,11 +27,13 @@ export default function Page() {
   return (
     <main id="main" className="sd-page au-page">
       <AuditHero />
+      <Shift />
       <ReportPreview />
       <Inside />
       <Steps />
       <Faq data={d.faq} />
       <Closing data={d.closing} />
+      <StickyCta />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
     </main>
   )

@@ -1,19 +1,21 @@
 import { audit } from '@/data/audit'
 import AuditForm from './AuditForm'
+import AskAi from './AskAi'
 
 export default function AuditHero() {
   const h = audit.hero
   return (
     <section className="au-hero">
+      <div className="au-hero-glow" aria-hidden="true" />
       <div className="mx au-hero-grid">
         <div className="au-hero-copy">
-          <p className="sd-eyebrow">{h.eyebrow}</p>
+          <p className="au-pill"><span /> {h.eyebrow}</p>
           <h1 className="au-h1">{h.h1}</h1>
           <p className="au-lead">{h.sub}</p>
-          <p className="au-note"><span aria-hidden="true">✓</span> {h.note}</p>
-          <a href="#inside" className="au-link">{h.link} <span aria-hidden="true">↓</span></a>
+          <ul className="au-chips">{h.chips.map((c) => <li key={c}><span aria-hidden="true">✓</span>{c}</li>)}</ul>
         </div>
         <AuditForm />
+        <div className="au-hero-vis"><AskAi /></div>
       </div>
     </section>
   )
