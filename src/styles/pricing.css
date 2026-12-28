@@ -165,6 +165,8 @@ h2 { font-size: var(--t-title); }
 .pr-foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr .7fr; gap: var(--s5); }
 .pr-footer .pr-logo img { height: 28px; filter: brightness(0) invert(1); }
 .pr-foot-brand p { margin-top: var(--s2); max-width: 36ch; }
+.pr-footer .pr-foot-cta { margin-top: var(--s3); min-height: 46px; padding: 0 22px; font-size: 15px; color: #fff; }
+.pr-foot-addr { font-style: normal; line-height: 1.6; padding-top: 6px; }
 .pr-foot-h { font-size: var(--t-small); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.45); margin-bottom: var(--s2); }
 .pr-footer li + li { margin-top: 2px; }
 .pr-footer li a { display: inline-block; padding: 6px 0; }

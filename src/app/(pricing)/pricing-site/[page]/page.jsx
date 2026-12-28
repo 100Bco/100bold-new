@@ -185,26 +185,25 @@ export default async function PricingPage({ params }) {
           <div className="pr-foot-grid">
             <div className="pr-foot-brand">
               <a href="https://100bold.co/" className="pr-logo" aria-label="100Bold home"><img src={LOGO} alt="100Bold" /></a>
-              <p>SEO, Google Business Profile, ads, websites and client reactivation for service businesses. One team.</p>
+              <p>SEO, Google Business Profile, ads, websites and client reactivation for service businesses. Specialized teams.</p>
+              <Book className="pr-btn pr-btn-red pr-foot-cta" />
             </div>
             <div>
               <p className="pr-foot-h">Talk to us</p>
               <ul>
                 <li><a href={`tel:${company.tel}`}>{company.phone}</a></li>
                 <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
-                <li><a href={BOOK_URL}>Book a free call</a></li>
               </ul>
             </div>
             <div>
               <p className="pr-foot-h">Office</p>
-              <ul><li>Austin, Texas<br />{company.address}</li></ul>
+              <address className="pr-foot-addr">{company.address.replace(', Austin', ',\nAustin').split('\n').map((l, i) => <span key={i}>{l.replace(/,$/, '')}<br /></span>)}</address>
             </div>
             <div>
               <p className="pr-foot-h">Follow</p>
               <ul>
                 <li><a href="https://www.linkedin.com/company/100bold" target="_blank" rel="noopener">LinkedIn</a></li>
                 <li><a href="https://www.facebook.com/100bold.co" target="_blank" rel="noopener">Facebook</a></li>
-                <li><a href="https://www.instagram.com/100bold.co/" target="_blank" rel="noopener">Instagram</a></li>
               </ul>
             </div>
           </div>
