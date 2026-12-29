@@ -15,6 +15,7 @@ export default function AuditForm() {
   }, [])
   return (
     <div className="au-form" id="audit-form">
+      {FORM_ID && <link rel="preconnect" href="https://link.minai.biz" />}
       <p className="au-form-h">Get your free audit</p>
       {FORM_ID ? (
         <div className="au-embed">
