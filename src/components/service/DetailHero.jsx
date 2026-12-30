@@ -30,7 +30,7 @@ export default function DetailHero({ d }) {
           <h1 className="sdh-h1">{d.hero.h1.map((l, i) => <span className="sdh-line" key={l}><span className={i === d.hero.h1.length - 1 ? 'r' : ''}>{l}</span></span>)}</h1>
           <p className="sdh-line-p">{d.hero.line}</p>
           <div className="sdh-ctas">
-            <Link href="/contact" className="nk-btn nk-btn-red" data-magnetic="0.3">{d.hero.cta} <Arrow /></Link>
+            <Link href={d.hero.href || '/contact'} className="nk-btn nk-btn-red" data-magnetic="0.3">{d.hero.cta} <Arrow /></Link>
             <Link href="/work" className="nk-btn nk-btn-ghost">See our work</Link>
           </div>
         </div>

@@ -17,6 +17,7 @@ export const seo = {
     h1: ['Be the business', 'Google and ChatGPT', 'recommend'],
     line: 'We run SEO and AI search optimization, also called GEO or AEO, for $5M+ service businesses. You rank in Google and Google Maps, and AI assistants name you when buyers ask who to hire.',
     cta: 'Get an AI search audit',
+    href: '/free-ai-search-audit',
     visual: 'chat',
   },
   shift: {
@@ -74,7 +75,7 @@ export const seo = {
       { q: 'Do I need a new website?', a: 'Not always. We start with an audit of your search presence, your site, and your profiles, and tell you what to fix first.' },
     ],
   },
-  closing: { h2: 'Be the name AI recommends', body: 'Get an AI search audit. We will show you where you rank, where AI names your competitors, and what we would do first.', cta: 'Get an AI search audit' },
+  closing: { h2: 'Be the name AI recommends', body: 'Get an AI search audit. We will show you where you rank, where AI names your competitors, and what we would do first.', cta: 'Get an AI search audit', href: '/free-ai-search-audit' },
 }
 
 export const web = {
